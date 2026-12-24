@@ -45,6 +45,22 @@ cookie to application code.
 Browser mock ownership and extension conventions are recorded in
 [API mocking](docs/adr/api-mocking-for-tests.md).
 
+## Polity Extra
+
+Open Explore and select **Open the demo edition**, or visit `/extra` directly.
+The default edition combines small groups and larger communities. Use
+`/extra?edition=friends` for the smaller sample or
+`/extra?group=night-screen&view=government` to inspect a council.
+
+The sample starts signed out even when the application has a session. Choose **Log in**
+to try a demo profile or **Sign up** to choose a pen name. All changes live in this tab
+until you leave the edition or reload it. There is no live publishing or account creation.
+See the [public edition boundary](docs/adr/public-edition.md) for routing and data ownership.
+
+Run the route journeys from the repository root with
+`pnpm --dir apps/web exec vitest run src/app/edition`. The feature's tests cover
+vote counting, draft recovery, deep links, transitions and display components.
+
 ## Structure
 
 - `src/app/` owns providers, router construction, i18n runtime, and the application shell.

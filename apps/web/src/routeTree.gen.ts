@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as ExtraRouteImport } from './routes/extra'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PolitiesIndexRouteImport } from './routes/polities/index'
 import { Route as MeIndexRouteImport } from './routes/me/index'
@@ -30,6 +31,11 @@ import { Route as PolitiesPolitySlugMotionsMotionIdRouteImport } from './routes/
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExtraRoute = ExtraRouteImport.update({
+  id: '/extra',
+  path: '/extra',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -121,6 +127,7 @@ const PolitiesPolitySlugMotionsMotionIdRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/extra': typeof ExtraRoute
   '/sign-in': typeof SignInRoute
   '/polities/$politySlug': typeof PolitiesPolitySlugRouteRouteWithChildren
   '/actions/new': typeof ActionsNewRoute
@@ -140,6 +147,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/extra': typeof ExtraRoute
   '/sign-in': typeof SignInRoute
   '/actions/new': typeof ActionsNewRoute
   '/polities/new': typeof PolitiesNewRoute
@@ -159,6 +167,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/extra': typeof ExtraRoute
   '/sign-in': typeof SignInRoute
   '/polities/$politySlug': typeof PolitiesPolitySlugRouteRouteWithChildren
   '/actions/new': typeof ActionsNewRoute
@@ -180,6 +189,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/extra'
     | '/sign-in'
     | '/polities/$politySlug'
     | '/actions/new'
@@ -199,6 +209,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/extra'
     | '/sign-in'
     | '/actions/new'
     | '/polities/new'
@@ -217,6 +228,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/extra'
     | '/sign-in'
     | '/polities/$politySlug'
     | '/actions/new'
@@ -237,6 +249,7 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ExtraRoute: typeof ExtraRoute
   SignInRoute: typeof SignInRoute
   PolitiesPolitySlugRouteRoute: typeof PolitiesPolitySlugRouteRouteWithChildren
   ActionsNewRoute: typeof ActionsNewRoute
@@ -257,6 +270,13 @@ declare module '@tanstack/react-router' {
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/extra': {
+      id: '/extra'
+      path: '/extra'
+      fullPath: '/extra'
+      preLoaderRoute: typeof ExtraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -399,6 +419,7 @@ const PolitiesPolitySlugRouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ExtraRoute: ExtraRoute,
   SignInRoute: SignInRoute,
   PolitiesPolitySlugRouteRoute: PolitiesPolitySlugRouteRouteWithChildren,
   ActionsNewRoute: ActionsNewRoute,

@@ -39,7 +39,7 @@ type ShellNavigationProps = Readonly<{
   openInboxTaskCount: number;
 }>;
 
-const applicationName = "decreos";
+const applicationName = "Polity";
 
 const navigationDestinations: readonly NavigationDestination[] = [
   { group: "primary", icon: Home, section: "home" },

@@ -8,6 +8,13 @@ import {
   resetDefaultApiMockHandlers,
 } from "@/test/mocks/server";
 
+// jsdom supports focus but has no layout. Browser checks cover scrolling.
+Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+  configurable: true,
+  value: vi.fn(),
+  writable: true,
+});
+
 Object.defineProperty(window, "scrollTo", {
   value: vi.fn(),
   writable: true,

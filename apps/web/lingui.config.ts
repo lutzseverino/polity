@@ -32,6 +32,10 @@ export default defineConfig({
     },
     ...routeCatalogs,
     {
+      include: ["<rootDir>/src/routes/extra.tsx"],
+      path: "<rootDir>/locales/{locale}/routes/extra",
+    },
+    {
       include: [
         "<rootDir>/src/routes/__root.tsx",
         "<rootDir>/src/routes/index.tsx",
