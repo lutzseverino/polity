@@ -1,0 +1,1 @@
+export { MotionQuote } from "./MotionQuote";

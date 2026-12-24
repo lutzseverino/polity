@@ -1,0 +1,324 @@
+@scope (body[data-read-edition]) {
+  .edition-header {
+    container: edition-header / inline-size;
+    --press-space: 0px;
+  }
+  .mast {
+    position: relative;
+    --mark-width: clamp(272px, 29.42cqi, 428px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--mark-width) minmax(0, 1fr);
+    grid-template-areas: "date logo actions";
+    align-items: center;
+    gap: var(--space-3);
+    padding-block: calc(clamp(14px, 1.68cqi, 24px) + var(--press-space) / 2);
+    border-bottom: 1px solid var(--ink);
+  }
+  .mast-logo {
+    grid-area: logo;
+    justify-self: center;
+    width: var(--mark-width);
+    min-width: 0;
+  }
+  .paper .mast-logo #home {
+    display: flex;
+    width: 100%;
+    min-height: var(--touch-height);
+    padding: 0;
+    color: var(--ink);
+    background: none;
+    border-radius: 0;
+    box-shadow: none;
+    touch-action: manipulation;
+  }
+  .edition-details {
+    display: grid;
+    grid-area: date;
+    gap: 3px;
+    font: italic 500 0.92rem/1.2 var(--serif);
+    color: var(--ink);
+  }
+  .edition-details time {
+    font: 750 0.825rem/1.5 var(--sans);
+    text-transform: uppercase;
+    letter-spacing: 0.065em;
+  }
+  .auth,
+  .tools,
+  .toolbar,
+  .toolbar nav {
+    display: flex;
+    align-items: center;
+  }
+  .paper .auth {
+    grid-area: actions;
+    min-width: 0;
+    justify-content: end;
+    gap: clamp(10px, 1.3cqi, 22px);
+    font-size: 0.875rem;
+  }
+  .paper .auth button {
+    min-width: var(--touch-height);
+    min-height: var(--control-height);
+    color: var(--ink);
+  }
+  .paper .mast .auth .outline {
+    color: var(--accent);
+    max-width: min(160px, 35vw);
+    border: 1px solid var(--accent);
+    padding: var(--space-1) var(--space-3);
+  }
+  .paper .mast .auth .outline:hover {
+    color: var(--paper);
+    background: var(--accent);
+  }
+  .paper .auth .outline span {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .paper .edition-search,
+  .paper .mobile-account {
+    width: var(--touch-height);
+    flex: none;
+    color: var(--ink);
+  }
+  .paper .edition-search svg {
+    width: 20px;
+    height: 20px;
+  }
+  .paper .auth .edition-search:hover,
+  .paper .mobile-account:hover {
+    color: var(--accent);
+  }
+  .paper .mobile-account {
+    grid-area: date;
+    justify-self: start;
+    min-height: var(--touch-height);
+    border-radius: 50%;
+    text-decoration: none;
+  }
+  .paper .mobile-account svg {
+    width: 26px;
+    height: 26px;
+    stroke-width: 1.75;
+  }
+  .paper .mobile-account .user-avatar {
+    border: 0;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: var(--paper);
+    font: 720 1.125rem/1 var(--serif);
+    text-transform: uppercase;
+  }
+  @container edition-header (width < 54rem) {
+    .mast {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: "logo actions";
+      --mark-width: min(300px, 50cqi);
+      gap: var(--space-2);
+      padding-block: calc(var(--space-3) + var(--press-space) / 2);
+    }
+    .mast-logo {
+      justify-self: start;
+    }
+    .edition-details {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .paper .mast {
+      --mark-width: min(248px, 57cqi, 100cqi - 104px);
+      grid-template-columns: 1fr var(--mark-width) 1fr;
+      grid-template-areas: "date logo actions";
+      gap: var(--space-2);
+      padding-block: calc(
+          var(--space-2) + env(safe-area-inset-top) + var(--press-space) * 0.35
+        )
+        calc(var(--space-2) + var(--press-space) * 0.65);
+      border-bottom-color: var(--line);
+    }
+    .paper .mast .auth button:not(.edition-search),
+    .paper .toolbar,
+    .paper .mast .edition-details {
+      display: none;
+    }
+    .paper .mast .auth .edition-search svg {
+      width: 23px;
+      height: 23px;
+    }
+  }
+  .paper .mast .auth .sign-up {
+    border: 1px solid var(--accent);
+  }
+  .paper .toolbar {
+    column-gap: var(--space-4);
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    --toolbar-inset: var(--space-1);
+    padding-block: var(--toolbar-inset);
+    justify-content: space-between;
+  }
+  .toolbar nav {
+    flex-wrap: wrap;
+    gap: 2px clamp(var(--space-4), 2.4vw, 36px);
+  }
+  .toolbar nav :is(button, .edition-link) {
+    min-width: var(--touch-height);
+    min-height: var(--touch-height);
+    border-radius: 0;
+    color: var(--sub);
+    position: relative;
+  }
+  .toolbar nav :is(button, .edition-link)[aria-current] {
+    color: var(--accent);
+    text-shadow: 0.18px 0 currentColor;
+  }
+  .toolbar nav :is(button, .edition-link)[aria-current]:after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(-1 * var(--toolbar-inset));
+    background: var(--accent);
+    height: 3px;
+    animation: mark 0.22s ease-out;
+  }
+  .paper .nav-saved svg {
+    display: none;
+  }
+  .paper .tools {
+    gap: clamp(var(--space-4), 2vw, var(--space-7));
+  }
+  .tools .how > span {
+    display: none;
+  }
+  .paper .tools .how button {
+    font-size: 0.875rem;
+    min-height: var(--touch-height);
+    color: var(--ink);
+  }
+  .paper .tools .how svg {
+    height: 15px;
+    width: 15px;
+    color: var(--accent);
+  }
+  @media (min-width: 768px) and (pointer: coarse) {
+    .paper .toolbar {
+      --toolbar-inset: var(--space-2);
+    }
+  }
+  @media (min-width: 951px) {
+    .paper .toolbar nav {
+      width: var(--story-width);
+      justify-content: space-between;
+      column-gap: var(--space-4);
+    }
+  }
+  @media (max-width: 950px) {
+    .toolbar {
+      font-size: 0.875rem;
+    }
+    .paper .toolbar nav {
+      gap: 2px var(--space-2);
+      font-size: 0.875rem;
+    }
+  }
+}
+@media (min-width: 768px) {
+  .paper .toolbar nav :is(button, .edition-link):not([aria-current]):after {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(-1 * var(--toolbar-inset));
+    height: 2px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 180ms ease-out;
+  }
+  .paper .toolbar nav :is(button, .edition-link):is(:hover, :focus-visible) {
+    text-decoration: none;
+    color: var(--accent);
+  }
+  .paper
+    .toolbar
+    nav
+    :is(button, .edition-link):is(:hover, :focus-visible):after {
+    transform: scaleX(1);
+  }
+}
+@container edition-header (width < 49rem) {
+  @media (min-width: 768px) {
+    .paper .auth {
+      flex-wrap: wrap;
+    }
+    .paper .toolbar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2);
+    }
+    .paper .edition-header .toolbar nav {
+      width: 100%;
+      justify-content: space-between;
+    }
+    .paper .tools {
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+  }
+}
+@container edition-header (width < 27rem) {
+  @media (min-width: 768px) {
+    .paper .edition-header .toolbar nav {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: var(--space-2);
+    }
+  }
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .paper .edition-header .mast .auth button {
+    min-height: var(--touch-height);
+  }
+}
+
+/* Keep the feed controls accessible on tall tablets. Leave all the space
+   to the page when reading a story or working on a draft. */
+@media (min-width: 768px) and (min-height: 46rem) and (max-width: 1180px) {
+  html[data-reading-layout="feed"] .paper .sheet .edition-header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--paper);
+  }
+  html[data-reading-layout="feed"] {
+    scroll-padding-top: calc(var(--polity-header-height, 142px) + 12px);
+  }
+}
+
+@media (max-width: 767px) {
+  html[data-read-edition] {
+    overscroll-behavior-y: none;
+  }
+  .paper .press-hint {
+    position: absolute;
+    inset: auto 0 5px;
+    pointer-events: none;
+    text-align: center;
+    font: 600 0.8125rem/1.15 var(--sans);
+    color: var(--sub);
+    line-height: 1.1;
+  }
+  .press-hint span {
+    display: none;
+  }
+  [data-pull="pulling"] .press-hint span:first-child,
+  [data-pull="ready"] .press-hint span:last-child {
+    display: block;
+  }
+  .paper [data-pull="ready"] .press-hint {
+    color: var(--accent);
+  }
+}

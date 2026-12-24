@@ -1,0 +1,47 @@
+/* Use the existing Lucide paths. Each stroke finishes before resting, so
+   interruption, a quick second tap and reduced motion leave the real icon. */
+@media (prefers-reduced-motion: no-preference) {
+  :is(.edition-index, .phone-nav)
+    button[aria-current]
+    svg
+    :is(path, rect, circle),
+  .paper .follow[aria-pressed="true"] svg path {
+    stroke-dasharray: 84;
+    animation: draw-symbol 410ms cubic-bezier(0.25, 0.68, 0.26, 1) backwards;
+  }
+  :is(.edition-index, .phone-nav) button[aria-current] svg :nth-child(2) {
+    animation-delay: 85ms;
+  }
+  :is(.edition-index, .phone-nav) button[aria-current] svg :nth-child(n + 3) {
+    animation-delay: 135ms;
+  }
+  @keyframes draw-symbol {
+    from {
+      stroke-dashoffset: 84;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  .paper .save-entry .lucide-bookmark[fill="currentColor"],
+  .paper .backchat-like[aria-pressed="true"] .lucide-heart {
+    animation: ink-symbol 370ms cubic-bezier(0.2, 0.72, 0.35, 1) both;
+  }
+  @keyframes ink-symbol {
+    from {
+      fill-opacity: 0;
+      stroke-dasharray: 84;
+      stroke-dashoffset: 84;
+    }
+    56% {
+      fill-opacity: 0;
+      stroke-dasharray: 84;
+      stroke-dashoffset: 0;
+    }
+    to {
+      fill-opacity: 1;
+      stroke-dasharray: 84;
+      stroke-dashoffset: 0;
+    }
+  }
+}

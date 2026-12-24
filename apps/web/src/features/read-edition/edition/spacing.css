@@ -1,0 +1,26 @@
+/*
+ * Four-pixel rhythm for the page and portalled sheets.
+ * 4–8: label, icon and metadata. 12–16: controls, text and panel insets.
+ * 20–24: paragraphs and story groups. 28–48: columns and sections.
+ * Use fluid gutters between scale stops. Keep optical corrections, rule
+ * widths, safe areas and type-relative measurements independent.
+ */
+[data-edition="extra"] {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --control-height: 36px;
+  --touch-height: 44px;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  [data-edition="extra"] {
+    --control-height: var(--touch-height);
+  }
+}

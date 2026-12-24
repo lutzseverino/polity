@@ -1,0 +1,290 @@
+@scope (body[data-read-edition]) {
+  .paper .destination {
+    margin: 0 auto;
+    min-height: 53svh;
+  }
+  .paper .desk {
+    margin: var(--space-8) auto 60px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: clamp(36px, 6vw, 96px);
+    max-width: 980px;
+  }
+  .desk h2 {
+    font: 830 clamp(3.25rem, 5vw, 4.375rem)/0.99 var(--display);
+    margin-block: 0 var(--space-4);
+    color: var(--ink);
+  }
+  .desk header p {
+    font: 460 1.375rem/1.35 var(--serif);
+  }
+  .desk .inside button {
+    font-size: 0.9375rem;
+  }
+  .desk .inside .solid {
+    color: var(--paper);
+  }
+  .desk .note {
+    border-top: 1px solid var(--line);
+    padding-top: var(--space-4);
+  }
+  .desk .note p {
+    margin-block: var(--space-2);
+  }
+
+  .inside,
+  .inside form,
+  .chat-actions,
+  .chat-options {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+  .paper .existing-ballot {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--wash);
+    border-inline-start: 3px solid var(--accent);
+  }
+  .posting-groups {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+  .posting-groups legend {
+    font-weight: 660;
+    margin-bottom: var(--space-2);
+  }
+  .paper .posting-groups button {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr) 1.25rem;
+    align-items: center;
+    justify-items: start;
+    gap: var(--space-2);
+    text-align: left;
+    min-height: 48px;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--line);
+  }
+  .paper .posting-groups button:is(:hover, [aria-pressed="true"]) {
+    color: var(--accent);
+    background-color: var(--wash);
+    border-color: currentColor;
+    text-decoration: none;
+  }
+  .posting-groups button > svg:first-child {
+    justify-self: center;
+  }
+  .paper .posting-groups button .polity-seal {
+    width: 2rem;
+    height: 2rem;
+  }
+  .paper .posting-electorate button small {
+    display: block;
+    margin-top: var(--space-1);
+    color: var(--sub);
+    font: 460 0.875rem/1.35 var(--sans);
+    white-space: normal;
+  }
+  .inside label {
+    font-weight: 660;
+  }
+  .inside [data-edition-field] {
+    margin-top: var(--space-2);
+  }
+  .inside textarea {
+    min-height: 90px;
+    max-height: 34dvh;
+    resize: vertical;
+  }
+  .inside textarea[readonly] {
+    min-height: 162px;
+  }
+  .note,
+  .inside blockquote {
+    background: var(--wash);
+    border-radius: 4px;
+    padding: var(--space-4);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .inside blockquote {
+    font: 570 1.375rem/1.18 var(--serif);
+  }
+  .inside .note button {
+    margin-right: var(--space-4);
+  }
+  .inside .note {
+    overflow-wrap: anywhere;
+  }
+  .inside [role="alert"] {
+    color: #ff9573;
+  }
+  .inside [role="status"]:empty {
+    display: none;
+  }
+
+  .copy-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .fields {
+    display: flex;
+    gap: var(--space-3);
+  }
+  .inside .compact textarea[readonly] {
+    field-sizing: content;
+    min-height: 5rem;
+    margin-top: 0;
+    font: 500 0.9rem/1.35 var(--sans);
+    border-radius: 3px;
+  }
+  .inside .print {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .inside .clipping {
+    margin: 0;
+    min-width: 0;
+  }
+  .inside .clipping img {
+    display: block;
+    width: 100%;
+    height: auto;
+    box-shadow: var(--lift);
+  }
+  .inside .clipping figcaption {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    color: var(--sub);
+  }
+  @media (min-width: 768px) {
+    .paper .desk:has(.chat-actions) {
+      grid-template-rows: auto 1fr;
+      row-gap: var(--space-6);
+    }
+    .desk .inside:has(.chat-actions) {
+      display: contents;
+    }
+    .desk .chat-actions {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      align-self: stretch;
+      align-content: start;
+    }
+    .desk .inside,
+    .desk .chat-actions {
+      border-left: 1px solid var(--line);
+      padding-left: clamp(var(--space-8), 4vw, 72px);
+    }
+    .chat-actions textarea[readonly] {
+      field-sizing: content;
+      min-height: 200px;
+      margin-top: 0;
+    }
+    .chat-options > button {
+      justify-self: start;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .paper .desk {
+      margin: var(--space-3) auto var(--space-8);
+      grid-template-columns: 1fr;
+      gap: var(--space-6);
+      max-width: 520px;
+    }
+    .desk h2 {
+      font-size: 2.75rem;
+      margin-block: 0 var(--space-3);
+    }
+    .desk header p {
+      font-size: 1.125rem;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .paper .desk:has(> .decision-sheet) {
+      grid-template-rows: auto 1fr;
+      row-gap: var(--space-5);
+      column-gap: clamp(var(--space-7), 5vw, 60px);
+    }
+    .desk > .decision-sheet {
+      grid-column: 2;
+      grid-row: 1/3;
+    }
+    .desk > .decision-sheet + .inside {
+      padding: 0;
+      border: 0;
+    }
+  }
+  @media (max-width: 767px) {
+    .paper .desk:has(> .decision-sheet) {
+      gap: var(--space-4);
+      margin-top: var(--space-2);
+    }
+    .paper .desk:has(> .decision-sheet) header h2 {
+      font-size: 2.375rem;
+      margin-bottom: var(--space-2);
+    }
+    .paper .desk:has(> .decision-sheet) input {
+      scroll-margin-block: 4rem;
+    }
+    .paper .desk:has(> .decision-sheet) header p {
+      font: 500 0.9375rem/1.35 var(--sans);
+    }
+    .paper .desk > .decision-sheet {
+      padding: var(--space-3) var(--space-4);
+      margin-bottom: var(--space-2);
+    }
+    .paper .desk .decision-byline {
+      flex-direction: row;
+      min-height: 32px;
+      margin: var(--space-2) 0 0;
+      text-align: left;
+      font-size: 1.125rem;
+    }
+    .paper .desk .decision-byline svg {
+      width: auto;
+      height: 30px;
+      flex: none;
+    }
+    .paper .desk .decision-byline .polity-seal {
+      width: 30px;
+    }
+    .desk .decision-sheet :is(.register-title, .register-foot) {
+      display: none;
+    }
+    .desk .register-entry {
+      margin-top: var(--space-2);
+      padding: var(--space-2) 0 0;
+    }
+    .paper .desk .decision-sheet .register-rule {
+      margin-top: var(--space-1);
+      font-size: 1.25rem;
+    }
+    .paper .desk .decision-sheet .register-case {
+      margin-top: var(--space-2);
+      font-size: 1rem;
+      line-height: 1.28;
+    }
+  }
+}
+
+.paper button.discard-proposal,
+.s-dialog button.discard-proposal {
+  color: var(--red);
+  font-size: 0.875rem;
+}
+.paper .chat-actions .copy-block:not(.compact) textarea {
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-6);
+  min-height: 11rem;
+  font: 500 1.1875rem/1.35 var(--serif);
+  color-scheme: light;
+}

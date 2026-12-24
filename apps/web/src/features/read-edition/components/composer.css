@@ -1,0 +1,328 @@
+.paper .motion-desk {
+  container: motion-desk / inline-size;
+  max-width: 700px;
+  margin: clamp(var(--space-3), 1.5vw, var(--space-4)) auto var(--space-10);
+  text-align: left;
+}
+.motion-intro {
+  display: grid;
+  gap: var(--space-2);
+  margin-bottom: clamp(var(--space-5), 2vw, var(--space-6));
+}
+.paper .motion-intro h2 {
+  color: var(--ink);
+  font: 850 clamp(2.375rem, 5vw, 3.75rem)/1 var(--display);
+  text-wrap: balance;
+}
+.motion-intro .motion-prompt {
+  font: 450 clamp(1.0625rem, 1.65vw, 1.25rem)/1.3 var(--serif);
+  text-wrap: pretty;
+}
+
+.motion-fields {
+  margin-block: var(--space-5);
+  border-top: 1px solid var(--ruling);
+  padding-top: var(--space-5);
+}
+.motion-field + .motion-field {
+  margin-top: clamp(var(--space-4), 3vw, var(--space-6));
+}
+.motion-label,
+.motion-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.motion-label {
+  position: relative;
+  font: 600 0.8125rem/1.35 var(--typed);
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #524a3c;
+  margin-bottom: var(--space-2);
+}
+.motion-label label {
+  cursor: text;
+}
+.motion-label span {
+  font-size: 0.75rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.015em;
+  color: var(--graphite);
+  white-space: nowrap;
+}
+/* Keep the count in each field’s accessible description. Show it on the
+   sheet only while writing or when a correction is needed. */
+.motion-field:has(:placeholder-shown) .motion-label span,
+.motion-field:not(:focus-within):has([aria-invalid="false"])
+  .motion-label
+  span {
+  opacity: 0;
+}
+.motion-headline,
+.motion-column {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.motion-field [data-copy] {
+  --rule: #27231d59;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+.paper .motion-field textarea {
+  grid-area: 1 / 1;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: max(44px, 1lh);
+  field-sizing: content;
+  scroll-margin-top: 3.5rem;
+  resize: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-transform: inherit;
+  caret-color: var(--writing-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+/* Give descenders room and keep each rule on a whole pixel. */
+.paper .motion-field textarea,
+.motion-field [data-copy]::after {
+  line-height: round(up, max(1lh, 1.25em), 1px);
+}
+/* Let the same type measure wrapped lines in browsers without field-sizing. */
+@supports not (field-sizing: content) {
+  .motion-field [data-copy]::after {
+    content: attr(data-copy) " ";
+    visibility: hidden;
+    grid-area: 1 / 1;
+  }
+}
+.paper .motion-field textarea::placeholder {
+  color: var(--graphite);
+  opacity: 1;
+}
+.motion-field {
+  --writing-ink: #174e78;
+}
+.motion-field:has([aria-invalid="true"]) {
+  --writing-ink: var(--pencil);
+}
+.motion-field:focus-within .motion-label {
+  color: var(--writing-ink);
+}
+.motion-field:focus-within [data-copy] {
+  --rule: var(--writing-ink);
+}
+.paper .motion-field textarea:focus-visible {
+  outline: 2px solid transparent;
+  border-left: 3px solid var(--writing-ink);
+  margin-left: -10px;
+  padding-left: 7px;
+  width: calc(100% + 10px);
+}
+.motion-controls {
+  flex-wrap: wrap;
+  margin-top: var(--space-6);
+  font: 640 0.9375rem/1.35 var(--sans);
+}
+.paper .motion-controls button,
+.paper .motion-path button {
+  min-height: var(--control-height);
+  scroll-margin-block: 16px;
+}
+.motion-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-7);
+}
+.motion-path {
+  position: relative;
+  border-top: 2px solid var(--accent);
+  padding-block: var(--space-2);
+}
+.paper .motion-path button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: 100%;
+  position: static;
+  text-align: left;
+  gap: var(--space-2);
+  font: 720 1.0625rem/1.25 var(--sans);
+}
+.motion-path button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.paper .motion-path button:is(:active, :focus-visible) {
+  outline: none;
+  transform: none;
+}
+:where(body:not([data-edition-pointer]))
+  .motion-path:has(button:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.motion-path p {
+  color: var(--ink);
+  font: 450 1.125rem/1.3 var(--serif);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .motion-path button svg:last-child,
+  .motion-controls button svg {
+    transition: transform 200ms ease;
+  }
+  .motion-path:hover button svg:last-child,
+  .motion-controls button.solid:enabled:hover svg {
+    transform: translateX(3px);
+  }
+  .motion-controls button:first-child:hover svg {
+    transform: rotate(-18deg);
+  }
+}
+@container motion-desk (width < 36rem) {
+  .motion-options {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .motion-label {
+    font-size: var(--edition-caption);
+    letter-spacing: 0.04em;
+  }
+  .paper .motion-controls button {
+    font-size: 0.8125rem;
+    gap: var(--space-1);
+  }
+  .paper .motion-controls button.solid {
+    padding-inline: var(--space-2);
+  }
+}
+/* The same narrow phone can fit both controls at standard text size. */
+@container motion-desk (width < 18rem) {
+  .paper .motion-controls button {
+    width: 100%;
+  }
+  .motion-label {
+    flex-wrap: wrap;
+  }
+  .motion-label span {
+    margin-inline-start: auto;
+  }
+}
+/* Over-limit drafts use a single warning line below the scrolling field. */
+.motion-field [data-copy]:has([aria-invalid="true"]) {
+  border-bottom: 1px solid var(--pencil);
+}
+.paper .motion-field textarea[aria-invalid="true"],
+.motion-field [data-copy]:has([aria-invalid="true"])::after {
+  max-height: 48dvh;
+  overflow-y: auto;
+  scroll-margin-bottom: 5rem;
+}
+.paper .motion-field .limit-message:not(:empty) {
+  display: block;
+  color: var(--pencil);
+  margin-top: var(--space-2);
+  font: 650 0.9375rem/1.35 var(--sans);
+}
+.motion-field:has([aria-invalid="true"]) .motion-label span {
+  color: var(--pencil);
+  font-weight: 760;
+}
+.proof-edits,
+.correct-length {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-4);
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+.proof-edits {
+  margin: -12px 0 var(--space-2);
+}
+.correct-length {
+  margin-top: var(--space-4);
+}
+.paper :is(.proof-edits, .correct-length) button {
+  min-height: var(--control-height);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* A short keyboard viewport uses the same sheet with a single-line folio.
+   The full masthead returns for proofing. */
+.paper .motion-desk[data-compact] {
+  margin-block: 0 var(--space-3);
+}
+.paper .motion-desk[data-compact] .motion-intro h2 {
+  margin-bottom: var(--space-2);
+  font-size: 1.75rem;
+}
+.motion-desk[data-compact]
+  :is(
+    .motion-prompt,
+    .decision-byline:has(.polity-imprint),
+    .register-title:not([data-custom-heading]),
+    .register-foot
+  ) {
+  display: none;
+}
+.motion-desk[data-short] .motion-intro,
+.motion-desk[data-compact] .decision-byline .polity-seal {
+  display: none;
+}
+.paper .motion-desk[data-compact] .decision-byline:has(.polity-seal) {
+  margin: var(--space-2) 0;
+  font-size: 1.125rem;
+  text-align: left;
+  align-items: flex-start;
+}
+.paper .motion-desk[data-compact] .decision-sheet {
+  padding-block: var(--space-2) var(--space-3);
+}
+.motion-desk[data-compact] .decision-folio {
+  font-size: var(--edition-caption);
+  padding-bottom: var(--space-2);
+}
+.motion-desk[data-compact] .motion-fields {
+  margin: var(--space-2) 0 0;
+  border: 0;
+  padding: 0;
+}
+.motion-desk[data-compact] .motion-label {
+  margin-bottom: var(--space-1);
+}
+.motion-desk[data-compact] .motion-field + .motion-field {
+  margin-top: var(--space-3);
+}
+.paper .motion-desk[data-compact] .motion-field textarea,
+.motion-desk[data-compact] .motion-field [data-copy]::after {
+  max-height: 3lh;
+  overflow-y: auto;
+  scroll-margin-bottom: 5rem;
+}
+.paper .motion-desk[data-compact] .motion-headline {
+  font-size: 1.3125rem;
+}
+.motion-desk[data-compact] .motion-controls {
+  position: sticky;
+  bottom: var(--keyboard-inset, 0px);
+  background: var(--paper);
+  padding-block: var(--space-2);
+  margin-top: var(--space-1);
+  z-index: 1;
+}
+@container motion-desk (width < 18rem) {
+  .motion-desk[data-compact] .motion-controls {
+    position: static;
+  }
+}

@@ -1,0 +1,548 @@
+.paper .destination > .edition-decision {
+  margin-inline: auto;
+  max-width: 46rem;
+}
+.paper .edition-decision {
+  container: result / inline-size;
+  --control-bleed: min(3vw, 1.5rem);
+  margin-block: var(--space-4) var(--space-8);
+  overflow-wrap: anywhere;
+}
+.paper .edition-decision > article {
+  padding-bottom: var(--space-6);
+}
+.paper .decision-sheet {
+  container: decision-sheet / inline-size;
+  background-color: var(--ink);
+  color: var(--paper);
+  padding: clamp(var(--space-5), 3.1vw, var(--space-10))
+    clamp(var(--space-4), 3.6vw, 56px)
+    clamp(var(--space-4), 2.4vw, var(--space-8));
+  overflow-wrap: anywhere;
+  color-scheme: light;
+  --pencil: #942e1e;
+  --graphite: #5d594e;
+
+  --stamp: #893527;
+}
+.decision-sheet:before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 4.2%;
+  border-left: 1px solid #9a332f30;
+  border-right: 1px solid #9a332f1c;
+  width: 3px;
+  pointer-events: none;
+}
+.decision-folio,
+.register-foot,
+.register-finding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.decision-folio,
+.register-field,
+.register-foot,
+.register-tally span {
+  font: 600 0.8125rem/1.35 var(--typed);
+  color: #524a3c;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+.paper .decision-sheet .decision-byline {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: inherit;
+  text-align: center;
+  gap: var(--space-2);
+  margin-block: clamp(var(--space-4), 4cqw, var(--space-6)) var(--space-2);
+  font: 640 clamp(1.375rem, 5.25cqw, 2rem)/1.05 var(--serif);
+  letter-spacing: -0.02em;
+}
+.paper .decision-sheet :is(a, button).decision-byline:hover {
+  color: #344767;
+}
+.paper .decision-sheet .decision-byline:focus-visible {
+  outline-color: #833d16;
+}
+.decision-byline span {
+  max-width: 100%;
+}
+.paper .decision-byline > span > svg {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  vertical-align: middle;
+}
+.paper .decision-byline .polity-seal {
+  width: clamp(39px, 8.5cqw, 52px);
+  height: auto;
+  color: #273445;
+}
+.register-title {
+  font: 620 clamp(var(--edition-caption), 2.1cqw, 0.8125rem)/1.3 var(--serif);
+  text-align: center;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.register-entry {
+  border-top: 1px solid var(--ruling);
+  margin-top: var(--space-5);
+  padding: var(--space-5) 0;
+}
+.register-field:has(time) {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+.register-field b {
+  font: 700 0.9375rem var(--typed);
+  color: var(--paper);
+  text-transform: none;
+  letter-spacing: normal;
+}
+.paper .decision-sheet .register-rule {
+  margin-top: var(--space-2);
+}
+.paper .decision-sheet :is(.register-rule, .motion-headline),
+.paper :is(.backchat-post, .motion-reference) .motion-slip .quote-headline {
+  font: 620 var(--rule-size, clamp(1.5rem, 1rem + 3cqw, 2.375rem))/1.12
+    var(--serif);
+  text-transform: none;
+  text-wrap: pretty;
+  letter-spacing: -0.022em;
+  color: var(--paper);
+}
+.paper .decision-sheet .decision-byline .polity-imprint {
+  width: min(100%, 8.5rem);
+  height: clamp(2rem, 7cqw, 2.875rem);
+}
+.paper .decision-sheet :is(.motion-column, .register-case) {
+  font: 470 clamp(1.125rem, 3.8cqw, 1.375rem)/1.42 var(--serif);
+  white-space: pre-wrap;
+}
+.register-case {
+  margin-top: var(--space-3);
+}
+.paper .decision-sheet .register-source {
+  display: block;
+  color: #524a3c;
+  font: 600 0.8125rem/1.35 var(--typed);
+  margin-top: var(--space-3);
+}
+.motion-fields + .register-source {
+  margin-bottom: var(--space-4);
+}
+.decision-verdict[data-open="true"] {
+  --stamp: #2c4b46;
+}
+.register-tally {
+  border-block: 1px solid var(--ruling);
+  display: grid;
+  grid-template-columns: 1fr 1fr 2fr;
+  align-items: stretch;
+}
+.register-tally span {
+  white-space: nowrap;
+}
+.register-tally > div {
+  display: flex;
+  gap: var(--space-3);
+  align-items: baseline;
+  justify-content: center;
+  padding: var(--space-3) var(--space-2);
+  border-right: 1px solid var(--ruling);
+}
+.register-tally b {
+  white-space: nowrap;
+  font: 590 1.8125rem/1 var(--serif);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+@container decision-sheet (max-width: 36rem) {
+  .register-tally > div {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+  }
+  .register-tally b {
+    font-size: clamp(1.125rem, 8cqw, 1.75rem);
+  }
+}
+.register-tally .attendance {
+  align-self: center;
+  font: 600 0.875rem/1.35 var(--typed);
+  text-align: center;
+  padding: var(--space-1);
+}
+.register-finding {
+  padding: var(--space-6) 0 var(--space-7);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-6);
+}
+.decision-effect {
+  font: 500 1.1875rem/1.35 var(--serif);
+  max-width: 36ch;
+  margin-top: var(--space-2);
+  text-wrap: pretty;
+}
+.decision-verdict {
+  color: var(--stamp);
+  position: relative;
+  border: 1.75px solid currentColor;
+  border-radius: 2px;
+  margin-inline: var(--space-1);
+  padding: var(--space-2) var(--space-3) var(--space-2);
+  transform: rotate(-5deg);
+  font: 700 clamp(0.9375rem, 3.8cqw, 1.3125rem)/1 var(--typed);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-shadow: 0.6px -0.4px currentColor;
+  mix-blend-mode: multiply;
+  opacity: 0.89;
+  mask-image: linear-gradient(
+    164deg,
+    #000 24%,
+    #000b 29%,
+    #000 34%,
+    #000 67%,
+    #000c 73%,
+    #000 74%
+  );
+}
+.decision-verdict:before {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border: 1px solid currentColor;
+  opacity: 0.78;
+}
+.decision-verdict[data-passed="true"] {
+  --stamp: #224e68;
+}
+.register-foot {
+  border-top: 1px solid var(--ruling);
+  font-size: var(--edition-caption);
+  padding-top: var(--space-2);
+}
+.register-foot span:nth-child(2) {
+  font: 1.125rem/1 var(--serif);
+}
+/* Keep the controls in the reading column. Their space at the end of the
+   document lets even the last office link scroll free of the gradient. */
+.paper .decision-controls {
+  position: sticky;
+  bottom: var(--bar-space, 0px);
+  z-index: 2;
+  --paper-fade: clamp(4rem, 11svh, 6.5rem);
+  margin-top: var(--paper-fade);
+  margin-inline: calc(-1 * var(--control-bleed));
+  padding-inline: var(--control-bleed);
+  padding-block: var(--space-3) var(--space-2);
+  background: var(--paper);
+}
+.paper .decision-controls::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--paper-fade);
+  background: var(--paper);
+  mask-image: linear-gradient(var(--paper-edge));
+  pointer-events: none;
+}
+.paper
+  .edition-decision
+  :is(article, .decision-response)
+  :is(a, button, summary) {
+  scroll-margin-block: 4rem 19rem;
+}
+.paper .decision-controls .opinion {
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 0.9fr);
+  gap: var(--space-4);
+  padding-bottom: var(--space-3);
+}
+.paper .decision-controls .opinion strong {
+  font: 680 clamp(1.375rem, 2vw, 1.65rem)/1.14 var(--serif);
+  text-wrap: balance;
+}
+.paper .decision-controls .opinion small {
+  margin-top: var(--space-1);
+  line-height: 1.4;
+}
+.paper .decision-controls .choices button {
+  min-height: var(--touch-height);
+}
+.paper .decision-member {
+  padding-block: var(--space-1) var(--space-3);
+  text-align: center;
+}
+.paper .decision-actions {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-1);
+}
+.paper .decision-actions button {
+  color: var(--sub);
+  min-height: var(--touch-height);
+  gap: var(--space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.paper
+  .decision-actions
+  button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--accent);
+}
+.paper .decision-actions svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+.paper .decision-discussion {
+  margin-top: var(--space-5);
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding-block: var(--space-3);
+  border-block: 1px solid var(--line);
+  border-radius: 0;
+}
+.paper .decision-discussion small {
+  margin-top: var(--space-1);
+}
+@container result (width < 40rem) {
+  .paper .decision-controls .opinion {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-2);
+  }
+  .paper .decision-controls .opinion small {
+    margin-top: 0;
+  }
+  .paper .decision-actions {
+    grid-auto-columns: auto;
+  }
+  .paper .decision-actions button {
+    font-size: 0.8125rem;
+    gap: var(--space-1);
+  }
+}
+@media (height < 39rem), (width < 20rem) {
+  .paper .decision-controls::before {
+    display: none;
+  }
+  .paper .decision-controls {
+    display: contents;
+  }
+  .paper .decision-controls .opinion {
+    margin-top: var(--space-6);
+  }
+  .paper .decision-actions {
+    position: sticky;
+    bottom: var(--bar-space, 0px);
+    z-index: 2;
+    margin-inline: calc(-1 * var(--control-bleed));
+    padding-inline: var(--control-bleed);
+    background: var(--paper);
+  }
+  .paper .decision-controls .choices button,
+  .paper
+    .edition-decision
+    :is(article, .decision-response)
+    :is(a, button, summary) {
+    scroll-margin-bottom: 5rem;
+  }
+}
+@media (height < 26rem), (width < 17rem) {
+  .paper .decision-actions {
+    position: static;
+  }
+}
+
+@container result (width < 17rem) {
+  .paper .decision-controls,
+  .paper .decision-actions {
+    position: static;
+  }
+  .paper .decision-controls::before {
+    display: none;
+  }
+  .paper .decision-actions button {
+    flex-direction: column;
+  }
+}
+
+@container decision-sheet (max-width: 25.625rem) {
+  .decision-folio,
+  .register-field,
+  .register-tally span {
+    font-size: var(--edition-caption);
+    letter-spacing: 0;
+  }
+  .register-tally {
+    grid-template-columns: 1fr 1fr;
+  }
+  .register-tally > div {
+    padding-block: var(--space-2);
+  }
+  .register-tally > div:nth-child(2) {
+    border-right: 0;
+  }
+  .register-tally .attendance {
+    grid-column: 1/-1;
+    border-top: 1px dotted var(--ruling);
+    font-size: 0.75rem;
+  }
+  .register-finding {
+    gap: var(--space-3);
+    padding-block: var(--space-4);
+  }
+  .decision-effect {
+    font-size: 1.0625rem;
+  }
+  .decision-verdict {
+    padding-inline: var(--space-2);
+    margin: 0;
+  }
+}
+@container decision-sheet (max-width: 19.375rem) {
+  .register-finding {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: var(--space-1);
+  }
+  .register-finding > div {
+    display: contents;
+  }
+  .decision-effect {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .register-finding .register-field {
+    align-self: center;
+  }
+  .decision-verdict {
+    font-size: 0.875rem;
+  }
+}
+.member-roll {
+  margin: var(--space-3) 0 var(--space-5);
+  font-size: 0.9375rem;
+}
+.member-roll summary {
+  color: var(--accent);
+  cursor: pointer;
+  padding: var(--space-3) 0;
+  font-weight: 650;
+}
+.member-roll ul {
+  margin-block: var(--space-2);
+  list-style: none;
+  padding: 0;
+}
+.member-roll li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--line);
+}
+.register-reason summary {
+  display: list-item;
+  cursor: pointer;
+  padding: var(--space-3) 0 var(--space-2);
+  color: #224e68;
+  font: 650 0.875rem/1.45 var(--sans);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.register-reason summary:focus-visible {
+  outline: 2px solid #224e68;
+  outline-offset: 2px;
+}
+
+/* The public file is the same single sheet as the draft. The clear margin
+   leaves room for its edge and shadow inside the scrollable dialog. */
+.paper.s-dialog.filing {
+  background: transparent;
+  padding: 0;
+  gap: 0;
+  border: 0;
+  outline: none;
+  box-shadow: none;
+  border-radius: 0;
+  width: min(744px, 100vw);
+  max-width: 100%;
+  text-align: left;
+  min-height: 0;
+  overscroll-behavior: contain;
+}
+.paper.s-dialog.filing .inside {
+  display: block;
+  padding: var(--space-4) var(--space-6) var(--space-10);
+}
+.paper.s-dialog.filing .decision-folio {
+  padding-inline-end: var(--space-10);
+}
+.paper.s-dialog.filing button.absolute {
+  top: var(--space-6);
+  right: var(--space-8);
+  background: transparent;
+  color: #524a3c;
+  border: 0;
+}
+.paper.s-dialog.filing button.absolute:is(:hover, :focus-visible) {
+  color: var(--ink);
+  background: var(--paper);
+  outline-color: #84291e;
+}
+.paper.s-dialog.filing[data-slot="drawer-popup"] {
+  --drawer-bleed-background: transparent;
+  max-width: 540px;
+}
+.paper.s-dialog.filing [data-slot="drawer-content"] {
+  margin: 0;
+  gap: 0;
+  padding: 0;
+}
+.paper.s-dialog.filing [data-slot="drawer-swipe-handle"]::after {
+  background: var(--ink);
+}
+.paper.s-dialog.filing [data-slot="drawer-content"] .inside {
+  padding: var(--space-2) var(--space-3)
+    max(var(--space-7), env(safe-area-inset-bottom));
+}
+.paper.s-dialog.filing [data-slot="drawer-content"] button.absolute {
+  top: var(--space-6);
+  right: var(--space-5);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper.s-dialog.filing[data-slot="dialog-content"] {
+    transition:
+      transform 300ms cubic-bezier(0.16, 0.88, 0.25, 1),
+      opacity 120ms ease-out;
+  }
+  @starting-style {
+    .paper.s-dialog.filing[data-slot="dialog-content"] {
+      transform: translateY(min(24dvh, 200px));
+    }
+  }
+  .paper.s-dialog.filing[data-slot="dialog-content"][data-starting-style] {
+    transform: translateY(min(24dvh, 200px));
+  }
+  .paper.s-dialog.filing[data-slot="dialog-content"][data-ending-style] {
+    transition-duration: 145ms;
+    transform: translateY(12dvh);
+  }
+}
+.paper.s-dialog.filing [data-slot="drawer-content"] .decision-folio {
+  padding-bottom: var(--space-4);
+  padding-inline-end: var(--space-12);
+}

@@ -1,0 +1,6 @@
+/* Offscreen cards keep their measured height on Back. The title or sheet
+   in flight must be able to paint beyond the edges of its card. */
+#reading > [data-measured]:not([data-returning]) {
+  content-visibility: auto;
+  overflow-clip-margin: 48px;
+}

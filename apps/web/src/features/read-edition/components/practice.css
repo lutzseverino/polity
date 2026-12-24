@@ -1,0 +1,149 @@
+.s-dialog .practice {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: minmax(0, 1fr);
+}
+.practice-paper {
+  padding: var(--space-3) var(--space-4);
+  border-radius: 2px;
+}
+.practice-folio {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  text-transform: uppercase;
+  font: 750 var(--edition-caption)/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  padding-bottom: var(--space-2);
+  border-bottom: 3px double;
+}
+.practice-paper p {
+  font: 660 clamp(1.375rem, 5vw, 1.75rem)/1.07 var(--serif);
+  padding: var(--space-4) 0 var(--space-3);
+  text-wrap: balance;
+}
+.practice-counts {
+  border-top: 1px solid #25212657;
+  padding-top: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  font: 500 0.8125rem/1.4 var(--sans);
+}
+.practice-counts b {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+.practice-counts .citizen-ballot {
+  --sub: #5b5548;
+  width: 4.7rem;
+}
+.practice-verdict {
+  color: #84291e;
+  border: 2px solid;
+  padding: var(--space-1) var(--space-2);
+  text-transform: uppercase;
+  font: 700 0.8125rem/1.2 var(--sans);
+  rotate: -3deg;
+}
+.practice-verdict[data-passed="true"] {
+  color: #13564c;
+}
+.practice-caption h3 {
+  color: var(--ink);
+  font: 710 1.125rem/1.3 var(--sans);
+  margin-bottom: var(--space-2);
+}
+.practice-caption p {
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.practice-next,
+.practice-choice {
+  display: flex;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.practice .practice-choice button {
+  flex: 1 1 6rem;
+  color: var(--ink);
+  min-height: var(--control-height);
+  background: var(--wash);
+  border: 1px solid var(--line);
+}
+.practice-choice button:first-child svg {
+  color: var(--aye);
+}
+.practice-choice button:last-child svg {
+  color: var(--nay);
+}
+.practice .practice-choice button:is(:hover, :focus-visible) {
+  border-color: var(--aye);
+  text-decoration: none;
+}
+.practice .practice-next button {
+  min-height: var(--control-height);
+  flex: auto;
+}
+.practice-foot {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+.practice-foot p {
+  color: var(--sub);
+  font-size: 0.875rem;
+}
+.practice .practice-foot button {
+  min-height: var(--control-height);
+}
+@media (max-width: 380px), (max-height: 620px) {
+  .s-dialog:has(.practice) {
+    padding-inline: var(--space-4);
+    gap: var(--space-3);
+  }
+  .s-dialog .practice {
+    gap: var(--space-3);
+  }
+  .practice-paper {
+    padding: var(--space-2) var(--space-3);
+  }
+  .practice-counts {
+    font-size: 0.75rem;
+  }
+  .practice-counts .citizen-ballot {
+    width: 3.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .practice-paper {
+    animation: unfold 380ms ease-out;
+  }
+  .practice-caption {
+    animation: unfold 240ms ease-out;
+  }
+  .practice-verdict {
+    animation: practice-stamp 320ms cubic-bezier(0.5, 0, 0.8, 0.4);
+  }
+  .practice-counts b {
+    animation: practice-ink 410ms ease-out;
+  }
+  @keyframes practice-ink {
+    from {
+      color: #8e3523;
+      transform: translateY(-3px);
+    }
+  }
+  @keyframes practice-stamp {
+    0% {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(0.94);
+      opacity: 1;
+    }
+  }
+}

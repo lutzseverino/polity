@@ -1,0 +1,71 @@
+/* Tabs sit below the shared Back row. On short screens leave that
+   space for reading, while keeping Back within reach. */
+.paper .edition-group {
+  --pinned-tabs: 0px;
+}
+@media (min-height: 32rem) {
+  .paper .edition-group {
+    --pinned-tabs: var(--polity-group-tabs-height, var(--touch-height));
+  }
+  .paper .group-sections {
+    position: sticky;
+    z-index: 2;
+  }
+  .paper
+    .edition-group
+    :is(.group-body, .public-register)
+    :is([tabindex], a, button, input, select) {
+    scroll-margin-top: calc(var(--pinned-tabs) + var(--space-4));
+  }
+}
+.paper .group-sections {
+  top: var(--below-navigation);
+  display: flex;
+  align-items: center;
+  gap: clamp(var(--space-4), 3.7cqi, var(--space-10));
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--line);
+  row-gap: 0;
+}
+.paper .group-sections :is(.edition-link, button) {
+  min-width: var(--touch-height);
+  color: var(--sub);
+  font: 650 0.9375rem/1.2 var(--sans);
+  min-height: var(--touch-height);
+  border-radius: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.paper .group-sections :is(.edition-link, button)[aria-current] {
+  color: var(--accent);
+  border-bottom-color: currentColor;
+}
+@media (hover: hover) {
+  .paper .group-sections :is(.edition-link, button):hover:not([aria-current]) {
+    color: var(--ink);
+  }
+}
+
+.paper .group-sections :focus-visible {
+  outline-offset: -3px;
+}
+@container government (width < 800px) {
+  .paper .group-sections {
+    justify-content: space-between;
+    column-gap: var(--space-2);
+  }
+}
+@container government (width < 440px) {
+  .paper .group-sections :is(button, .edition-link) {
+    font-size: 0.875rem;
+    gap: var(--space-1);
+  }
+  .paper .group-sections {
+    column-gap: var(--space-1);
+  }
+}
+@container government (width < 350px) {
+  .paper .group-sections :is(button, .edition-link) {
+    font-size: 0.8125rem;
+  }
+}

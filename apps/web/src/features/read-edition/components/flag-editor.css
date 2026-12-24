@@ -1,0 +1,216 @@
+.paper .flag-holder {
+  position: relative;
+  display: grid;
+  align-items: center;
+  flex: none;
+  min-height: var(--touch-height);
+}
+.paper .flag-holder .flag-trigger {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  overflow: visible;
+}
+.paper .flag-trigger .edit-flag {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 28px;
+  height: 28px;
+  padding: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.paper .flag-trigger:hover .edit-flag {
+  color: var(--accent);
+  border-color: currentColor;
+}
+@container government (width < 800px) {
+  .paper .flag-trigger .edit-flag {
+    top: -12px;
+    bottom: auto;
+    right: -3px;
+    width: 24px;
+    height: 24px;
+    padding: 4px;
+  }
+}
+.flag-editor {
+  container: flag-options / inline-size;
+}
+.flag-proof {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+.s-dialog .flag-proof p {
+  font: 720 1.25rem/1.1 var(--serif);
+}
+.flag-proof .group-flag {
+  width: clamp(120px, 24dvh, 180px);
+  height: auto;
+}
+.flag-editor fieldset {
+  min-width: 0;
+}
+.flag-editor legend {
+  font: 670 0.875rem/1.3 var(--sans);
+  margin-bottom: var(--space-2);
+}
+.flag-editor legend span {
+  color: var(--sub);
+  font-weight: 500;
+}
+.flag-options,
+.flag-colours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+.s-dialog .flag-editor label {
+  position: relative;
+  display: grid;
+  cursor: pointer;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-1);
+  padding-block: var(--space-2);
+  min-height: var(--touch-height);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  font: 570 0.8125rem/1.2 var(--sans);
+}
+.s-dialog .flag-editor label:hover {
+  background: var(--wash);
+  border-color: var(--ink);
+}
+.s-dialog .flag-editor label:has(:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+:where(body:not([data-edition-pointer]))
+  .s-dialog
+  .flag-editor
+  label:has(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.s-dialog .flag-editor input[type="radio"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+}
+.flag-options .group-flag {
+  width: 38px;
+  height: auto;
+}
+.s-dialog .flag-colours label {
+  padding: 3px;
+  border-color: transparent;
+}
+.flag-colours .swatch {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 34px;
+  border-radius: 2px;
+}
+.flag-colours svg {
+  width: 20px;
+}
+.flag-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+.flag-controls button:first-child {
+  margin-right: auto;
+}
+.s-dialog .flag-controls button {
+  min-height: var(--touch-height);
+  font-size: 0.875rem;
+}
+@media (min-width: 420px) {
+  .flag-colours {
+    grid-template-columns: repeat(8, 1fr);
+    gap: var(--space-1);
+  }
+}
+@media (max-width: 370px) {
+  .flag-options,
+  .flag-colours {
+    gap: var(--space-1);
+  }
+  .s-dialog .flag-controls {
+    gap: var(--space-2);
+  }
+  .s-dialog .flag-options label {
+    font-size: 0.75rem;
+  }
+}
+@container flag-options (width < 17rem) {
+  .flag-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .s-dialog .flag-options label {
+    text-align: center;
+  }
+}
+@media (forced-colors: active) {
+  .s-dialog .flag-editor label:has(:checked) {
+    border: 2px solid Highlight;
+  }
+  .flag-colours .swatch {
+    forced-color-adjust: none;
+  }
+}
+
+/* Let the proof and name share a line on short screens, keeping the
+   palette and confirmation within reach at the default text size. */
+@media (max-height: 46rem) {
+  .s-dialog .inside .flag-editor {
+    gap: var(--space-3);
+  }
+  .flag-proof {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: center;
+    text-align: left;
+  }
+  .flag-proof .group-flag {
+    width: clamp(80px, 16dvh, 108px);
+  }
+  .s-dialog .flag-proof p {
+    justify-self: start;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+}
+/* A sticky footer keeps the selected colours and the action in reach even
+   when a larger system font wraps the options onto multiple rows. */
+.s-dialog .flag-controls {
+  position: sticky;
+  bottom: 0;
+  background: var(--paper);
+  padding-block: var(--space-2);
+  border-top: 1px solid var(--line);
+}
+.s-dialog .flag-editor fieldset {
+  scroll-margin-block-end: calc(var(--touch-height) + var(--space-5));
+}
+@media (height < 42rem) {
+  .s-dialog .inside .flag-editor {
+    gap: var(--space-2);
+  }
+  .s-dialog .flag-options label {
+    padding-block: var(--space-1);
+  }
+}

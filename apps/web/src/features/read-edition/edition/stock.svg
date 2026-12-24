@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 384 384">
+  <!-- One seamless tile of pulped stock, with long and short fibres at different angles. -->
+  <filter id="stock" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".68 .78" numOctaves="3" seed="41" stitchTiles="stitch" result="tooth"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".024 .054" numOctaves="4" seed="9" stitchTiles="stitch" result="pulp"/>
+    <feComposite in="tooth" in2="pulp" operator="arithmetic" k2=".86" k3=".27" k4="-.065"/>
+    <feColorMatrix values="0 0 0 0 .30  0 0 0 0 .19  0 0 0 0 .10  0 0 .75 0 -.31"/>
+  </filter>
+  <rect width="384" height="384" filter="url(#stock)"/>
+  <g stroke-width=".58" fill="none" stroke-linecap="round">
+    <path stroke="#63391d" opacity=".19" d="M56 3l2 1m55 19q3 0 6 1M9 85l4 2m4 99l5 -3m86 30l-1 5m41 -53l-6 2m117 -84l5 4m93 81l-6 1m-83 17l-3 -1m18 74q3 4 5 3m55 72l2 -6m-47 20l5 1M216 303l5 1M40 265l3 -2m43 101l6 1M128 320l3 -1m12 -19l-2 -3M333 22l-5 4M164 95l3 2M225 19l4 4"/>
+    <path stroke="#fff" opacity=".8" d="M15 22l7 -2m39 60l3 -2m72 -51l4 4m41 35l-1 4m-24 47l-6 -4M321 150l4 4m-32 89q2 3 6 4m-39 17l4 -4m-28 91l2 -3M77 294l3 4m-13 -73l5 5M226 112l2 -2m38 -61l5 2m-87 162l3 2M335 309l6 -3"/>
+  </g>
+</svg>

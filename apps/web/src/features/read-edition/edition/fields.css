@@ -1,0 +1,103 @@
+/* Standard controls on the charcoal canvas, including portalled dialogs. */
+:is(.paper, .s-dialog) [data-edition-field] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--touch-height);
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--ink);
+  background: var(--field-surface);
+  border: 1px solid #787e88;
+  border-radius: 8px;
+  box-shadow: none;
+  font: 460 1rem/1.375 var(--sans);
+  caret-color: var(--accent);
+}
+:is(.paper, .s-dialog) [data-edition-field]::placeholder {
+  color: #aaaebc;
+  opacity: 1;
+}
+:is(.paper, .s-dialog) [data-edition-field]:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+@media (forced-colors: none) {
+  body[data-edition-pointer]
+    :is(.paper, .s-dialog)
+    [data-edition-field]:focus:not([aria-invalid="true"]) {
+    border-color: var(--accent);
+    outline: none;
+  }
+}
+:is(.paper, .s-dialog) [data-edition-field][aria-invalid="true"] {
+  border-color: var(--red);
+  outline-color: var(--red);
+}
+:is(.paper, .s-dialog) select[data-edition-field] {
+  padding-inline-end: var(--space-8);
+}
+@media (forced-colors: active) {
+  :is(.paper, .s-dialog) [data-edition-field]:focus {
+    outline-color: Highlight;
+  }
+}
+
+/* Compact inline choices keep the system picker and its keyboard behavior. */
+.paper .edition-choice[data-slot] {
+  width: fit-content;
+  max-width: 100%;
+  color: var(--ink);
+}
+.paper .edition-choice select {
+  field-sizing: content;
+  width: auto;
+  max-width: 100%;
+  min-height: var(--control-height);
+  margin: 0;
+  padding: 0 calc(1rem + var(--space-3)) 0 0;
+  color: inherit;
+  font: 650 0.875rem/1.35 var(--sans);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.paper .edition-choice svg {
+  right: var(--space-1);
+  color: var(--accent);
+}
+.paper .edition-choice select:hover {
+  color: var(--accent);
+}
+.paper .edition-choice select:focus-visible {
+  outline-offset: -2px;
+}
+.paper .edition-choice option {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Paper forms share a baseline that scrolls with the writing. */
+.paper textarea.ruled-field {
+  background: repeating-linear-gradient(
+      transparent 0 calc(1lh - 3.5px),
+      var(--rule, #27231d59) calc(1lh - 2.5px),
+      transparent calc(1lh - 1.5px) 1lh
+    )
+    no-repeat local content-box;
+  color-scheme: light;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.paper textarea.ruled-field:focus {
+  --rule: var(--writing-ink, #174e78);
+  outline: 2px solid transparent;
+}
+.paper textarea.ruled-field[aria-invalid="true"] {
+  --rule: var(--pencil, #942e1e);
+}

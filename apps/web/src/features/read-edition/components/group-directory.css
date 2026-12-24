@@ -1,0 +1,80 @@
+.paper .group-directory {
+  margin-block: var(--space-2) var(--space-7);
+}
+.paper .group-directory header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.paper .group-directory h2 {
+  color: var(--ink);
+  font-size: clamp(2.75rem, 5vw, 4.25rem);
+}
+.paper .group-directory label {
+  position: relative;
+  width: min(100%, 22rem);
+}
+.paper .group-directory label svg {
+  position: absolute;
+  left: var(--space-3);
+  top: 50%;
+  translate: 0 -50%;
+  width: 18px;
+  color: var(--sub);
+}
+.paper .group-directory input {
+  padding-inline-start: var(--space-10);
+}
+.paper .group-directory > small {
+  margin-block: var(--space-3);
+}
+.paper .group-directory ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 23rem), 1fr));
+  column-gap: var(--column-gap);
+}
+.paper .group-directory li {
+  border-top: 1px solid var(--line);
+}
+.paper .group-directory .directory-entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--space-3);
+  width: 100%;
+  height: 100%;
+  padding-block: var(--space-5);
+  color: var(--ink);
+  text-align: left;
+  text-decoration: none;
+  font: 470 1.125rem/1.3 var(--serif);
+}
+.paper .directory-entry .group-flag {
+  width: clamp(40px, 5vw, 56px);
+  height: auto;
+}
+.paper .directory-entry b {
+  display: block;
+  margin-bottom: var(--space-1);
+  font: 810 1.75rem/1.05 var(--display);
+  text-transform: uppercase;
+}
+.paper .directory-entry small {
+  margin-top: var(--space-2);
+}
+.paper .directory-entry strong,
+.paper .directory-entry .read-mark {
+  color: var(--accent);
+}
+.paper .directory-entry .read-mark {
+  margin-top: var(--space-1);
+}
+.paper .directory-entry:is(:hover, :focus-visible) b {
+  text-decoration: underline;
+  text-underline-offset: 0.1em;
+  color: var(--accent);
+}

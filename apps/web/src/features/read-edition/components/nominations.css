@@ -1,0 +1,52 @@
+.paper .nominations {
+  margin-block: var(--space-3) var(--space-5);
+}
+.paper .nominations .outline,
+.paper .nominee {
+  margin-top: var(--space-3);
+}
+.paper .nominee strong {
+  display: block;
+  color: var(--accent);
+}
+.paper .nominations form {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+  font-size: 1rem;
+  color: #291d12;
+}
+.paper .nominations form strong {
+  font: 750 1.65rem/1.1 var(--serif);
+}
+.paper .nominations textarea {
+  color: inherit;
+  font: 500 1.25rem/1.25 var(--serif);
+  padding: var(--space-2);
+}
+.paper .nominations form p {
+  font-size: 0.875rem;
+}
+.paper .filing-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.paper .nominations form button {
+  color: inherit;
+  min-height: var(--touch-height);
+}
+.paper .nominations form .solid {
+  background: #241c15;
+  color: #fff4d8;
+}
+.paper .nominations form :focus-visible {
+  outline: 3px solid #78341e;
+}
+.paper .nomination-confirm {
+  margin-block: var(--space-4);
+}
+.paper .nomination-confirm button {
+  min-height: var(--touch-height);
+}

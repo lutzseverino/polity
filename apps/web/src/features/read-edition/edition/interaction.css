@@ -1,0 +1,298 @@
+@media (forced-colors: active) {
+  /* SVG currentColor otherwise resolves against the original dark theme. */
+  [data-edition="extra"] svg:not(.chamber, .citizen-ballot) {
+    forced-color-adjust: auto;
+    color: CanvasText;
+  }
+  [data-edition="extra"] :is(button, a) svg:not(.chamber, .citizen-ballot) {
+    color: ButtonText;
+  }
+  [data-edition="extra"] nav [aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .paper .decision-sheet::before,
+  .paper .decision-sheet::after {
+    display: none;
+  }
+}
+
+.paper .undo {
+  display: flex;
+  position: fixed;
+  inset: auto auto 18px 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  width: max-content;
+  max-width: 95%;
+  gap: var(--space-4);
+  z-index: 5;
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  color: var(--ink);
+  background: var(--wash);
+  box-shadow: 0 6px 22px #0006;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+}
+.paper .undo button {
+  min-height: 40px;
+}
+.paper .formalise {
+  padding-block: var(--space-4);
+  border-block: 1px solid var(--line);
+}
+.paper .formalise b {
+  font: 600 1.5rem/1.2 var(--serif);
+}
+.paper .formalise p {
+  margin: var(--space-1) 0 var(--space-3);
+}
+.paper .receipt-tools {
+  display: flex;
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+}
+.paper .receipt-tools button {
+  font-size: 0.875rem;
+}
+.paper[data-undo] {
+  padding-bottom: 80px;
+}
+.paper[data-undo] :focus-visible {
+  scroll-margin-bottom: 86px;
+}
+@media (max-height: 520px) {
+  .paper .undo {
+    bottom: 4px;
+    padding-block: 0;
+  }
+  .paper .toast.on {
+    bottom: 4px;
+    padding-block: var(--space-2);
+  }
+}
+.paper .sync-error {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-2) var(--space-3);
+  background: var(--ink);
+  color: var(--paper);
+}
+.paper .sync-error button {
+  text-decoration: underline;
+  color: inherit;
+}
+
+/* The press and ink only move on deliberate navigation or interaction. */
+@media (prefers-reduced-motion: no-preference) {
+  .paper :is(.read-mark, .go-back svg) {
+    transition: translate 0.2s ease-out;
+  }
+  .paper :is(a, button):is(:hover, :focus-visible) .read-mark {
+    translate: 3px 0;
+  }
+  .paper .go-back:is(:hover, :focus-visible) svg {
+    translate: -3px;
+  }
+  /* Match the type and plate at their two moving edges. A single solid
+     impression lands on the headline, then clears to the original ink. */
+  @media (forced-colors: none) {
+    @supports (background-clip: text) {
+      .paper [data-returning="text"] {
+        --ink-direction: to left;
+      }
+      .paper :is([data-printing], [data-returning]) [style*="--ink-pass"] {
+        transition: none;
+        --trailing: calc(var(--ink-pass) - 108%);
+        --leading: var(--ink-pass);
+      }
+      .paper
+        :is([data-printing], [data-returning])
+        [style*="--ink-pass"]:not(.correspondence) {
+        background-image:
+          linear-gradient(
+            var(--ink-direction, to right),
+            currentColor calc(var(--trailing) - 10%),
+            var(--edge-ink, var(--accent)) calc(var(--trailing) - 10%)
+              var(--trailing),
+            var(--paper) var(--trailing) var(--leading),
+            var(--edge-ink, var(--accent)) var(--leading)
+              calc(var(--leading) + 10%),
+            currentColor calc(var(--leading) + 10%)
+          ),
+          linear-gradient(
+            var(--ink-direction, to right),
+            transparent var(--trailing),
+            var(--accent) var(--trailing) var(--leading),
+            transparent var(--leading)
+          );
+        background-clip: text, border-box;
+        -webkit-text-fill-color: transparent;
+      }
+      .paper
+        :is([data-printing], [data-returning])
+        .correspondence[style*="--ink-pass"]::before {
+        content: "";
+        position: absolute;
+        pointer-events: none;
+        inset: 0;
+        background: linear-gradient(
+          var(--ink-direction, to right),
+          transparent var(--trailing),
+          var(--accent) var(--trailing) var(--leading),
+          transparent var(--leading)
+        );
+        z-index: 1;
+        mix-blend-mode: multiply;
+      }
+    }
+  }
+}
+@keyframes write-nib {
+  20% {
+    translate: -2px -2px;
+    rotate: -15deg;
+  }
+  40%,
+  80% {
+    translate: 1px 2px;
+    rotate: 4deg;
+  }
+  60% {
+    translate: 3px 0;
+    rotate: -10deg;
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0.12;
+    translate: 0 9px;
+  }
+}
+:where(body:not([data-edition-pointer]))
+  .paper
+  .story-lead:has(.headline:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.paper .story-lead .headline:focus-visible {
+  outline: none;
+}
+
+/* The outgoing edition never participates in layout or hit testing. */
+@media (prefers-reduced-motion: no-preference) {
+  .outgoing-edition {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    overflow: clip;
+    pointer-events: none;
+    clip-path: inset(var(--polity-header-height, 0px) 0 var(--bar-space, 0px));
+  }
+  /* Keep the two pages from printing over each other while the old
+     columns clear. The live headline travels above both. */
+  .outgoing-edition::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--paper);
+    /* Stay opaque until the last outgoing type has left the reader. */
+  }
+  .outgoing-edition [data-lift] {
+    visibility: hidden;
+  }
+  .outgoing-edition .columns > aside {
+    --exit-shift: 35vw 0;
+    animation: leave-edition 200ms cubic-bezier(0.28, 0.68, 0.45, 1) both;
+  }
+  .outgoing-edition :is(.columns > main, .destination) {
+    animation: leave-edition 235ms cubic-bezier(0.65, 0, 0.48, 1) both;
+  }
+  /* Give the headline a head start, then bring the group back on the
+     same path as the outgoing edition without cloning its contents. */
+  .paper [data-restore-column] {
+    animation: leave-edition 235ms cubic-bezier(0.65, 0, 0.48, 1) 90ms reverse
+      both;
+  }
+  /* Stack scrolling rows, navigation, then the travelling headline or
+     sheet. Pinned labels still need a solid backing during the return. */
+  .paper[data-reading-motion] #reading :is(.group-sections, .story-nav) {
+    z-index: 1;
+  }
+  .paper[data-reading-motion]
+    #reading
+    :is(.decision-controls, .decision-actions) {
+    z-index: auto;
+  }
+  .paper
+    [data-printing]
+    :is(
+      [data-print="headline"],
+      p[data-print="lead"][style],
+      .correspondence,
+      [data-print="sheet"]
+    ),
+  .paper
+    [data-returning="text"]
+    :is(.story-lead, [data-preview="article"], .correspondence),
+  .paper .group-preview:has([data-returning="text"]) {
+    position: relative;
+    z-index: 2;
+  }
+  /* Cover both columns while the centred title crosses the gutter.
+     The preview keeps its natural size throughout the return. */
+  .paper .columns:has(> main [data-returning="text"]) {
+    position: relative;
+  }
+  .paper .columns:has(> main [data-returning="text"])::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--paper);
+    pointer-events: none;
+    animation: reveal-column 180ms ease-out 90ms both;
+  }
+  @keyframes reveal-column {
+    from {
+      opacity: 0.94;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  /* Carry an opaque backing under the moving type. The returning deck
+     crosses its neighbouring columns before it settles into its slot. */
+  .paper
+    [data-printing]:is([data-page="story"], [data-page="post"])
+    :is([data-print="headline"], p[data-print="lead"][style]),
+  .paper [data-returning="text"] :is(.story-lead, [data-preview="article"]),
+  .paper .group-preview:has([data-returning="text"]) {
+    transition: none;
+    background-color: var(--paper);
+    box-shadow:
+      0 0 0 4px var(--paper),
+      0 0 12px 6px var(--paper);
+  }
+  .paper[data-reading-motion] {
+    overflow-x: clip;
+  }
+}
+@keyframes leave-edition {
+  0% {
+    opacity: 1;
+  }
+  42% {
+    opacity: 0.84;
+  }
+  to {
+    opacity: 0;
+    translate: var(--exit-shift, 0 40vh);
+  }
+}

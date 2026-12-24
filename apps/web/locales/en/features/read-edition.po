@@ -1,0 +1,3021 @@
+msgid ""
+msgstr ""
+"POT-Creation-Date: 2026-12-22 04:43+0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: @lingui/cli\n"
+"Language: en\n"
+"Project-Id-Version: \n"
+"Report-Msgid-Bugs-To: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Plural-Forms: \n"
+
+#: src/features/read-edition/components/Assembly.tsx:46
+msgid " · You can vote"
+msgstr " · You can vote"
+
+#: src/features/read-edition/components/Council.tsx:153
+#: src/features/read-edition/components/Council.tsx:220
+msgid " (you)"
+msgstr " (you)"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:61
+msgid "· Tap again to undo"
+msgstr "· Tap again to undo"
+
+#. placeholder {0}: story.replies.length
+#: src/features/read-edition/components/DecisionPage.tsx:93
+msgid "{0, plural, =0 {Be the first to reply} one {# public reply} other {# public replies}}"
+msgstr "{0, plural, =0 {Be the first to reply} one {# public reply} other {# public replies}}"
+
+#. placeholder {0}: matches.length
+#: src/features/read-edition/components/MotionReference.tsx:165
+msgid "{0, plural, =0 {No matches. Try another title or number.} one {1 motion} other {# motions}}"
+msgstr "{0, plural, =0 {No matches. Try another title or number.} one {1 motion} other {# motions}}"
+
+#. placeholder {0}: results.length
+#: src/features/read-edition/components/SearchPanel.tsx:90
+msgid "{0, plural, =0 {No matches} one {# match} other {# matches}}"
+msgstr "{0, plural, =0 {No matches} one {# match} other {# matches}}"
+
+#. placeholder {0}: matches.length
+#: src/features/read-edition/components/GroupDirectory.tsx:67
+msgid "{0, plural, =0 {No matching groups} one {# matching group} other {# matching groups}}"
+msgstr "{0, plural, =0 {No matching groups} one {# matching group} other {# matching groups}}"
+
+#. placeholder {0}: matches.length
+#: src/features/read-edition/components/GroupDirectory.tsx:74
+msgid "{0, plural, =0 {No public groups yet} one {# public group} other {# public groups}}"
+msgstr "{0, plural, =0 {No public groups yet} one {# public group} other {# public groups}}"
+
+#. placeholder {0}: post.replies.length
+#. placeholder {0}: story.replies.length
+#: src/features/read-edition/components/Motion.tsx:49
+#: src/features/read-edition/components/Post/Post.tsx:227
+msgid "{0, plural, =0 {Reply} one {# reply} other {# replies}}"
+msgstr "{0, plural, =0 {Reply} one {# reply} other {# replies}}"
+
+#. placeholder {0}: me.following.length
+#: src/features/read-edition/components/AccountPanel.tsx:224
+msgid "{0, plural, one {# group followed} other {# groups followed}}"
+msgstr "{0, plural, one {# group followed} other {# groups followed}}"
+
+#. placeholder {0}: entries.length
+#: src/features/read-edition/components/YourDesk.tsx:158
+msgid "{0, plural, one {# motion} other {# motions}}"
+msgstr "{0, plural, one {# motion} other {# motions}}"
+
+#. placeholder {0}: posts.length
+#: src/features/read-edition/components/PostPage.tsx:178
+msgid "{0, plural, one {# public post} other {# public posts}}"
+msgstr "{0, plural, one {# public post} other {# public posts}}"
+
+#. placeholder {0}: replies.length
+#: src/features/read-edition/components/Discussion/Discussion.tsx:58
+msgid "{0, plural, one {# public reply} other {# public replies}}"
+msgstr "{0, plural, one {# public reply} other {# public replies}}"
+
+#. placeholder {0}: open.length
+#: src/features/read-edition/components/GroupStream.tsx:138
+msgid "{0, plural, one {See # open motion} other {See all # open motions}}"
+msgstr "{0, plural, one {See # open motion} other {See all # open motions}}"
+
+#. placeholder {0}: due.length
+#: src/features/read-edition/components/EditionFeed.tsx:140
+msgid "{0, plural, one {Your vote is due} other {# votes due}}"
+msgstr "{0, plural, one {Your vote is due} other {# votes due}}"
+
+#. placeholder {0}: result.title
+#. placeholder {1}: result.office.role
+#: src/features/read-edition/components/SearchPanel.tsx:173
+msgid "{0} · {1}"
+msgstr "{0} · {1}"
+
+#. placeholder {0}: labels.status[current.status]
+#. placeholder {1}: i18n.number(current.yes)
+#. placeholder {2}: i18n.number(current.no)
+#: src/features/read-edition/components/PageNavigation.tsx:34
+msgid "{0} · {1} aye, {2} nay"
+msgstr "{0} · {1} aye, {2} nay"
+
+#. placeholder {0}: group.group
+#: src/features/read-edition/components/AccountPanel.tsx:72
+msgid "{0} · {role}"
+msgstr "{0} · {role}"
+
+#. placeholder {0}: result.group
+#. placeholder {1}: result.author
+#: src/features/read-edition/components/SearchPanel.tsx:39
+msgid "{0} · Decision · {1}"
+msgstr "{0} · Decision · {1}"
+
+#. placeholder {0}: result.group
+#. placeholder {1}: result.author
+#: src/features/read-edition/components/SearchPanel.tsx:37
+msgid "{0} · Motion by {1}"
+msgstr "{0} · Motion by {1}"
+
+#. placeholder {0}: officer.role
+#. placeholder {1}: officer.holder
+#: src/features/read-edition/components/ElectionNotice.tsx:43
+msgid "{0} {1} {duty} before the vote on <0/>."
+msgstr "{0} {1} {duty} before the vote on <0/>."
+
+#. placeholder {0}: i18n.number(m.yes)
+#. placeholder {0}: i18n.number(yes)
+#. placeholder {1}: i18n.number(m.no)
+#. placeholder {1}: i18n.number(no)
+#: src/features/read-edition/components/Clipping.tsx:42
+#: src/features/read-edition/components/VoteGraphic/VoteGraphic.tsx:203
+msgid "{0} aye, {1} nay"
+msgstr "{0} aye, {1} nay"
+
+#. placeholder {0}: i18n.number(existingGroup.population)
+#: src/features/read-edition/components/ProposalSteps.tsx:209
+msgid "{0} citizens"
+msgstr "{0} citizens"
+
+#. placeholder {0}: i18n.number(existingGroup.petition.seats)
+#: src/features/read-edition/components/ProposalSteps.tsx:227
+msgid "{0} councillors"
+msgstr "{0} councillors"
+
+#. placeholder {0}: openBallot.group
+#. placeholder {1}: openBallot.id
+#: src/features/read-edition/components/ProposalSteps.tsx:242
+msgid "{0} is already voting on this rule in motion № {1}."
+msgstr "{0} is already voting on this rule in motion № {1}."
+
+#. placeholder {0}: percent(story.publicYes, opinions)
+#. placeholder {1}: i18n.number(opinions)
+#: src/features/read-edition/components/Proceedings.tsx:75
+msgid "{0} of {1} readers are for it."
+msgstr "{0} of {1} readers are for it."
+
+#. placeholder {0}: percent(story.yes, cast)
+#: src/features/read-edition/components/Proceedings.tsx:66
+msgid "{0} of votes cast are aye."
+msgstr "{0} of votes cast are aye."
+
+#. placeholder {0}: i18n.number(hours / 24)
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:71
+msgid "{0}d left"
+msgstr "{0}d left"
+
+#. placeholder {0}: i18n.number(hours)
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:72
+msgid "{0}h left"
+msgstr "{0}h left"
+
+#. placeholder {0}: i18n.number(minutes)
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:68
+msgid "{0}m left"
+msgstr "{0}m left"
+
+#: src/features/read-edition/components/EditionFeed.tsx:113
+msgid "{articles, plural, one {# article} other {# articles}}"
+msgstr "{articles, plural, one {# article} other {# articles}}"
+
+#: src/features/read-edition/components/BallotPanel.tsx:60
+msgid "{ballotTitle} · Demo vote."
+msgstr "{ballotTitle} · Demo vote."
+
+#: src/features/read-edition/components/useMotionLabels.ts:33
+msgid "{cast} of {total} citizens voted"
+msgstr "{cast} of {total} citizens voted"
+
+#: src/features/read-edition/components/useMotionLabels.ts:20
+msgid "{cast} of {total} councillors voted"
+msgstr "{cast} of {total} councillors voted"
+
+#: src/features/read-edition/components/useMotionLabels.ts:34
+msgid "{cast} of {total} members voted"
+msgstr "{cast} of {total} members voted"
+
+#: src/features/read-edition/components/useMotionLabels.ts:21
+msgid "{cast} of {total} officeholders voted"
+msgstr "{cast} of {total} officeholders voted"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:60
+msgid "{count, plural, one {# response} other {# responses}}"
+msgstr "{count, plural, one {# response} other {# responses}}"
+
+#: src/features/read-edition/components/GroupDirectory.tsx:127
+msgid "{decisions, plural, one {# decision} other {# decisions}}"
+msgstr "{decisions, plural, one {# decision} other {# decisions}}"
+
+#: src/features/read-edition/components/WritingLimit/WritingLimit.tsx:38
+msgid "{excess, plural, one {Remove 1 character to continue.} other {Remove # characters to continue.}}"
+msgstr "{excess, plural, one {Remove 1 character to continue.} other {Remove # characters to continue.}}"
+
+#: src/features/read-edition/components/EditionFeed.tsx:178
+msgid "{filter} · All motions"
+msgstr "{filter} · All motions"
+
+#: src/features/read-edition/components/SearchPanel.tsx:33
+msgid "{group} · {institution}"
+msgstr "{group} · {institution}"
+
+#: src/features/read-edition/components/Clipping.tsx:53
+msgid "{group} · {title} · {outcome} · {tally} · {footer}"
+msgstr "{group} · {title} · {outcome} · {tally} · {footer}"
+
+#: src/features/read-edition/components/headings.ts:37
+msgid "{group} · Proposed by {author}"
+msgstr "{group} · Proposed by {author}"
+
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:87
+msgid "{hours}h ago"
+msgstr "{hours}h ago"
+
+#: src/features/read-edition/components/PollTools.tsx:25
+msgid "{label} text"
+msgstr "{label} text"
+
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:86
+msgid "{minutes}m ago"
+msgstr "{minutes}m ago"
+
+#: src/features/read-edition/components/EditionFeed.tsx:101
+msgid "{motions, plural, one {# motion} other {# motions}}"
+msgstr "{motions, plural, one {# motion} other {# motions}}"
+
+#. placeholder {0}: current.group
+#: src/features/read-edition/components/EditionDialog.tsx:189
+msgid "{name} invited you to {0}"
+msgstr "{name} invited you to {0}"
+
+#: src/features/read-edition/components/EditionDialog.tsx:216
+msgid "{name} invited you to {groupName}"
+msgstr "{name} invited you to {groupName}"
+
+#: src/features/read-edition/components/EditionFeed.tsx:107
+msgid "{notes, plural, one {# post} other {# posts}}"
+msgstr "{notes, plural, one {# post} other {# posts}}"
+
+#: src/features/read-edition/components/useMotionLabels.ts:13
+msgid "{office} vote"
+msgstr "{office} vote"
+
+#: src/features/read-edition/components/GroupDirectory.tsx:110
+#: src/features/read-edition/components/GroupPage.tsx:223
+msgid "{population, plural, one {# member} other {# members}}"
+msgstr "{population, plural, one {# member} other {# members}}"
+
+#: src/features/read-edition/components/AccountPanel.tsx:223
+msgid "{saved} saved"
+msgstr "{saved} saved"
+
+#: src/features/read-edition/components/GroupContext.tsx:136
+msgid "{seats, plural, one {Explore government · # position} other {Explore government · # positions}}"
+msgstr "{seats, plural, one {Explore government · # position} other {Explore government · # positions}}"
+
+#: src/features/read-edition/components/GroupContext.tsx:88
+msgid "{voters, plural, one {# citizen} other {# citizens}}"
+msgstr "{voters, plural, one {# citizen} other {# citizens}}"
+
+#: src/features/read-edition/components/PowerMap.tsx:57
+msgid "{voters, plural, one {# eligible voter} other {# eligible voters}}"
+msgstr "{voters, plural, one {# eligible voter} other {# eligible voters}}"
+
+#: src/features/read-edition/components/GroupContext.tsx:90
+msgid "{voters, plural, one {# member} other {# members}}"
+msgstr "{voters, plural, one {# member} other {# members}}"
+
+#: src/features/read-edition/components/GroupContext.tsx:94
+msgid "{voters, plural, one {votes on rules and elects representatives.} other {vote on rules and elect representatives.}}"
+msgstr "{voters, plural, one {votes on rules and elects representatives.} other {vote on rules and elect representatives.}}"
+
+#: src/features/read-edition/components/GroupContext.tsx:100
+msgid "{voters, plural, one {votes on rules.} other {vote on rules. One vote each.}}"
+msgstr "{voters, plural, one {votes on rules.} other {vote on rules. One vote each.}}"
+
+#: src/features/read-edition/components/GroupDirectory.tsx:120
+msgid "{votes, plural, one {# open vote} other {# open votes}}"
+msgstr "{votes, plural, one {# open vote} other {# open votes}}"
+
+#. placeholder {0}: i18n.number(story.seats - cast)
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:208
+msgid "<0/> · {0} still to vote"
+msgstr "<0/> · {0} still to vote"
+
+#: src/features/read-edition/components/EditionDialog.tsx:167
+msgid "A blank rule"
+msgstr "A blank rule"
+
+#. placeholder {0}: replacement.group
+#: src/features/read-edition/components/EditionDialog.tsx:165
+msgid "A blank rule for {0}"
+msgstr "A blank rule for {0}"
+
+#: src/features/read-edition/components/headings.ts:67
+msgid "A motion asks a group to decide a rule. The ballot says who votes."
+msgstr "A motion asks a group to decide a rule. The ballot says who votes."
+
+#: src/features/read-edition/components/Masthead.tsx:234
+msgid "About Polity"
+msgstr "About Polity"
+
+#: src/features/read-edition/components/Masthead.tsx:82
+msgid "Account · Log in or sign up"
+msgstr "Account · Log in or sign up"
+
+#: src/features/read-edition/components/PostFields.tsx:94
+msgid "Add a comment to publish…"
+msgstr "Add a comment to publish…"
+
+#: src/features/read-edition/components/MotionComposer.tsx:89
+msgid "Add reasons"
+msgstr "Add reasons"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:87
+msgid "Against"
+msgstr "Against"
+
+#. placeholder {0}: replacement.group
+#: src/features/read-edition/components/headings.ts:123
+msgid "All eligible citizens of {0} could vote. Your text, reasons and chat tally stay with the draft."
+msgstr "All eligible citizens of {0} could vote. Your text, reasons and chat tally stay with the draft."
+
+#: src/features/read-edition/components/EditionDestination.tsx:82
+#: src/features/read-edition/components/EditionIndex.tsx:115
+#: src/features/read-edition/components/ExtraEdition.tsx:208
+#: src/features/read-edition/components/GroupDirectory.tsx:50
+#: src/features/read-edition/components/headings.ts:173
+#: src/features/read-edition/components/Masthead.tsx:230
+msgid "All groups"
+msgstr "All groups"
+
+#: src/features/read-edition/components/FeedFilter.tsx:47
+msgid "All stories"
+msgstr "All stories"
+
+#: src/features/read-edition/components/AccountPanel.tsx:144
+msgid "Already have a profile? Log in"
+msgstr "Already have a profile? Log in"
+
+#: src/features/read-edition/components/YourDesk.tsx:114
+msgid "Answer a reader poll to see your opinion here."
+msgstr "Answer a reader poll to see your opinion here."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:288
+msgid "Any member can petition the council. Only councillors vote. You can join the discussion."
+msgstr "Any member can petition the council. Only councillors vote. You can join the discussion."
+
+#: src/features/read-edition/components/AccountPanel.tsx:244
+msgid "Anyone can reopen this demo profile. Logging out clears unfinished posts, edits, replies, nominations and proposals. Published writing stays visible."
+msgstr "Anyone can reopen this demo profile. Logging out clears unfinished posts, edits, replies, nominations and proposals. Published writing stays visible."
+
+#: src/features/read-edition/components/AccountPanel.tsx:188
+msgid "Anyone can try these profiles. Reloading clears demo activity."
+msgstr "Anyone can try these profiles. Reloading clears demo activity."
+
+#: src/features/read-edition/components/GroupContext.tsx:188
+msgid "Anyone with an account can reply. Members can propose rules. Each motion says who can vote."
+msgstr "Anyone with an account can reply. Members can propose rules. Each motion says who can vote."
+
+#: src/features/read-edition/components/FeedComposer.tsx:77
+#: src/features/read-edition/components/Post/Post.tsx:163
+#: src/features/read-edition/components/YourDesk.tsx:195
+msgid "Article"
+msgstr "Article"
+
+#: src/features/read-edition/components/PostFields.tsx:48
+msgid "Article title"
+msgstr "Article title"
+
+#: src/features/read-edition/hooks/useSectionLabels.ts:8
+msgid "Articles"
+msgstr "Articles"
+
+#: src/features/read-edition/components/ElectionNotice.tsx:42
+msgid "As a guest, you can’t stand or vote."
+msgstr "As a guest, you can’t stand or vote."
+
+#: src/features/read-edition/components/GroupContext.tsx:183
+msgid "As a member, you can propose rules. Look for an open ballot on motions where you can vote."
+msgstr "As a member, you can propose rules. Look for an open ballot on motions where you can vote."
+
+#: src/features/read-edition/components/MembershipRequest.tsx:41
+msgid "Ask to join"
+msgstr "Ask to join"
+
+#: src/features/read-edition/components/headings.ts:76
+msgid "Ask to join {group}"
+msgstr "Ask to join {group}"
+
+#: src/features/read-edition/components/MotionReference.tsx:119
+msgid "Attach a motion or result"
+msgstr "Attach a motion or result"
+
+#: src/features/read-edition/components/MotionReference.tsx:75
+msgid "Attach motion"
+msgstr "Attach motion"
+
+#: src/features/read-edition/components/SearchPanel.tsx:28
+msgid "Author"
+msgstr "Author"
+
+#: src/features/read-edition/components/headings.ts:182
+msgid "Author unavailable"
+msgstr "Author unavailable"
+
+#: src/features/read-edition/components/YourDesk.tsx:225
+msgid "Awaiting your vote"
+msgstr "Awaiting your vote"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:53
+msgid "aye"
+msgstr "aye"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:181
+#: src/features/read-edition/components/PollTools.tsx:110
+#: src/features/read-edition/components/useMotionLabels.ts:38
+msgid "Aye"
+msgstr "Aye"
+
+#: src/features/read-edition/components/Clipping.tsx:40
+msgid "Ayes win"
+msgstr "Ayes win"
+
+#: src/features/read-edition/components/PageNavigation.tsx:74
+msgid "Back"
+msgstr "Back"
+
+#. placeholder {0}: current.group
+#: src/features/read-edition/components/EditionDialog.tsx:207
+msgid "Back to {0}"
+msgstr "Back to {0}"
+
+#: src/features/read-edition/components/MotionReference.tsx:148
+msgid "Back to draft"
+msgstr "Back to draft"
+
+#: src/features/read-edition/components/EditionFeed.tsx:216
+msgid "Back to Home"
+msgstr "Back to Home"
+
+#: src/features/read-edition/components/AccountPanel.tsx:77
+msgid "Back to my chat result"
+msgstr "Back to my chat result"
+
+#: src/features/read-edition/components/EditionDialog.tsx:231
+msgid "Back to my motion"
+msgstr "Back to my motion"
+
+#: src/features/read-edition/components/AccountPanel.tsx:79
+#: src/features/read-edition/components/ProposalSteps.tsx:71
+msgid "Back to my poll"
+msgstr "Back to my poll"
+
+#: src/features/read-edition/components/AccountPanel.tsx:80
+msgid "Back to proposal"
+msgstr "Back to proposal"
+
+#: src/features/read-edition/components/AccountPanel.tsx:93
+msgid "Back to the paper"
+msgstr "Back to the paper"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:218
+msgid "Back to top"
+msgstr "Back to top"
+
+#: src/features/read-edition/components/FlagEditor.tsx:30
+msgid "Bands"
+msgstr "Bands"
+
+#: src/features/read-edition/components/ReplyList.tsx:207
+msgid "Be the first to reply."
+msgstr "Be the first to reply."
+
+#: src/features/read-edition/components/FlagEditor.tsx:38
+msgid "Blue"
+msgstr "Blue"
+
+#. placeholder {0}: story.source
+#: src/features/read-edition/components/Motion.tsx:93
+msgid "Borrowed from {0}"
+msgstr "Borrowed from {0}"
+
+#: src/features/read-edition/components/MotionComposer.tsx:216
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:135
+msgid "Borrowed from {source}"
+msgstr "Borrowed from {source}"
+
+#: src/features/read-edition/components/EditionDestination.tsx:97
+msgid "Browse all motions"
+msgstr "Browse all motions"
+
+#: src/features/read-edition/components/YourDesk.tsx:111
+msgid "Browse open votes"
+msgstr "Browse open votes"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:136
+msgid "Browse posts"
+msgstr "Browse posts"
+
+#. placeholder {0}: post.author
+#: src/features/read-edition/components/Post/Post.tsx:200
+msgid "By {0}"
+msgstr "By {0}"
+
+#: src/features/read-edition/components/PostPage.tsx:155
+msgid "Byline"
+msgstr "Byline"
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:156
+msgid "Bylines"
+msgstr "Bylines"
+
+#: src/features/read-edition/components/EditablePost.tsx:85
+#: src/features/read-edition/components/FlagEditor.tsx:109
+#: src/features/read-edition/components/Nominations.tsx:114
+#: src/features/read-edition/components/ReplyForm.tsx:116
+msgid "Cancel"
+msgstr "Cancel"
+
+#. placeholder {0}: entry.candidate
+#: src/features/read-edition/components/Nominations.tsx:41
+msgid "Candidate · {0}"
+msgstr "Candidate · {0}"
+
+#: src/features/read-edition/components/BallotPanel.tsx:200
+msgid "Cast final vote"
+msgstr "Cast final vote"
+
+#: src/features/read-edition/components/BallotPanel.tsx:202
+msgid "Cast final vote · Aye"
+msgstr "Cast final vote · Aye"
+
+#: src/features/read-edition/components/BallotPanel.tsx:203
+msgid "Cast final vote · Nay"
+msgstr "Cast final vote · Nay"
+
+#: src/features/read-edition/components/FeedMotion.tsx:71
+#: src/features/read-edition/components/Motion.tsx:226
+msgid "Cast your vote"
+msgstr "Cast your vote"
+
+#. placeholder {0}: selected?.title ?? ""
+#: src/features/read-edition/components/MotionReference.tsx:62
+msgid "Change attachment № {linked} · {0}"
+msgstr "Change attachment № {linked} · {0}"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:143
+msgid "Change tally"
+msgstr "Change tally"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:157
+msgid "Changes are only in this tab. Try saving again before leaving."
+msgstr "Changes are only in this tab. Try saving again before leaving."
+
+#: src/features/read-edition/hooks/useEditionRefresh.ts:23
+msgid "Checking for new stories…"
+msgstr "Checking for new stories…"
+
+#: src/features/read-edition/components/headings.ts:72
+msgid "Choose a demo profile to try voting as a member."
+msgstr "Choose a demo profile to try voting as a member."
+
+#: src/features/read-edition/components/MotionComposer.tsx:290
+#: src/features/read-edition/components/ProposalSteps.tsx:394
+msgid "Choose a group"
+msgstr "Choose a group"
+
+#: src/features/read-edition/components/headings.ts:82
+msgid "Choose a public pen name for this demo."
+msgstr "Choose a public pen name for this demo."
+
+#: src/features/read-edition/components/headings.ts:77
+msgid "Choose a public pen name. This demo marks your request as pending. Nothing is sent to the group."
+msgstr "Choose a public pen name. This demo marks your request as pending. Nothing is sent to the group."
+
+#: src/features/read-edition/components/headings.ts:165
+msgid "Choose a side, then confirm. Your vote is final and visible to members."
+msgstr "Choose a side, then confirm. Your vote is final and visible to members."
+
+#: src/features/read-edition/components/headings.ts:162
+msgid "Choose a side, then confirm. Your vote is final. Others can still vote."
+msgstr "Choose a side, then confirm. Your vote is final. Others can still vote."
+
+#: src/features/read-edition/components/AccountPanel.tsx:70
+msgid "Citizen"
+msgstr "Citizen"
+
+#: src/features/read-edition/components/useMotionLabels.ts:26
+msgid "Citizen vote"
+msgstr "Citizen vote"
+
+#: src/features/read-edition/components/Assembly.tsx:150
+msgid "Citizen votes"
+msgstr "Citizen votes"
+
+#: src/features/read-edition/components/Assembly.tsx:134
+#: src/features/read-edition/components/PowerMap.tsx:53
+#: src/features/read-edition/components/ProposalSteps.tsx:207
+msgid "Citizens"
+msgstr "Citizens"
+
+#: src/features/read-edition/components/FlagEditor.tsx:22
+msgid "Classic"
+msgstr "Classic"
+
+#: src/features/read-edition/components/EditionFeed.tsx:172
+msgid "Clear group filter for {filter}"
+msgstr "Clear group filter for {filter}"
+
+#: src/features/read-edition/components/ReplyForm.tsx:83
+msgid "Clear reply recipient"
+msgstr "Clear reply recipient"
+
+#: src/features/read-edition/components/GroupDirectory.tsx:89
+#: src/features/read-edition/components/SearchPanel.tsx:123
+msgid "Clear search"
+msgstr "Clear search"
+
+#: src/features/read-edition/components/Clipping.tsx:128
+msgid "Clipping prepared. Check your downloads."
+msgstr "Clipping prepared. Check your downloads."
+
+#: src/features/read-edition/components/GroupPage.tsx:150
+msgid "Closes first"
+msgstr "Closes first"
+
+#: src/features/read-edition/components/FlagEditor.tsx:44
+msgid "Colour"
+msgstr "Colour"
+
+#: src/features/read-edition/components/Proceedings.tsx:56
+msgid "Compare reader opinion"
+msgstr "Compare reader opinion"
+
+#: src/features/read-edition/components/Nominations.tsx:158
+msgid "Confirm discard"
+msgstr "Confirm discard"
+
+#: src/features/read-edition/components/headings.ts:164
+msgid "Confirm to cast your final vote. Members can see it. Other demo votes follow immediately."
+msgstr "Confirm to cast your final vote. Members can see it. Other demo votes follow immediately."
+
+#: src/features/read-edition/components/Nominations.tsx:156
+msgid "Confirm withdrawal"
+msgstr "Confirm withdrawal"
+
+#: src/features/read-edition/components/GroupPage.tsx:270
+msgid "Continue draft"
+msgstr "Continue draft"
+
+#: src/features/read-edition/components/FeedComposer.tsx:37
+msgid "Continue motion"
+msgstr "Continue motion"
+
+#: src/features/read-edition/components/Nominations.tsx:56
+msgid "Continue nomination"
+msgstr "Continue nomination"
+
+#: src/features/read-edition/components/GroupPage.tsx:344
+msgid "Continue petition"
+msgstr "Continue petition"
+
+#: src/features/read-edition/components/YourDesk.tsx:206
+msgid "Continue proposal"
+msgstr "Continue proposal"
+
+#: src/features/read-edition/components/EditionOverlay.tsx:28
+msgid "Continue to your groups or try a demo profile below."
+msgstr "Continue to your groups or try a demo profile below."
+
+#: src/features/read-edition/components/EditionDialog.tsx:89
+#: src/features/read-edition/components/FeedComposer.tsx:40
+#: src/features/read-edition/components/PostPage.tsx:193
+#: src/features/read-edition/components/YourDesk.tsx:174
+msgid "Continue your post"
+msgstr "Continue your post"
+
+#: src/features/read-edition/components/PollTools.tsx:45
+msgid "Copied. Paste it into your group chat."
+msgstr "Copied. Paste it into your group chat."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:361
+msgid "Copy poll"
+msgstr "Copy poll"
+
+#: src/features/read-edition/components/BallotPanel.tsx:79
+#: src/features/read-edition/components/ProposalSteps.tsx:116
+msgid "Copy result"
+msgstr "Copy result"
+
+#: src/features/read-edition/components/headings.ts:143
+msgid "Copy the poll to your group chat. Friends reply in that chat. Only you enter the totals here."
+msgstr "Copy the poll to your group chat. Friends reply in that chat. Only you enter the totals here."
+
+#: src/features/read-edition/components/FeedMotion.tsx:98
+msgid "Copy to draft"
+msgstr "Copy to draft"
+
+#: src/features/read-edition/components/FlagEditor.tsx:31
+msgid "Corners"
+msgstr "Corners"
+
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:10
+msgid "Correspondence"
+msgstr "Correspondence"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:328
+msgid "Couldn’t file the motion. Your draft is here. Try again."
+msgstr "Couldn’t file the motion. Your draft is here. Try again."
+
+#: src/features/read-edition/hooks/useEditionRefresh.ts:30
+msgid "Couldn’t refresh. You’re still reading the last edition."
+msgstr "Couldn’t refresh. You’re still reading the last edition."
+
+#: src/features/read-edition/components/Government.tsx:212
+msgid "Council business"
+msgstr "Council business"
+
+#: src/features/read-edition/components/AccountPanel.tsx:68
+msgid "Councillor"
+msgstr "Councillor"
+
+#: src/features/read-edition/components/PollTools.tsx:99
+msgid "Count at least one vote."
+msgstr "Count at least one vote."
+
+#: src/features/read-edition/components/MobileNavigation.tsx:71
+msgid "Create"
+msgstr "Create"
+
+#: src/features/read-edition/components/headings.ts:83
+msgid "Create a Polity account."
+msgstr "Create a Polity account."
+
+#: src/features/read-edition/components/MobileNavigation.tsx:61
+msgid "Create a post or motion"
+msgstr "Create a post or motion"
+
+#: src/features/read-edition/components/AccountPanel.tsx:138
+msgid "Create account and ask to join"
+msgstr "Create account and ask to join"
+
+#: src/features/read-edition/components/AccountPanel.tsx:140
+msgid "Create demo account"
+msgstr "Create demo account"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:350
+msgid "Create group & file motion"
+msgstr "Create group & file motion"
+
+#: src/features/read-edition/components/FlagEditor.tsx:24
+msgid "Curved"
+msgstr "Curved"
+
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:67
+msgid "Deadline reached"
+msgstr "Deadline reached"
+
+#: src/features/read-edition/components/PowerMap.tsx:67
+msgid "Decide the rules together, one vote each"
+msgstr "Decide the rules together, one vote each"
+
+#: src/features/read-edition/components/DecisionPage.tsx:118
+msgid "Decision actions"
+msgstr "Decision actions"
+
+#: src/features/read-edition/components/DecisionPage.tsx:49
+msgid "Decision actions and discussion"
+msgstr "Decision actions and discussion"
+
+#: src/features/read-edition/components/headings.ts:184
+msgid "Decision on {title}"
+msgstr "Decision on {title}"
+
+#: src/features/read-edition/components/GroupStream.tsx:171
+msgid "Decisions will appear here as votes close."
+msgstr "Decisions will appear here as votes close."
+
+#: src/features/read-edition/components/EditablePost.tsx:168
+msgid "Delete"
+msgstr "Delete"
+
+#: src/features/read-edition/components/EditablePost.tsx:166
+msgid "Delete post"
+msgstr "Delete post"
+
+#: src/features/read-edition/components/ReplyList.tsx:195
+msgid "Delete reply"
+msgstr "Delete reply"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:198
+msgid "Demo edition · Changes reset on reload"
+msgstr "Demo edition · Changes reset on reload"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:317
+msgid "Demo members vote as soon as you do."
+msgstr "Demo members vote as soon as you do."
+
+#: src/features/read-edition/components/MembershipRequest.tsx:51
+msgid "Demo only."
+msgstr "Demo only."
+
+#: src/features/read-edition/components/AccountPanel.tsx:156
+msgid "Demo profiles"
+msgstr "Demo profiles"
+
+#: src/features/read-edition/components/BallotPanel.tsx:63
+msgid "Demo vote."
+msgstr "Demo vote."
+
+#: src/features/read-edition/components/headings.ts:29
+msgid "Design a flag"
+msgstr "Design a flag"
+
+#: src/features/read-edition/components/AccountPanel.tsx:267
+msgid "Discard and log out"
+msgstr "Discard and log out"
+
+#. placeholder {0}: current.group
+#: src/features/read-edition/components/EditionDialog.tsx:95
+msgid "Discard and post in {0}"
+msgstr "Discard and post in {0}"
+
+#. placeholder {0}: current.group
+#: src/features/read-edition/components/EditionDialog.tsx:96
+msgid "Discard and write about {0}"
+msgstr "Discard and write about {0}"
+
+#: src/features/read-edition/components/WritingForm.tsx:83
+msgid "Discard changes"
+msgstr "Discard changes"
+
+#: src/features/read-edition/components/WritingForm.tsx:68
+msgid "Discard changes?"
+msgstr "Discard changes?"
+
+#: src/features/read-edition/components/CreateSheet.tsx:44
+#: src/features/read-edition/components/EditionDialog.tsx:115
+#: src/features/read-edition/components/Nominations.tsx:119
+#: src/features/read-edition/components/PageNavigation.tsx:90
+msgid "Discard draft"
+msgstr "Discard draft"
+
+#: src/features/read-edition/components/headings.ts:109
+msgid "Discard this post?"
+msgstr "Discard this post?"
+
+#: src/features/read-edition/components/headings.ts:113
+msgid "Discard this proposal?"
+msgstr "Discard this proposal?"
+
+#: src/features/read-edition/components/headings.ts:34
+msgid "Discard unfinished work?"
+msgstr "Discard unfinished work?"
+
+#: src/features/read-edition/components/Nominations.tsx:138
+msgid "Discard your private draft? Filed statements stay public."
+msgstr "Discard your private draft? Filed statements stay public."
+
+#: src/features/read-edition/components/EditionIndex.tsx:83
+msgid "Discover groups"
+msgstr "Discover groups"
+
+#: src/features/read-edition/components/Discussion/Discussion.tsx:52
+#: src/features/read-edition/components/PageNavigation.tsx:98
+msgid "Discussion"
+msgstr "Discussion"
+
+#: src/features/read-edition/components/headings.ts:101
+msgid "Discussion · {title}"
+msgstr "Discussion · {title}"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:242
+msgid "Dismiss"
+msgstr "Dismiss"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:202
+msgid "Disposition"
+msgstr "Disposition"
+
+#: src/features/read-edition/components/CreationModes.tsx:51
+msgid "Draft"
+msgstr "Draft"
+
+#: src/features/read-edition/components/MotionComposer.tsx:70
+msgid "Draft a motion"
+msgstr "Draft a motion"
+
+#: src/features/read-edition/components/EditionDialog.tsx:120
+msgid "Draft discarded."
+msgstr "Draft discarded."
+
+#: src/features/read-edition/components/PageNavigation.tsx:78
+msgid "Draft kept until reload"
+msgstr "Draft kept until reload"
+
+#: src/features/read-edition/components/Nominations.tsx:92
+msgid "Drafts stay private. Filing adds your name and statement to the candidate list in this demo until you withdraw or reload."
+msgstr "Drafts stay private. Filing adds your name and statement to the candidate list in this demo until you withdraw or reload."
+
+#: src/features/read-edition/components/GroupPage.tsx:317
+msgid "due"
+msgstr "due"
+
+#: src/features/read-edition/components/AccountPanel.tsx:114
+msgid "e.g. Scout"
+msgstr "e.g. Scout"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:265
+msgid "e.g. The Dinner Committee"
+msgstr "e.g. The Dinner Committee"
+
+#: src/features/read-edition/components/EditablePost.tsx:164
+msgid "Edit"
+msgstr "Edit"
+
+#: src/features/read-edition/components/Nominations.tsx:58
+msgid "Edit nomination"
+msgstr "Edit nomination"
+
+#: src/features/read-edition/components/EditablePost.tsx:64
+#: src/features/read-edition/components/EditablePost.tsx:160
+msgid "Edit post"
+msgstr "Edit post"
+
+#: src/features/read-edition/components/MotionComposer.tsx:89
+msgid "Edit reasons"
+msgstr "Edit reasons"
+
+#: src/features/read-edition/components/ReplyForm.tsx:64
+#: src/features/read-edition/components/ReplyList.tsx:186
+msgid "Edit reply"
+msgstr "Edit reply"
+
+#: src/features/read-edition/components/MotionComposer.tsx:86
+#: src/features/read-edition/components/ProposalSteps.tsx:76
+msgid "Edit rule"
+msgstr "Edit rule"
+
+#: src/features/read-edition/components/EditablePost.tsx:73
+msgid "Edit your post"
+msgstr "Edit your post"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:202
+msgid "Edition links"
+msgstr "Edition links"
+
+#: src/features/read-edition/components/Masthead.tsx:191
+msgid "Edition navigation"
+msgstr "Edition navigation"
+
+#: src/features/read-edition/hooks/useEditionRefresh.ts:18
+#: src/features/read-edition/hooks/useEditionRefresh.ts:31
+msgid "Edition refreshed."
+msgstr "Edition refreshed."
+
+#: src/features/read-edition/components/headings.ts:55
+msgid "Enter the replies from your chat. This informal tally stays on this page and never counts as a member vote."
+msgstr "Enter the replies from your chat. This informal tally stays on this page and never counts as a member vote."
+
+#: src/features/read-edition/components/headings.ts:54
+msgid "Enter the replies from your chat. This informal tally stays on this page and never counts toward the official vote."
+msgstr "Enter the replies from your chat. This informal tally stays on this page and never counts toward the official vote."
+
+#: src/features/read-edition/components/PollTools.tsx:97
+msgid "Enter whole numbers from 0 to 999."
+msgstr "Enter whole numbers from 0 to 999."
+
+#: src/features/read-edition/components/Assembly.tsx:138
+msgid "Every eligible citizen has one vote on public rules. You don’t need to hold office."
+msgstr "Every eligible citizen has one vote on public rules. You don’t need to hold office."
+
+#: src/features/read-edition/components/GroupContext.tsx:142
+msgid "Explore government"
+msgstr "Explore government"
+
+#: src/features/read-edition/components/GroupContext.tsx:41
+msgid "Featured offices"
+msgstr "Featured offices"
+
+#: src/features/read-edition/components/headings.ts:151
+msgid "File a motion"
+msgstr "File a motion"
+
+#: src/features/read-edition/components/headings.ts:147
+msgid "File a petition"
+msgstr "File a petition"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:349
+msgid "File motion"
+msgstr "File motion"
+
+#: src/features/read-edition/components/Nominations.tsx:107
+msgid "File nomination"
+msgstr "File nomination"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:129
+msgid "File the motion for a citizen vote. The chat tally stays separate."
+msgstr "File the motion for a citizen vote. The chat tally stays separate."
+
+#: src/features/read-edition/components/MotionComposer.tsx:301
+msgid "File the motion for a citizen vote. The motion and your pen name will be public in this demo."
+msgstr "File the motion for a citizen vote. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:130
+msgid "File the motion for a member vote. The chat tally stays separate."
+msgstr "File the motion for a member vote. The chat tally stays separate."
+
+#: src/features/read-edition/components/MotionComposer.tsx:302
+msgid "File the motion for a member vote. The motion and your pen name will be public in this demo."
+msgstr "File the motion for a member vote. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:391
+msgid "File the motion with a group. Only members’ votes count."
+msgstr "File the motion with a group. Only members’ votes count."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:390
+msgid "File the motion with the group. Only eligible citizens vote."
+msgstr "File the motion with the group. Only eligible citizens vote."
+
+#: src/features/read-edition/components/MotionByline.tsx:45
+msgid "Filed"
+msgstr "Filed"
+
+#. placeholder {0}: i18n.date(date, { dateStyle: "medium", timeStyle: "short" })
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:108
+msgid "Filed {0}"
+msgstr "Filed {0}"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:323
+msgid "Filing motion…"
+msgstr "Filing motion…"
+
+#: src/features/read-edition/components/headings.ts:153
+msgid "Filing opens the citizen vote. The motion and your pen name will be public in this demo."
+msgstr "Filing opens the citizen vote. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/headings.ts:154
+msgid "Filing opens the member vote. The motion and your pen name will be public in this demo."
+msgstr "Filing opens the member vote. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/FeedFilter.tsx:36
+msgid "Filter Home"
+msgstr "Filter Home"
+
+#: src/features/read-edition/components/YourDesk.tsx:141
+msgid "Find a group"
+msgstr "Find a group"
+
+#: src/features/read-edition/components/headings.ts:99
+msgid "Find a group, motion, post, author or public office."
+msgstr "Find a group, motion, post, author or public office."
+
+#: src/features/read-edition/hooks/useEditionRefresh.ts:28
+msgid "Finish saving your changes before refreshing."
+msgstr "Finish saving your changes before refreshing."
+
+#. placeholder {0}: current.group
+#: src/features/read-edition/hooks/useGroupRegister.ts:33
+msgid "Flag updated for {0} in this preview."
+msgstr "Flag updated for {0} in this preview."
+
+#: src/features/read-edition/components/FollowButton/FollowButton.tsx:33
+msgid "Follow"
+msgstr "Follow"
+
+#. placeholder {0}: m.group
+#: src/features/read-edition/components/FeedMotion.tsx:142
+msgid "Follow {0}"
+msgstr "Follow {0}"
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:59
+msgid "Follow {author}"
+msgstr "Follow {author}"
+
+#: src/features/read-edition/components/YourDesk.tsx:144
+msgid "Follow a group or post a motion to start your own."
+msgstr "Follow a group or post a motion to start your own."
+
+#: src/features/read-edition/components/EditionFeed.tsx:237
+msgid "Follow groups and writers to see their updates. Joining a group doesn’t automatically follow it."
+msgstr "Follow groups and writers to see their updates. Joining a group doesn’t automatically follow it."
+
+#: src/features/read-edition/components/FollowButton/FollowButton.tsx:28
+#: src/features/read-edition/components/YourDesk.tsx:157
+#: src/features/read-edition/hooks/useSectionLabels.ts:13
+msgid "Following"
+msgstr "Following"
+
+#. placeholder {0}: m.group
+#: src/features/read-edition/components/FeedMotion.tsx:142
+#: src/features/read-edition/components/FeedMotion.tsx:152
+msgid "Following {0}"
+msgstr "Following {0}"
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:59
+msgid "Following {author}"
+msgstr "Following {author}"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:87
+msgid "For"
+msgstr "For"
+
+#: src/features/read-edition/components/AccountPanel.tsx:132
+msgid "For a real account, follow a group invitation."
+msgstr "For a real account, follow a group invitation."
+
+#: src/features/read-edition/components/ExtraEdition.tsx:91
+#: src/features/read-edition/components/GroupPage.tsx:173
+msgid "For you"
+msgstr "For you"
+
+#: src/features/read-edition/components/FlagEditor.tsx:25
+msgid "Forked"
+msgstr "Forked"
+
+#: src/features/read-edition/components/EditionDialog.tsx:225
+msgid "Friends would open a private invitation and choose a pen name. In this demo, Sol and Kit take those seats when you create the group."
+msgstr "Friends would open a private invitation and choose a pen name. In this demo, Sol and Kit take those seats when you create the group."
+
+#: src/features/read-edition/components/EditionRail.tsx:22
+msgid "From across Polity"
+msgstr "From across Polity"
+
+#: src/features/read-edition/hooks/useProposal.ts:47
+msgid "Give every housemate one veto over the party playlist."
+msgstr "Give every housemate one veto over the party playlist."
+
+#: src/features/read-edition/components/MotionComposer.tsx:245
+msgid "Give me an idea"
+msgstr "Give me an idea"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:258
+msgid "Go to the open ballot"
+msgstr "Go to the open ballot"
+
+#: src/features/read-edition/components/FlagEditor.tsx:34
+msgid "Gold"
+msgstr "Gold"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:83
+#: src/features/read-edition/components/GroupPage.tsx:176
+msgid "Government"
+msgstr "Government"
+
+#: src/features/read-edition/components/Government.tsx:130
+msgid "Government map"
+msgstr "Government map"
+
+#: src/features/read-edition/components/PowerMap.tsx:41
+msgid "Government structure"
+msgstr "Government structure"
+
+#: src/features/read-edition/components/EditionIndex.tsx:53
+msgid "group"
+msgstr "group"
+
+#: src/features/read-edition/components/SearchPanel.tsx:35
+msgid "Group"
+msgstr "Group"
+
+#: src/features/read-edition/components/Charter.tsx:17
+#: src/features/read-edition/components/ExtraEdition.tsx:79
+#: src/features/read-edition/components/PowerMap.tsx:138
+msgid "Group charter"
+msgstr "Group charter"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:111
+msgid "Group chat"
+msgstr "Group chat"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:264
+msgid "Group name"
+msgstr "Group name"
+
+#: src/features/read-edition/components/GroupPage.tsx:299
+msgid "Group sections"
+msgstr "Group sections"
+
+#: src/features/read-edition/components/PostEditor.tsx:96
+msgid "Group unavailable"
+msgstr "Group unavailable"
+
+#: src/features/read-edition/components/MobileNavigation.tsx:56
+#: src/features/read-edition/components/YourDesk.tsx:138
+msgid "Groups"
+msgstr "Groups"
+
+#: src/features/read-edition/components/Masthead.tsx:72
+msgid "Groups make their own rules."
+msgstr "Groups make their own rules."
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:32
+#: src/features/read-edition/components/ReplyForm.tsx:43
+msgid "Guest"
+msgstr "Guest"
+
+#: src/features/read-edition/components/YourDesk.tsx:99
+msgid "Guest · Until reload"
+msgstr "Guest · Until reload"
+
+#: src/features/read-edition/components/PostFields.tsx:59
+msgid "Headline"
+msgstr "Headline"
+
+#: src/features/read-edition/components/PostFields.tsx:130
+msgid "Hide title"
+msgstr "Hide title"
+
+#: src/features/read-edition/components/Masthead.tsx:99
+#: src/features/read-edition/hooks/useSectionLabels.ts:10
+msgid "Home"
+msgstr "Home"
+
+#: src/features/read-edition/components/EditionFeed.tsx:91
+msgid "Home feed"
+msgstr "Home feed"
+
+#: src/features/read-edition/components/headings.ts:52
+#: src/features/read-edition/components/ProposalSteps.tsx:366
+msgid "How did they vote?"
+msgstr "How did they vote?"
+
+#: src/features/read-edition/components/EditionIndex.tsx:120
+#: src/features/read-edition/components/FeedFilter.tsx:54
+#: src/features/read-edition/components/Masthead.tsx:237
+#: src/features/read-edition/components/PostPage.tsx:173
+msgid "How it works"
+msgstr "How it works"
+
+#: src/features/read-edition/components/headings.ts:66
+msgid "How Polity works"
+msgstr "How Polity works"
+
+#: src/features/read-edition/components/MotionComposer.tsx:60
+msgid "I move that…"
+msgstr "I move that…"
+
+#: src/features/read-edition/components/MotionComposer.tsx:61
+msgid "I’m asking because…"
+msgstr "I’m asking because…"
+
+#: src/features/read-edition/components/Clipping.tsx:136
+msgid "Image unavailable. You can still copy the result below."
+msgstr "Image unavailable. You can still copy the result below."
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:84
+msgid "Imagine you’re one of five friends in the Friday Club. The others are split. Do you want this rule?"
+msgstr "Imagine you’re one of five friends in the Friday Club. The others are split. Do you want this rule?"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:128
+msgid "In a citizen vote, eligible members decide. In a council vote, only councillors decide. Reader opinions never change either result."
+msgstr "In a citizen vote, eligible members decide. In a council vote, only councillors decide. Reader opinions never change either result."
+
+#: src/features/read-edition/components/EditionRail.tsx:26
+msgid "In reply"
+msgstr "In reply"
+
+#: src/features/read-edition/components/MotionComposer.tsx:186
+msgid "In support (optional)"
+msgstr "In support (optional)"
+
+#: src/features/read-edition/components/DecisionPage.tsx:59
+msgid "Individual votes stay out of shared results."
+msgstr "Individual votes stay out of shared results."
+
+#: src/features/read-edition/components/GroupPage.tsx:286
+msgid "Invite friends"
+msgstr "Invite friends"
+
+#: src/features/read-edition/components/headings.ts:62
+msgid "Invite your friends"
+msgstr "Invite your friends"
+
+#: src/features/read-edition/components/FlagEditor.tsx:35
+msgid "Ivory"
+msgstr "Ivory"
+
+#: src/features/read-edition/components/EditionDialog.tsx:194
+msgid "Join to propose rules and vote on new motions. The group publishes its decisions in Polity."
+msgstr "Join to propose rules and vote on new motions. The group publishes its decisions in Polity."
+
+#. placeholder {0}: draft.trim()
+#: src/features/read-edition/components/EditionDialog.tsx:221
+msgid "Join to vote on “{0}”"
+msgstr "Join to vote on “{0}”"
+
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:85
+msgid "Just now"
+msgstr "Just now"
+
+#: src/features/read-edition/components/Nominations.tsx:112
+msgid "Keep draft"
+msgstr "Keep draft"
+
+#: src/features/read-edition/components/EditionDialog.tsx:113
+#: src/features/read-edition/components/Nominations.tsx:145
+#: src/features/read-edition/components/WritingForm.tsx:80
+msgid "Keep editing"
+msgstr "Keep editing"
+
+#: src/features/read-edition/components/EditionDialog.tsx:132
+#: src/features/read-edition/components/EditionDialog.tsx:173
+msgid "Keep editing my draft"
+msgstr "Keep editing my draft"
+
+#: src/features/read-edition/components/headings.ts:104
+msgid "Keep writing your draft or discard it to start a new post."
+msgstr "Keep writing your draft or discard it to start a new post."
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:47
+msgid "Last one to arrive buys the chips."
+msgstr "Last one to arrive buys the chips."
+
+#: src/features/read-edition/components/GroupStream.tsx:161
+msgid "Latest from the group"
+msgstr "Latest from the group"
+
+#: src/features/read-edition/components/GroupStream.tsx:116
+msgid "Latest motion"
+msgstr "Latest motion"
+
+#: src/features/read-edition/hooks/useDraftWarning.ts:12
+msgid "Leave the demo? Your unpublished work will be lost."
+msgstr "Leave the demo? Your unpublished work will be lost."
+
+#. placeholder {0}: i18n.number(post.likes)
+#: src/features/read-edition/components/Post/Post.tsx:242
+msgid "Like {0}"
+msgstr "Like {0}"
+
+#: src/features/read-edition/components/FlagEditor.tsx:40
+msgid "Lilac"
+msgstr "Lilac"
+
+#: src/features/read-edition/components/ReplyList.tsx:126
+msgid "Linked reply"
+msgstr "Linked reply"
+
+#: src/features/read-edition/components/LoadMore/LoadMore.tsx:41
+msgid "Load more"
+msgstr "Load more"
+
+#: src/features/read-edition/components/AccountPanel.tsx:180
+#: src/features/read-edition/components/AccountPanel.tsx:208
+#: src/features/read-edition/components/headings.ts:70
+#: src/features/read-edition/components/Masthead.tsx:159
+#: src/features/read-edition/components/ProposalSteps.tsx:399
+msgid "Log in"
+msgstr "Log in"
+
+#: src/features/read-edition/components/AccountPanel.tsx:176
+msgid "Log in as {profile}"
+msgstr "Log in as {profile}"
+
+#: src/features/read-edition/components/AccountPanel.tsx:258
+msgid "Log out"
+msgstr "Log out"
+
+#: src/features/read-edition/hooks/useEditionAccount.ts:71
+msgid "Logged out. You’re reading as a guest."
+msgstr "Logged out. You’re reading as a guest."
+
+#: src/features/read-edition/components/headings.ts:35
+msgid "Logging out clears draft proposals, chat tallies, unfinished posts, nomination drafts, edits and replies. Published writing stays public in this demo."
+msgstr "Logging out clears draft proposals, chat tallies, unfinished posts, nomination drafts, edits and replies. Published writing stays public in this demo."
+
+#: src/features/read-edition/components/PollTools.tsx:141
+msgid "Make a result clipping"
+msgstr "Make a result clipping"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:123
+msgid "Make it a group rule?"
+msgstr "Make it a group rule?"
+
+#: src/features/read-edition/components/headings.ts:95
+msgid "Manage your Polity account."
+msgstr "Manage your Polity account."
+
+#: src/features/read-edition/components/AccountPanel.tsx:71
+#: src/features/read-edition/components/GroupPage.tsx:212
+#: src/features/read-edition/components/YourDesk.tsx:157
+msgid "Member"
+msgstr "Member"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:51
+#: src/features/read-edition/components/HowPolityWorks.tsx:95
+#: src/features/read-edition/components/useMotionLabels.ts:26
+msgid "Member vote"
+msgstr "Member vote"
+
+#: src/features/read-edition/components/BallotPanel.tsx:64
+msgid "Member vote."
+msgstr "Member vote."
+
+#: src/features/read-edition/components/Assembly.tsx:150
+msgid "Member votes"
+msgstr "Member votes"
+
+#: src/features/read-edition/components/Assembly.tsx:134
+#: src/features/read-edition/components/PowerMap.tsx:53
+msgid "Members"
+msgstr "Members"
+
+#: src/features/read-edition/components/Assembly.tsx:143
+msgid "Members propose rules and vote directly. Each member has one vote."
+msgstr "Members propose rules and vote directly. Each member has one vote."
+
+#: src/features/read-edition/components/CreationModes.tsx:40
+msgid "Motion"
+msgstr "Motion"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:163
+msgid "Motion before the group"
+msgstr "Motion before the group"
+
+#: src/features/read-edition/components/FeedMotion.tsx:68
+msgid "Motion filed"
+msgstr "Motion filed"
+
+#: src/features/read-edition/hooks/useProposal.ts:192
+msgid "Motion filed. Only councillors vote. You can join the discussion."
+msgstr "Motion filed. Only councillors vote. You can join the discussion."
+
+#: src/features/read-edition/hooks/useProposal.ts:193
+msgid "Motion filed. Your ballot is ready."
+msgstr "Motion filed. Your ballot is ready."
+
+#. placeholder {0}: current.id
+#. placeholder {0}: latest.story.id
+#. placeholder {0}: motion.id
+#: src/features/read-edition/components/Assembly.tsx:38
+#: src/features/read-edition/components/BallotPanel.tsx:91
+#: src/features/read-edition/components/BallotPanel.tsx:100
+#: src/features/read-edition/components/Council.tsx:237
+#: src/features/read-edition/components/GroupContext.tsx:176
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:48
+#: src/features/read-edition/components/MotionByline.tsx:19
+#: src/features/read-edition/components/MotionQuote/MotionQuote.tsx:29
+#: src/features/read-edition/components/PageNavigation.tsx:44
+#: src/features/read-edition/components/Proceedings.tsx:59
+msgid "Motion № {0}"
+msgstr "Motion № {0}"
+
+#: src/features/read-edition/components/headings.ts:43
+msgid "Motion passed"
+msgstr "Motion passed"
+
+#: src/features/read-edition/components/headings.ts:44
+msgid "Motion rejected"
+msgstr "Motion rejected"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:52
+msgid "Motion to adopt a rule"
+msgstr "Motion to adopt a rule"
+
+#: src/features/read-edition/components/MotionReference.tsx:71
+msgid "Motion unavailable"
+msgstr "Motion unavailable"
+
+#: src/features/read-edition/components/YourDesk.tsx:203
+#: src/features/read-edition/hooks/useSectionLabels.ts:9
+msgid "Motions"
+msgstr "Motions"
+
+#: src/features/read-edition/components/EditionIndex.tsx:83
+msgid "My groups"
+msgstr "My groups"
+
+#: src/features/read-edition/components/AccountPanel.tsx:235
+msgid "My writing"
+msgstr "My writing"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:53
+msgid "nay"
+msgstr "nay"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:187
+#: src/features/read-edition/components/PollTools.tsx:110
+#: src/features/read-edition/components/useMotionLabels.ts:38
+msgid "Nay"
+msgstr "Nay"
+
+#: src/features/read-edition/components/Clipping.tsx:41
+msgid "Nays win"
+msgstr "Nays win"
+
+#: src/features/read-edition/components/headings.ts:32
+msgid "New"
+msgstr "New"
+
+#: src/features/read-edition/components/AccountPanel.tsx:194
+msgid "New here? Sign up"
+msgstr "New here? Sign up"
+
+#: src/features/read-edition/components/FeedComposer.tsx:38
+#: src/features/read-edition/components/headings.ts:138
+msgid "New motion"
+msgstr "New motion"
+
+#. placeholder {0}: next.id
+#: src/features/read-edition/components/BallotPanel.tsx:126
+msgid "Next ballot · № {0}"
+msgstr "Next ballot · № {0}"
+
+#. placeholder {0}: institution.name
+#: src/features/read-edition/components/Council.tsx:200
+msgid "Next office in {0}"
+msgstr "Next office in {0}"
+
+#. placeholder {0}: institution.name
+#: src/features/read-edition/components/Council.tsx:199
+msgid "Next seat in {0}"
+msgstr "Next seat in {0}"
+
+#: src/features/read-edition/components/EditionFeed.tsx:240
+msgid "No articles yet."
+msgstr "No articles yet."
+
+#: src/features/read-edition/components/EditionFeed.tsx:243
+msgid "No decisions yet."
+msgstr "No decisions yet."
+
+#: src/features/read-edition/components/GroupStream.tsx:127
+#: src/features/read-edition/components/GroupStream.tsx:166
+msgid "No motions are open for voting."
+msgstr "No motions are open for voting."
+
+#: src/features/read-edition/components/EditionFeed.tsx:242
+msgid "No motions yet."
+msgstr "No motions yet."
+
+#: src/features/read-edition/components/YourDesk.tsx:182
+msgid "No posts or articles yet."
+msgstr "No posts or articles yet."
+
+#: src/features/read-edition/components/EditionFeed.tsx:241
+msgid "No posts yet."
+msgstr "No posts yet."
+
+#: src/features/read-edition/components/PostPage.tsx:215
+msgid "No public posts yet."
+msgstr "No public posts yet."
+
+#: src/features/read-edition/components/EditionFeed.tsx:119
+#: src/features/read-edition/components/EditionFeed.tsx:239
+msgid "No stories yet."
+msgstr "No stories yet."
+
+#: src/features/read-edition/components/EditionFeed.tsx:244
+msgid "No votes are open."
+msgstr "No votes are open."
+
+#: src/features/read-edition/components/Nominations.tsx:77
+msgid "Nomination of {viewer}"
+msgstr "Nomination of {viewer}"
+
+#: src/features/read-edition/components/ElectionNotice.tsx:36
+msgid "Nominations closed on <0/>"
+msgstr "Nominations closed on <0/>"
+
+#: src/features/read-edition/components/ElectionNotice.tsx:32
+msgid "Nominations open until <0/>"
+msgstr "Nominations open until <0/>"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:56
+msgid "of readers are for it"
+msgstr "of readers are for it"
+
+#. placeholder {0}: selected + 1
+#: src/features/read-edition/components/Council.tsx:181
+msgid "Office {0} of {count}"
+msgstr "Office {0} of {count}"
+
+#: src/features/read-edition/components/useMotionLabels.ts:11
+msgid "Officeholder"
+msgstr "Officeholder"
+
+#: src/features/read-edition/components/OfficeDuties.tsx:27
+msgid "Official duties"
+msgstr "Official duties"
+
+#: src/features/read-edition/components/headings.ts:27
+msgid "Official motion"
+msgstr "Official motion"
+
+#. placeholder {0}: story.id
+#: src/features/read-edition/components/MotionByline.tsx:20
+msgid "Official motion № {0}"
+msgstr "Official motion № {0}"
+
+#: src/features/read-edition/components/EditionRail.tsx:50
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:41
+msgid "On the record"
+msgstr "On the record"
+
+#: src/features/read-edition/components/Proceedings.tsx:121
+msgid "One vote left"
+msgstr "One vote left"
+
+#. placeholder {0}: story.group
+#: src/features/read-edition/components/Proceedings.tsx:128
+msgid "Only {0} members can break this tie."
+msgstr "Only {0} members can break this tie."
+
+#. placeholder {0}: replacement.group
+#: src/features/read-edition/components/headings.ts:122
+msgid "Only councillors at {0} could vote. Your text, reasons and chat tally stay with the draft."
+msgstr "Only councillors at {0} could vote. Your text, reasons and chat tally stay with the draft."
+
+#: src/features/read-edition/components/useMotionLabels.ts:16
+msgid "Only councillors vote."
+msgstr "Only councillors vote."
+
+#: src/features/read-edition/components/useMotionLabels.ts:29
+msgid "Only eligible citizens vote."
+msgstr "Only eligible citizens vote."
+
+#: src/features/read-edition/components/MembershipRequest.tsx:49
+msgid "Only eligible members can vote."
+msgstr "Only eligible members can vote."
+
+#: src/features/read-edition/components/MotionComposer.tsx:114
+msgid "Only members can file a motion in {restrictedGroup}. You can draft privately and poll your friends in a chat."
+msgstr "Only members can file a motion in {restrictedGroup}. You can draft privately and poll your friends in a chat."
+
+#. placeholder {0}: existingGroup.name
+#: src/features/read-edition/components/ProposalSteps.tsx:295
+msgid "Only members of {0} can vote."
+msgstr "Only members of {0} can vote."
+
+#: src/features/read-edition/components/useMotionLabels.ts:30
+msgid "Only members vote."
+msgstr "Only members vote."
+
+#: src/features/read-edition/components/useMotionLabels.ts:17
+msgid "Only officeholders vote."
+msgstr "Only officeholders vote."
+
+#: src/features/read-edition/components/headings.ts:30
+msgid "Only you see this preview. Reload to restore the original."
+msgstr "Only you see this preview. Reload to restore the original."
+
+#: src/features/read-edition/components/useMotionLabels.ts:37
+msgid "Open"
+msgstr "Open"
+
+#: src/features/read-edition/components/DecisionPage.tsx:88
+msgid "Open discussion"
+msgstr "Open discussion"
+
+#: src/features/read-edition/components/GroupStream.tsx:118
+msgid "Open motions"
+msgstr "Open motions"
+
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:39
+msgid "Open vote"
+msgstr "Open vote"
+
+#: src/features/read-edition/components/EditionFeed.tsx:146
+#: src/features/read-edition/hooks/useSectionLabels.ts:11
+msgid "Open votes"
+msgstr "Open votes"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:59
+msgid "Opinion only"
+msgstr "Opinion only"
+
+#: src/features/read-edition/components/YourDesk.tsx:103
+msgid "Opinions"
+msgstr "Opinions"
+
+#: src/features/read-edition/components/FlagEditor.tsx:41
+msgid "Orange"
+msgstr "Orange"
+
+#: src/features/read-edition/components/ReplyList.tsx:133
+msgid "Original reply deleted"
+msgstr "Original reply deleted"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:61
+msgid "Page 1 of 1"
+msgstr "Page 1 of 1"
+
+#: src/features/read-edition/components/BallotPanel.tsx:65
+#: src/features/read-edition/components/Clipping.tsx:35
+#: src/features/read-edition/components/HowPolityWorks.tsx:59
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:228
+#: src/features/read-edition/components/useMotionLabels.ts:37
+msgid "Passed"
+msgstr "Passed"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:370
+msgid "Paste it in your chat, then come back here to count the replies. Reloading clears the poll."
+msgstr "Paste it in your chat, then come back here to count the replies. Reloading clears the poll."
+
+#: src/features/read-edition/components/FlagEditor.tsx:44
+msgid "Pattern"
+msgstr "Pattern"
+
+#: src/features/read-edition/components/AccountPanel.tsx:113
+msgid "Pen name"
+msgstr "Pen name"
+
+#: src/features/read-edition/components/Government.tsx:202
+msgid "Petition the council"
+msgstr "Petition the council"
+
+#. placeholder {0}: edition.destination.petition.name
+#. placeholder {0}: petition.name
+#: src/features/read-edition/components/EditionDestination.tsx:219
+#: src/features/read-edition/components/MotionComposer.tsx:95
+msgid "Petition to the {0}"
+msgstr "Petition to the {0}"
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:159
+msgid "Pick a writer to read their posts."
+msgstr "Pick a writer to read their posts."
+
+#: src/features/read-edition/components/FlagEditor.tsx:37
+msgid "Pine"
+msgstr "Pine"
+
+#: src/features/read-edition/components/FlagEditor.tsx:28
+msgid "Plain"
+msgstr "Plain"
+
+#: src/features/read-edition/components/Clipping.tsx:51
+msgid "Polity · Group decision"
+msgstr "Polity · Group decision"
+
+#: src/features/read-edition/components/Clipping.tsx:52
+msgid "Polity · Informal chat result"
+msgstr "Polity · Informal chat result"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:57
+msgid "Polity · Motions"
+msgstr "Polity · Motions"
+
+#: src/features/read-edition/components/Clipping.tsx:50
+msgid "Polity · Simulated group decision"
+msgstr "Polity · Simulated group decision"
+
+#: src/features/read-edition/components/Clipping.tsx:45
+msgid "Polity / {ballotTitle}"
+msgstr "Polity / {ballotTitle}"
+
+#: src/features/read-edition/components/Clipping.tsx:47
+msgid "Polity / Chat poll"
+msgstr "Polity / Chat poll"
+
+#: src/features/read-edition/components/Clipping.tsx:46
+msgid "Polity / Member vote"
+msgstr "Polity / Member vote"
+
+#. placeholder {0}: i18n.number(yes)
+#. placeholder {1}: i18n.number(no)
+#: src/features/read-edition/components/BallotPanel.tsx:80
+msgid "Polity • {group}\n"
+"{title}\n"
+"{result} · {0} aye, {1} nay. {editionLabel}"
+msgstr "Polity • {group}\n"
+"{title}\n"
+"{result} · {0} aye, {1} nay. {editionLabel}"
+
+#. placeholder {0}: count[0]
+#. placeholder {1}: count[1]
+#: src/features/read-edition/components/ProposalSteps.tsx:117
+msgid "Polity • Chat poll\n"
+"{draft}\n"
+"{0} aye, {1} nay. Informal result."
+msgstr "Polity • Chat poll\n"
+"{draft}\n"
+"{0} aye, {1} nay. Informal result."
+
+#: src/features/read-edition/components/Masthead.tsx:99
+msgid "Polity home, refresh edition"
+msgstr "Polity home, refresh edition"
+
+#: src/features/read-edition/components/FlagEditor.tsx:36
+msgid "Poppy"
+msgstr "Poppy"
+
+#: src/features/read-edition/components/CreationModes.tsx:45
+#: src/features/read-edition/components/Post/Post.tsx:163
+#: src/features/read-edition/components/YourDesk.tsx:195
+msgid "Post"
+msgstr "Post"
+
+#: src/features/read-edition/hooks/useWriting.ts:69
+msgid "Post and replies deleted"
+msgstr "Post and replies deleted"
+
+#. placeholder {0}: selectedPost.author
+#: src/features/read-edition/components/headings.ts:180
+msgid "Post by {0}"
+msgstr "Post by {0}"
+
+#: src/features/read-edition/components/Post/Post.tsx:73
+#: src/features/read-edition/components/Post/Post.tsx:90
+#: src/features/read-edition/components/Post/Post.tsx:101
+msgid "Post by {author}"
+msgstr "Post by {author}"
+
+#: src/features/read-edition/hooks/useWriting.ts:70
+msgid "Post deleted"
+msgstr "Post deleted"
+
+#: src/features/read-edition/components/ReplyList.tsx:65
+msgid "Post replies"
+msgstr "Post replies"
+
+#: src/features/read-edition/components/ReplyForm.tsx:122
+msgid "Post reply"
+msgstr "Post reply"
+
+#: src/features/read-edition/components/PostEditor.tsx:73
+msgid "Post to"
+msgstr "Post to"
+
+#: src/features/read-edition/components/headings.ts:179
+msgid "Post unavailable"
+msgstr "Post unavailable"
+
+#: src/features/read-edition/components/PostPage.tsx:78
+msgid "Post updated"
+msgstr "Post updated"
+
+#. placeholder {0}: post.author
+#: src/features/read-edition/components/EditionDestination.tsx:135
+msgid "Posted as {0}"
+msgstr "Posted as {0}"
+
+#: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:92
+msgid "Posted in <0/>"
+msgstr "Posted in <0/>"
+
+#. placeholder {0}: post.author
+#: src/features/read-edition/components/EditionDestination.tsx:134
+msgid "Posted to {group} as {0}"
+msgstr "Posted to {group} as {0}"
+
+#: src/features/read-edition/hooks/useSectionLabels.ts:7
+msgid "Posts"
+msgstr "Posts"
+
+#: src/features/read-edition/components/EditionDestination.tsx:88
+#: src/features/read-edition/components/headings.ts:186
+#: src/features/read-edition/components/PostPage.tsx:165
+#: src/features/read-edition/components/YourDesk.tsx:178
+msgid "Posts and articles"
+msgstr "Posts and articles"
+
+#: src/features/read-edition/components/YourDesk.tsx:96
+msgid "Posts by {name}"
+msgstr "Posts by {name}"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:40
+msgid "Practice motion"
+msgstr "Practice motion"
+
+#: src/features/read-edition/components/MotionComposer.tsx:268
+msgid "Preview chat poll"
+msgstr "Preview chat poll"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:275
+msgid "Preview friend invitation"
+msgstr "Preview friend invitation"
+
+#: src/features/read-edition/components/headings.ts:63
+msgid "Preview how friends join the group. This demo invitation stays here."
+msgstr "Preview how friends join the group. This demo invitation stays here."
+
+#: src/features/read-edition/components/GroupPage.tsx:282
+msgid "Preview invitation"
+msgstr "Preview invitation"
+
+#. placeholder {0}: institution.name
+#: src/features/read-edition/components/Council.tsx:190
+msgid "Previous office in {0}"
+msgstr "Previous office in {0}"
+
+#. placeholder {0}: institution.name
+#: src/features/read-edition/components/Council.tsx:189
+msgid "Previous seat in {0}"
+msgstr "Previous seat in {0}"
+
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:44
+msgid "Private draft"
+msgstr "Private draft"
+
+#: src/features/read-edition/components/GroupPage.tsx:265
+#: src/features/read-edition/components/YourDesk.tsx:206
+msgid "Propose a rule"
+msgstr "Propose a rule"
+
+#: src/features/read-edition/components/BallotPanel.tsx:152
+msgid "Propose another rule"
+msgstr "Propose another rule"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:99
+msgid "Proposed by <0>{author}</0>"
+msgstr "Proposed by <0>{author}</0>"
+
+#: src/features/read-edition/components/MotionComposer.tsx:143
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:104
+msgid "Proposed rule"
+msgstr "Proposed rule"
+
+#: src/features/read-edition/components/PostEditor.tsx:133
+msgid "Public as <0>{name}</0> until reload."
+msgstr "Public as <0>{name}</0> until reload."
+
+#: src/features/read-edition/components/GroupContext.tsx:163
+msgid "Public gallery"
+msgstr "Public gallery"
+
+#: src/features/read-edition/components/GroupPage.tsx:216
+#: src/features/read-edition/components/headings.ts:156
+msgid "Public group"
+msgstr "Public group"
+
+#: src/features/read-edition/components/PostEditor.tsx:129
+msgid "Public in <0>{group}</0> as {name} until reload."
+msgstr "Public in <0>{group}</0> as {name} until reload."
+
+#: src/features/read-edition/components/ReplyForm.tsx:71
+msgid "Public in this demo."
+msgstr "Public in this demo."
+
+#: src/features/read-edition/components/GroupStream.tsx:159
+msgid "Public record"
+msgstr "Public record"
+
+#: src/features/read-edition/components/PostEditor.tsx:144
+msgid "Publish article"
+msgstr "Publish article"
+
+#: src/features/read-edition/components/PostEditor.tsx:144
+msgid "Publish post"
+msgstr "Publish post"
+
+#: src/features/read-edition/components/YourDesk.tsx:170
+msgid "Published posts"
+msgstr "Published posts"
+
+#: src/features/read-edition/components/Masthead.tsx:116
+msgid "Pull to refresh"
+msgstr "Pull to refresh"
+
+#. placeholder {0}: office.holder
+#: src/features/read-edition/components/Assembly.tsx:74
+#: src/features/read-edition/components/Council.tsx:253
+msgid "Read {0}’s writing"
+msgstr "Read {0}’s writing"
+
+#: src/features/read-edition/components/Motion.tsx:109
+msgid "Read decision"
+msgstr "Read decision"
+
+#: src/features/read-edition/components/Motion.tsx:109
+msgid "Read motion"
+msgstr "Read motion"
+
+#: src/features/read-edition/components/BallotPanel.tsx:149
+msgid "Read the result"
+msgstr "Read the result"
+
+#: src/features/read-edition/components/AccountPanel.tsx:60
+msgid "Reader"
+msgstr "Reader"
+
+#: src/features/read-edition/components/Proceedings.tsx:84
+msgid "Reader opinions never count towards the result."
+msgstr "Reader opinions never count towards the result."
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:67
+msgid "Reader poll"
+msgstr "Reader poll"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:71
+msgid "Reader poll · Your answer won’t change the result."
+msgstr "Reader poll · Your answer won’t change the result."
+
+#. placeholder {0}: m.id
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:49
+msgid "Reader poll on motion {0}"
+msgstr "Reader poll on motion {0}"
+
+#: src/features/read-edition/components/ReplyList.tsx:65
+msgid "Reader replies"
+msgstr "Reader replies"
+
+#: src/features/read-edition/components/headings.ts:88
+msgid "Reading as a guest"
+msgstr "Reading as a guest"
+
+#: src/features/read-edition/components/headings.ts:142
+msgid "Ready for the group chat"
+msgstr "Ready for the group chat"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:89
+#: src/features/read-edition/components/GroupPage.tsx:175
+msgid "Record"
+msgstr "Record"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:166
+msgid "Record of proceedings"
+msgstr "Record of proceedings"
+
+#: src/features/read-edition/components/BallotPanel.tsx:160
+msgid "Recording your vote…"
+msgstr "Recording your vote…"
+
+#: src/features/read-edition/components/BallotPanel.tsx:65
+#: src/features/read-edition/components/Clipping.tsx:36
+#: src/features/read-edition/components/HowPolityWorks.tsx:59
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:230
+#: src/features/read-edition/components/useMotionLabels.ts:37
+msgid "Rejected"
+msgstr "Rejected"
+
+#: src/features/read-edition/components/Masthead.tsx:119
+msgid "Release to refresh"
+msgstr "Release to refresh"
+
+#: src/features/read-edition/components/MotionReference.tsx:82
+msgid "Remove attachment"
+msgstr "Remove attachment"
+
+#: src/features/read-edition/components/PostEditor.tsx:111
+msgid "Remove the motion to choose another group."
+msgstr "Remove the motion to choose another group."
+
+#: src/features/read-edition/components/PostEditor.tsx:112
+msgid "Remove the unavailable motion to publish."
+msgstr "Remove the unavailable motion to publish."
+
+#: src/features/read-edition/components/Nominations.tsx:133
+msgid "Remove your name from the candidate list and discard any edits?"
+msgstr "Remove your name from the candidate list and discard any edits?"
+
+#: src/features/read-edition/hooks/useEdition.ts:122
+msgid "Removed from Saved"
+msgstr "Removed from Saved"
+
+#: src/features/read-edition/components/EditionDialog.tsx:177
+msgid "Replace draft"
+msgstr "Replace draft"
+
+#: src/features/read-edition/components/GroupPage.tsx:267
+msgid "Replace draft with rule…"
+msgstr "Replace draft with rule…"
+
+#: src/features/read-edition/components/EditionDialog.tsx:160
+msgid "Replace with"
+msgstr "Replace with"
+
+#: src/features/read-edition/components/headings.ts:126
+msgid "Replace your draft?"
+msgstr "Replace your draft?"
+
+#: src/features/read-edition/components/headings.ts:127
+msgid "Replacing your proposal clears its explanation and any chat tally."
+msgstr "Replacing your proposal clears its explanation and any chat tally."
+
+#: src/features/read-edition/components/Discussion/Discussion.tsx:54
+#: src/features/read-edition/components/PageNavigation.tsx:96
+msgid "Replies"
+msgstr "Replies"
+
+#: src/features/read-edition/components/DecisionPage.tsx:90
+#: src/features/read-edition/components/ReplyForm.tsx:124
+#: src/features/read-edition/components/ReplyList.tsx:175
+msgid "Reply"
+msgstr "Reply"
+
+#: src/features/read-edition/components/ReplyForm.tsx:66
+msgid "Reply as {byline}"
+msgstr "Reply as {byline}"
+
+#: src/features/read-edition/hooks/useProposal.ts:161
+msgid "Reply aye or nay in this chat."
+msgstr "Reply aye or nay in this chat."
+
+#: src/features/read-edition/hooks/useDiscussion.ts:124
+msgid "Reply deleted"
+msgstr "Reply deleted"
+
+#: src/features/read-edition/components/EditionDestination.tsx:62
+msgid "Reply posted"
+msgstr "Reply posted"
+
+#. placeholder {0}: entry.author
+#: src/features/read-edition/components/ReplyList.tsx:170
+msgid "Reply to {0}"
+msgstr "Reply to {0}"
+
+#: src/features/read-edition/components/EditionDestination.tsx:167
+#: src/features/read-edition/components/PostPage.tsx:129
+msgid "Reply updated"
+msgstr "Reply updated"
+
+#. placeholder {0}: parent.author
+#. placeholder {0}: replies[parentIndex].author
+#: src/features/read-edition/components/ReplyForm.tsx:78
+#: src/features/read-edition/components/ReplyList.tsx:146
+msgid "Replying to {0}"
+msgstr "Replying to {0}"
+
+#: src/features/read-edition/components/MembershipRequest.tsx:47
+msgid "Request pending. Each new motion sets who can vote."
+msgstr "Request pending. Each new motion sets who can vote."
+
+#: src/features/read-edition/components/FlagEditor.tsx:106
+msgid "Reset"
+msgstr "Reset"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:106
+msgid "Restored"
+msgstr "Restored"
+
+#: src/features/read-edition/hooks/useSectionLabels.ts:12
+msgid "Results"
+msgstr "Results"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:108
+msgid "Resume motion"
+msgstr "Resume motion"
+
+#: src/features/read-edition/components/EditionFeed.tsx:157
+msgid "Resume unsaved edit"
+msgstr "Resume unsaved edit"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:161
+msgid "Retry save"
+msgstr "Retry save"
+
+#: src/features/read-edition/components/MotionComposer.tsx:254
+msgid "Review draft"
+msgstr "Review draft"
+
+#: src/features/read-edition/components/MotionComposer.tsx:288
+msgid "Review who votes"
+msgstr "Review who votes"
+
+#: src/features/read-edition/components/MotionComposer.tsx:299
+msgid "Review who votes before you send this petition. The motion and your pen name will be public in this demo."
+msgstr "Review who votes before you send this petition. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/headings.ts:130
+#: src/features/read-edition/components/MotionComposer.tsx:68
+msgid "Review your motion"
+msgstr "Review your motion"
+
+#: src/features/read-edition/components/useMotionLabels.ts:39
+msgid "Right call"
+msgstr "Right call"
+
+#: src/features/read-edition/components/DecisionPage.tsx:56
+msgid "Roll call · Members only"
+msgstr "Roll call · Members only"
+
+#: src/features/read-edition/components/FlagEditor.tsx:23
+msgid "Rounded"
+msgstr "Rounded"
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:37
+msgid "Save"
+msgstr "Save"
+
+#: src/features/read-edition/components/EditionFeed.tsx:238
+msgid "Save a motion, post or article to read it later."
+msgstr "Save a motion, post or article to read it later."
+
+#: src/features/read-edition/components/EditablePost.tsx:88
+#: src/features/read-edition/components/Nominations.tsx:105
+#: src/features/read-edition/components/ReplyForm.tsx:124
+msgid "Save changes"
+msgstr "Save changes"
+
+#: src/features/read-edition/components/Clipping.tsx:132
+msgid "Save clipping as PNG"
+msgstr "Save clipping as PNG"
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:30
+msgid "Save motion {motionId}"
+msgstr "Save motion {motionId}"
+
+#: src/features/read-edition/hooks/useEditionAccount.ts:27
+msgid "Save or cancel your edits before switching profiles."
+msgstr "Save or cancel your edits before switching profiles."
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:18
+msgid "Save post"
+msgstr "Save post"
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:37
+#: src/features/read-edition/hooks/useSectionLabels.ts:14
+msgid "Saved"
+msgstr "Saved"
+
+#: src/features/read-edition/hooks/useEdition.ts:122
+msgid "Saved for later"
+msgstr "Saved for later"
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:29
+msgid "Saved motion {motionId}"
+msgstr "Saved motion {motionId}"
+
+#: src/features/read-edition/components/SaveButton/SaveButton.tsx:18
+msgid "Saved post"
+msgstr "Saved post"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:167
+msgid "Saving changes…"
+msgstr "Saving changes…"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:56
+msgid "say it was the right call"
+msgstr "say it was the right call"
+
+#: src/features/read-edition/components/SearchPanel.tsx:106
+msgid "Search for “{suggestion}” instead"
+msgstr "Search for “{suggestion}” instead"
+
+#: src/features/read-edition/components/GroupDirectory.tsx:58
+#: src/features/read-edition/components/GroupDirectory.tsx:59
+msgid "Search groups"
+msgstr "Search groups"
+
+#: src/features/read-edition/components/MotionReference.tsx:155
+msgid "Search motions and results"
+msgstr "Search motions and results"
+
+#: src/features/read-edition/components/Masthead.tsx:137
+msgid "Search motions, groups and posts"
+msgstr "Search motions, groups and posts"
+
+#: src/features/read-edition/components/headings.ts:98
+#: src/features/read-edition/components/SearchPanel.tsx:73
+msgid "Search Polity"
+msgstr "Search Polity"
+
+#: src/features/read-edition/components/SearchPanel.tsx:74
+msgid "Search this edition"
+msgstr "Search this edition"
+
+#. placeholder {0}: selected + 1
+#: src/features/read-edition/components/Council.tsx:177
+msgid "Seat {0} of {count}"
+msgstr "Seat {0} of {count}"
+
+#: src/features/read-edition/components/EditionIndex.tsx:66
+#: src/features/read-edition/components/Masthead.tsx:193
+#: src/features/read-edition/components/MobileNavigation.tsx:35
+msgid "Sections"
+msgstr "Sections"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:366
+msgid "See chat result"
+msgstr "See chat result"
+
+#: src/features/read-edition/components/EditionRail.tsx:81
+msgid "See my activity"
+msgstr "See my activity"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:127
+msgid "Send the petition for a council vote. The chat tally stays separate."
+msgstr "Send the petition for a council vote. The chat tally stays separate."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:388
+msgid "Send the petition to the council. Only councillors vote."
+msgstr "Send the petition to the council. Only councillors vote."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:347
+msgid "Send to council"
+msgstr "Send to council"
+
+#: src/features/read-edition/components/headings.ts:148
+msgid "Sending your petition opens a council vote. The motion and your pen name will be public in this demo."
+msgstr "Sending your petition opens a council vote. The motion and your pen name will be public in this demo."
+
+#: src/features/read-edition/components/headings.ts:32
+msgid "Separate drafts are kept until you reload."
+msgstr "Separate drafts are kept until you reload."
+
+#: src/features/read-edition/components/FlagEditor.tsx:44
+msgid "Shape"
+msgstr "Shape"
+
+#: src/features/read-edition/components/DecisionPage.tsx:128
+msgid "Share"
+msgstr "Share"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:123
+msgid "Share a poll with friends, or start a group with your first rule. Add a title to a post to publish an article."
+msgstr "Share a poll with friends, or start a group with your first rule. Add a title to a post to publish an article."
+
+#: src/features/read-edition/components/PollTools.tsx:67
+msgid "Share poll"
+msgstr "Share poll"
+
+#: src/features/read-edition/components/DecisionPage.tsx:124
+#: src/features/read-edition/components/headings.ts:48
+msgid "Share result"
+msgstr "Share result"
+
+#: src/features/read-edition/components/PollTools.tsx:57
+msgid "Share sheet closed. Count your friends’ replies here."
+msgstr "Share sheet closed. Count your friends’ replies here."
+
+#: src/features/read-edition/components/MotionComposer.tsx:273
+msgid "Share the rule in your group chat. Your friends can reply there without joining Polity. Enter the totals here."
+msgstr "Share the rule in your group chat. Your friends can reply there without joining Polity. Enter the totals here."
+
+#: src/features/read-edition/components/PollTools.tsx:62
+msgid "Sharing is unavailable here. Use Copy poll."
+msgstr "Sharing is unavailable here. Use Copy poll."
+
+#: src/features/read-edition/components/MotionComposer.tsx:226
+msgid "Shorten the rule"
+msgstr "Shorten the rule"
+
+#: src/features/read-edition/components/MotionComposer.tsx:233
+msgid "Shorten your reasons"
+msgstr "Shorten your reasons"
+
+#: src/features/read-edition/hooks/useProposal.ts:160
+msgid "Should we make this a rule?"
+msgstr "Should we make this a rule?"
+
+#: src/features/read-edition/components/headings.ts:73
+msgid "Sign in to Polity."
+msgstr "Sign in to Polity."
+
+#: src/features/read-edition/components/AccountPanel.tsx:204
+#: src/features/read-edition/components/headings.ts:80
+#: src/features/read-edition/components/Masthead.tsx:166
+msgid "Sign up"
+msgstr "Sign up"
+
+#: src/features/read-edition/hooks/useEdition.ts:213
+msgid "Sign up to add your like."
+msgstr "Sign up to add your like."
+
+#: src/features/read-edition/hooks/useEdition.ts:229
+msgid "Sign up to draft a motion."
+msgstr "Sign up to draft a motion."
+
+#: src/features/read-edition/components/MotionComposer.tsx:292
+#: src/features/read-edition/components/ProposalSteps.tsx:394
+msgid "Sign up to file a motion"
+msgstr "Sign up to file a motion"
+
+#: src/features/read-edition/hooks/useEdition.ts:205
+msgid "Sign up to follow this group."
+msgstr "Sign up to follow this group."
+
+#: src/features/read-edition/hooks/useEdition.ts:209
+msgid "Sign up to follow this writer."
+msgstr "Sign up to follow this writer."
+
+#: src/features/read-edition/components/MembershipRequest.tsx:41
+msgid "Sign up to join"
+msgstr "Sign up to join"
+
+#: src/features/read-edition/components/headings.ts:89
+msgid "Sign up to post under your own name, or log in to vote as a member. Demo profiles reset on reload."
+msgstr "Sign up to post under your own name, or log in to vote as a member. Demo profiles reset on reload."
+
+#: src/features/read-edition/components/DecisionPage.tsx:77
+#: src/features/read-edition/components/Discussion/Discussion.tsx:88
+msgid "Sign up to reply"
+msgstr "Sign up to reply"
+
+#: src/features/read-edition/hooks/useEdition.ts:180
+msgid "Sign up to reply."
+msgstr "Sign up to reply."
+
+#: src/features/read-edition/hooks/useEdition.ts:220
+#: src/features/read-edition/hooks/useEdition.ts:223
+msgid "Sign up to save this for later."
+msgstr "Sign up to save this for later."
+
+#: src/features/read-edition/hooks/useEdition.ts:217
+msgid "Sign up to share your opinion. Choose your answer again after signup."
+msgstr "Sign up to share your opinion. Choose your answer again after signup."
+
+#: src/features/read-edition/hooks/useEdition.ts:230
+msgid "Sign up to start writing."
+msgstr "Sign up to start writing."
+
+#: src/features/read-edition/hooks/useEdition.ts:227
+msgid "Sign up to try a flag design."
+msgstr "Sign up to try a flag design."
+
+#: src/features/read-edition/components/AccountPanel.tsx:88
+msgid "Signed in as {name}."
+msgstr "Signed in as {name}."
+
+#: src/features/read-edition/components/ExtraEdition.tsx:144
+msgid "Skip to content"
+msgstr "Skip to content"
+
+#: src/features/read-edition/components/FlagEditor.tsx:39
+msgid "Sky"
+msgstr "Sky"
+
+#: src/features/read-edition/components/Nominations.tsx:60
+msgid "Stand again"
+msgstr "Stand again"
+
+#: src/features/read-edition/components/Nominations.tsx:62
+msgid "Stand for council"
+msgstr "Stand for council"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:136
+msgid "Start a citizen vote"
+msgstr "Start a citizen vote"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:134
+msgid "Start a council vote"
+msgstr "Start a council vote"
+
+#: src/features/read-edition/components/headings.ts:151
+msgid "Start a group"
+msgstr "Start a group"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:137
+msgid "Start a member vote"
+msgstr "Start a member vote"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:184
+msgid "Start a new group"
+msgstr "Start a new group"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:85
+msgid "Start a new proposal"
+msgstr "Start a new proposal"
+
+#: src/features/read-edition/components/PostPage.tsx:217
+msgid "Start the conversation with a post of your own."
+msgstr "Start the conversation with a post of your own."
+
+#: src/features/read-edition/components/PostFields.tsx:92
+msgid "Start writing…"
+msgstr "Start writing…"
+
+#: src/features/read-edition/components/headings.ts:139
+msgid "State the proposed rule in one sentence. You can review it before filing."
+msgstr "State the proposed rule in one sentence. You can review it before filing."
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:126
+msgid "Statement in support"
+msgstr "Statement in support"
+
+#: src/features/read-edition/components/AccountPanel.tsx:266
+msgid "Stay logged in"
+msgstr "Stay logged in"
+
+#: src/features/read-edition/components/FlagEditor.tsx:29
+msgid "Stripe"
+msgstr "Stripe"
+
+#: src/features/read-edition/components/GroupPage.tsx:269
+msgid "Switch to citizen vote…"
+msgstr "Switch to citizen vote…"
+
+#: src/features/read-edition/components/GroupPage.tsx:345
+msgid "Switch to petition…"
+msgstr "Switch to petition…"
+
+#: src/features/read-edition/components/PollTools.tsx:37
+msgid "Text selected. Copy it using your device’s copy command."
+msgstr "Text selected. Copy it using your device’s copy command."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:282
+msgid "That group name is taken. Pick another."
+msgstr "That group name is taken. Pick another."
+
+#: src/features/read-edition/components/AccountPanel.tsx:122
+msgid "That name is taken. Try a different pen name."
+msgstr "That name is taken. Try a different pen name."
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:43
+msgid "The Friday Club"
+msgstr "The Friday Club"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:335
+msgid "The group couldn’t accept the motion. Check the group name and your membership."
+msgstr "The group couldn’t accept the motion. Check the group name and your membership."
+
+#: src/features/read-edition/components/headings.ts:49
+msgid "The image and text include the group, motion and totals. Individual votes stay with members."
+msgstr "The image and text include the group, motion and totals. Individual votes stay with members."
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:213
+msgid "The motion carried. The group adopted the rule."
+msgstr "The motion carried. The group adopted the rule."
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:215
+msgid "The motion failed. The existing rules stand."
+msgstr "The motion failed. The existing rules stand."
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:33
+msgid "The motion fails"
+msgstr "The motion fails"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:32
+msgid "The motion passes"
+msgstr "The motion passes"
+
+#: src/features/read-edition/hooks/useProposal.ts:48
+msgid "The person who finishes the milk buys the next carton."
+msgstr "The person who finishes the milk buys the next carton."
+
+#: src/features/read-edition/components/Proceedings.tsx:126
+msgid "The remaining voter breaks the tie."
+msgstr "The remaining voter breaks the tie."
+
+#: src/features/read-edition/components/BallotPanel.tsx:170
+msgid "This ballot wasn’t accepted. Check that voting is open and you’re eligible."
+msgstr "This ballot wasn’t accepted. Check that voting is open and you’re eligible."
+
+#: src/features/read-edition/components/headings.ts:114
+msgid "This clears your draft and any chat tally. Nothing will be filed."
+msgstr "This clears your draft and any chat tally. Nothing will be filed."
+
+#: src/features/read-edition/components/headings.ts:110
+msgid "This clears your draft post. Nothing will be published."
+msgstr "This clears your draft post. Nothing will be published."
+
+#: src/features/read-edition/components/headings.ts:94
+msgid "This demo profile lasts until you reload this page."
+msgstr "This demo profile lasts until you reload this page."
+
+#: src/features/read-edition/components/headings.ts:134
+msgid "This draft is private. Choose an informal chat poll or a citizen vote."
+msgstr "This draft is private. Choose an informal chat poll or a citizen vote."
+
+#: src/features/read-edition/components/headings.ts:135
+msgid "This draft is private. Choose an informal chat poll or a member vote."
+msgstr "This draft is private. Choose an informal chat poll or a member vote."
+
+#: src/features/read-edition/components/Government.tsx:79
+msgid "This group hasn’t published its government yet."
+msgstr "This group hasn’t published its government yet."
+
+#: src/features/read-edition/components/headings.ts:59
+msgid "This informal tally stays with your draft until you edit it, file the motion or reload."
+msgstr "This informal tally stays with your draft until you edit it, file the motion or reload."
+
+#: src/features/read-edition/components/EditionDialog.tsx:201
+msgid "This is a preview. No invitations are sent and nobody is added to the group."
+msgstr "This is a preview. No invitations are sent and nobody is added to the group."
+
+#: src/features/read-edition/components/EditionDestination.tsx:76
+msgid "This item isn’t in this edition."
+msgstr "This item isn’t in this edition."
+
+#. placeholder {0}: existingGroup.name
+#: src/features/read-edition/components/ProposalSteps.tsx:294
+msgid "This motion goes to eligible citizens of {0}."
+msgstr "This motion goes to eligible citizens of {0}."
+
+#: src/features/read-edition/components/headings.ts:132
+msgid "This petition is private. Try a chat poll or send it to the council for a vote."
+msgstr "This petition is private. Try a chat poll or send it to the council for a vote."
+
+#: src/features/read-edition/components/Discussion/Discussion.tsx:68
+msgid "This reply is no longer available."
+msgstr "This reply is no longer available."
+
+#: src/features/read-edition/components/MotionComposer.tsx:61
+msgid "This rule would…"
+msgstr "This rule would…"
+
+#: src/features/read-edition/components/Clipping.tsx:38
+msgid "Tie"
+msgstr "Tie"
+
+#: src/features/read-edition/components/MotionReference.tsx:156
+msgid "Title, group or motion number"
+msgstr "Title, group or motion number"
+
+#: src/features/read-edition/components/VoteGraphic/VoteGraphic.tsx:216
+msgid "to vote"
+msgstr "to vote"
+
+#: src/features/read-edition/components/MotionComposer.tsx:243
+msgid "Try a different idea"
+msgstr "Try a different idea"
+
+#: src/features/read-edition/components/GroupPage.tsx:193
+msgid "Try a flag design"
+msgstr "Try a flag design"
+
+#. placeholder {0}: story.group
+#: src/features/read-edition/components/GroupPage.tsx:194
+msgid "Try a flag design for {0}"
+msgstr "Try a flag design for {0}"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:116
+msgid "Try again"
+msgstr "Try again"
+
+#: src/features/read-edition/components/headings.ts:170
+msgid "Unavailable"
+msgstr "Unavailable"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:240
+msgid "Undo"
+msgstr "Undo"
+
+#: src/features/read-edition/components/Letterhead/Letterhead.tsx:48
+msgid "Unfiled"
+msgstr "Unfiled"
+
+#. placeholder {0}: m.group
+#: src/features/read-edition/components/FeedMotion.tsx:152
+msgid "Unfollowed {0}"
+msgstr "Unfollowed {0}"
+
+#: src/features/read-edition/components/EditionDialog.tsx:156
+msgid "Untitled proposal"
+msgstr "Untitled proposal"
+
+#: src/features/read-edition/components/AccountPanel.tsx:126
+msgid "Use a made-up name. Reloading clears this demo profile."
+msgstr "Use a made-up name. Reloading clears this demo profile."
+
+#: src/features/read-edition/components/EditionDialog.tsx:138
+msgid "Use draft for citizen vote"
+msgstr "Use draft for citizen vote"
+
+#: src/features/read-edition/components/EditionDialog.tsx:137
+msgid "Use draft for petition"
+msgstr "Use draft for petition"
+
+#: src/features/read-edition/components/FlagEditor.tsx:116
+msgid "Use flag"
+msgstr "Use flag"
+
+#: src/features/read-edition/components/headings.ts:120
+msgid "Use your draft for a citizen vote?"
+msgstr "Use your draft for a citizen vote?"
+
+#: src/features/read-edition/components/headings.ts:119
+msgid "Use your draft for a petition?"
+msgstr "Use your draft for a petition?"
+
+#: src/features/read-edition/components/AccountPanel.tsx:89
+msgid "Use your Polity account to join a group."
+msgstr "Use your Polity account to join a group."
+
+#: src/features/read-edition/components/Motion.tsx:204
+#: src/features/read-edition/components/Motion.tsx:213
+#: src/features/read-edition/components/MotionPages.tsx:36
+msgid "View decision"
+msgstr "View decision"
+
+#: src/features/read-edition/components/YourDesk.tsx:228
+msgid "View details"
+msgstr "View details"
+
+#: src/features/read-edition/components/BallotPanel.tsx:140
+#: src/features/read-edition/components/BallotPanel.tsx:208
+#: src/features/read-edition/components/Motion.tsx:204
+msgid "View motion"
+msgstr "View motion"
+
+#: src/features/read-edition/components/ReplyList.tsx:117
+msgid "View posts"
+msgstr "View posts"
+
+#: src/features/read-edition/components/BallotPanel.tsx:187
+#: src/features/read-edition/components/HowPolityWorks.tsx:100
+msgid "Vote aye"
+msgstr "Vote aye"
+
+#: src/features/read-edition/components/BallotPanel.tsx:187
+#: src/features/read-edition/components/HowPolityWorks.tsx:100
+msgid "Vote nay"
+msgstr "Vote nay"
+
+#. placeholder {0}: ballot.id
+#: src/features/read-edition/components/GroupPage.tsx:168
+msgid "Vote on № {0}"
+msgstr "Vote on № {0}"
+
+#: src/features/read-edition/components/PowerMap.tsx:65
+msgid "Vote on rules and elect each branch directly"
+msgstr "Vote on rules and elect each branch directly"
+
+#: src/features/read-edition/components/headings.ts:41
+msgid "Vote recorded"
+msgstr "Vote recorded"
+
+#: src/features/read-edition/components/ExtraEdition.tsx:88
+#: src/features/read-edition/components/GroupPage.tsx:174
+msgid "Votes"
+msgstr "Votes"
+
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:226
+msgid "Voting"
+msgstr "Voting"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:309
+msgid "Voting ends after two days or when everyone votes. The motion passes if there are more ayes than nays."
+msgstr "Voting ends after two days or when everyone votes. The motion passes if there are more ayes than nays."
+
+#: src/features/read-edition/components/headings.ts:160
+msgid "Voting has closed."
+msgstr "Voting has closed."
+
+#: src/features/read-edition/components/ExtraEdition.tsx:80
+msgid "Voting rights"
+msgstr "Voting rights"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:383
+msgid "Want a citizen vote?"
+msgstr "Want a citizen vote?"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:381
+msgid "Want a council vote?"
+msgstr "Want a council vote?"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:384
+msgid "Want a member vote?"
+msgstr "Want a member vote?"
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:67
+msgid "Was it the right call?"
+msgstr "Was it the right call?"
+
+#: src/features/read-edition/components/EditionOverlay.tsx:102
+msgid "We couldn’t open that panel. Your drafts are still here."
+msgstr "We couldn’t open that panel. Your drafts are still here."
+
+#: src/features/read-edition/components/BallotPanel.tsx:165
+msgid "We couldn’t record your vote. Try again."
+msgstr "We couldn’t record your vote. Try again."
+
+#: src/features/read-edition/hooks/useEditionAccount.ts:58
+msgid "Welcome, {n}."
+msgstr "Welcome, {n}."
+
+#: src/features/read-edition/components/CreationModes.tsx:26
+msgid "What are you writing?"
+msgstr "What are you writing?"
+
+#: src/features/read-edition/components/FeedComposer.tsx:43
+msgid "What should we vote on?"
+msgstr "What should we vote on?"
+
+#: src/features/read-edition/components/FeedComposer.tsx:48
+#: src/features/read-edition/components/PostFields.tsx:95
+msgid "What’s on your mind?"
+msgstr "What’s on your mind?"
+
+#: src/features/read-edition/components/ReplyForm.tsx:98
+msgid "What’s your take?"
+msgstr "What’s your take?"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:163
+msgid "Which group?"
+msgstr "Which group?"
+
+#: src/features/read-edition/components/GroupContext.tsx:78
+msgid "Who decides"
+msgstr "Who decides"
+
+#: src/features/read-edition/components/GroupContext.tsx:80
+msgid "Who does what"
+msgstr "Who does what"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:163
+#: src/features/read-edition/components/ProposalSteps.tsx:198
+msgid "Who votes?"
+msgstr "Who votes?"
+
+#: src/features/read-edition/hooks/useProposal.ts:46
+msgid "Whoever sends the last ‘where are we going?’ has to pick the restaurant."
+msgstr "Whoever sends the last ‘where are we going?’ has to pick the restaurant."
+
+#: src/features/read-edition/components/Nominations.tsx:124
+msgid "Withdraw nomination"
+msgstr "Withdraw nomination"
+
+#: src/features/read-edition/components/MembershipRequest.tsx:36
+msgid "Withdraw request"
+msgstr "Withdraw request"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:108
+msgid "Write a motion"
+msgstr "Write a motion"
+
+#: src/features/read-edition/components/PostEditor.tsx:69
+msgid "Write a note, or add a title to publish an article."
+msgstr "Write a note, or add a title to publish an article."
+
+#: src/features/read-edition/components/DecisionPage.tsx:137
+#: src/features/read-edition/components/FeedComposer.tsx:41
+#: src/features/read-edition/components/GroupPage.tsx:249
+#: src/features/read-edition/components/headings.ts:177
+#: src/features/read-edition/components/PostEditor.tsx:66
+#: src/features/read-edition/components/PostPage.tsx:195
+msgid "Write a post"
+msgstr "Write a post"
+
+#: src/features/read-edition/components/DecisionPage.tsx:133
+msgid "Write a post about this decision"
+msgstr "Write a post about this decision"
+
+#. placeholder {0}: draftPost.linked
+#: src/features/read-edition/components/FeedComposer.tsx:47
+msgid "Write about motion № {0}"
+msgstr "Write about motion № {0}"
+
+#: src/features/read-edition/components/PostFields.tsx:136
+msgid "Write an article"
+msgstr "Write an article"
+
+#. placeholder {0}: result.author
+#: src/features/read-edition/components/SearchPanel.tsx:41
+msgid "Writing · {0}"
+msgstr "Writing · {0}"
+
+#: src/features/read-edition/components/useMotionLabels.ts:39
+msgid "Wrong call"
+msgstr "Wrong call"
+
+#: src/features/read-edition/components/RelativeTime/RelativeTime.tsx:88
+msgid "Yesterday"
+msgstr "Yesterday"
+
+#: src/features/read-edition/components/PowerMap.tsx:115
+msgid "You"
+msgstr "You"
+
+#: src/features/read-edition/components/ProposalSteps.tsx:296
+msgid "You and two demo members will form a public group."
+msgstr "You and two demo members will form a public group."
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:78
+msgid "You broke the tie, {yes}–{no}. The result goes on the group’s record. Readers can reply and share opinions, but they can’t change it."
+msgstr "You broke the tie, {yes}–{no}. The result goes on the group’s record. Readers can reply and share opinions, but they can’t change it."
+
+#: src/features/read-edition/components/Government.tsx:105
+msgid "You can petition the council. Only councillors vote."
+msgstr "You can petition the council. Only councillors vote."
+
+#: src/features/read-edition/components/Government.tsx:102
+msgid "You can propose rules and vote as a citizen."
+msgstr "You can propose rules and vote as a citizen."
+
+#: src/features/read-edition/components/Government.tsx:103
+msgid "You can propose rules and vote as a member."
+msgstr "You can propose rules and vote as a member."
+
+#: src/features/read-edition/components/Government.tsx:101
+msgid "You can vote on citizen motions and petition the council."
+msgstr "You can vote on citizen motions and petition the council."
+
+#: src/features/read-edition/components/headings.ts:103
+msgid "You have an unfinished post"
+msgstr "You have an unfinished post"
+
+#: src/features/read-edition/components/HowPolityWorks.tsx:34
+msgid "You have the last vote"
+msgstr "You have the last vote"
+
+#: src/features/read-edition/components/YourDesk.tsx:209
+msgid "You haven’t put a rule to a vote yet."
+msgstr "You haven’t put a rule to a vote yet."
+
+#: src/features/read-edition/components/ProposalSteps.tsx:287
+msgid "You hold a council seat. You can vote on your own motion."
+msgstr "You hold a council seat. You can vote on your own motion."
+
+#: src/features/read-edition/components/Government.tsx:99
+msgid "You hold a seat and can vote on council motions."
+msgstr "You hold a seat and can vote on council motions."
+
+#: src/features/read-edition/components/Government.tsx:98
+msgid "You vote as a citizen and as a councillor."
+msgstr "You vote as a citizen and as a councillor."
+
+#. placeholder {0}: side[story.vote]
+#: src/features/read-edition/components/YourDesk.tsx:222
+msgid "You voted {0}"
+msgstr "You voted {0}"
+
+#. placeholder {0}: labels.side[story.vote]
+#: src/features/read-edition/components/DecisionPage.tsx:110
+msgid "You voted <0>{0}</0>."
+msgstr "You voted <0>{0}</0>."
+
+#: src/features/read-edition/components/Motion.tsx:188
+msgid "You voted aye"
+msgstr "You voted aye"
+
+#: src/features/read-edition/components/headings.ts:45
+msgid "You voted aye."
+msgstr "You voted aye."
+
+#: src/features/read-edition/components/Motion.tsx:188
+msgid "You voted nay"
+msgstr "You voted nay"
+
+#: src/features/read-edition/components/headings.ts:45
+msgid "You voted nay."
+msgstr "You voted nay."
+
+#: src/features/read-edition/components/Government.tsx:106
+msgid "You’re a member. Each motion says who can vote."
+msgstr "You’re a member. Each motion says who can vote."
+
+#: src/features/read-edition/components/Government.tsx:95
+msgid "You’re a reader. Only eligible members can vote."
+msgstr "You’re a reader. Only eligible members can vote."
+
+#: src/features/read-edition/components/GroupStream.tsx:185
+msgid "You’ve reached the beginning of the record."
+msgstr "You’ve reached the beginning of the record."
+
+#: src/features/read-edition/hooks/useEditionRefresh.ts:29
+msgid "Your account changed. Reload the page to switch accounts."
+msgstr "Your account changed. Reload the page to switch accounts."
+
+#: src/features/read-edition/components/PostFields.tsx:105
+msgid "Your article"
+msgstr "Your article"
+
+#: src/features/read-edition/components/headings.ts:158
+msgid "Your ballot"
+msgstr "Your ballot"
+
+#: src/features/read-edition/components/headings.ts:58
+msgid "Your chat result"
+msgstr "Your chat result"
+
+#: src/features/read-edition/components/AccountPanel.tsx:231
+#: src/features/read-edition/components/EditionRail.tsx:75
+#: src/features/read-edition/components/headings.ts:175
+#: src/features/read-edition/components/YourDesk.tsx:92
+msgid "Your desk"
+msgstr "Your desk"
+
+#: src/features/read-edition/components/EditionFeed.tsx:166
+msgid "Your desk · Posts and opinions"
+msgstr "Your desk · Posts and opinions"
+
+#: src/features/read-edition/components/EditionDialog.tsx:152
+msgid "Your draft"
+msgstr "Your draft"
+
+#: src/features/read-edition/components/Government.tsx:94
+msgid "Your membership request is pending. You can post and reply while you wait."
+msgstr "Your membership request is pending. You can post and reply while you wait."
+
+#. placeholder {0}: openBallot.group
+#: src/features/read-edition/components/ProposalSteps.tsx:247
+msgid "Your new group will vote separately. The original vote is still open in {0}."
+msgstr "Your new group will vote separately. The original vote is still open in {0}."
+
+#: src/features/read-edition/components/ReaderPoll/ReaderPoll.tsx:72
+msgid "Your opinion doesn’t count toward the vote."
+msgstr "Your opinion doesn’t count toward the vote."
+
+#: src/features/read-edition/components/PostFields.tsx:105
+msgid "Your post"
+msgstr "Your post"
+
+#: src/features/read-edition/components/headings.ts:92
+#: src/features/read-edition/components/PostEditor.tsx:91
+msgid "Your profile"
+msgstr "Your profile"
+
+#: src/features/read-edition/components/Masthead.tsx:82
+msgid "Your profile · {name}"
+msgstr "Your profile · {name}"
+
+#: src/features/read-edition/components/WritingForm.tsx:71
+msgid "Your published text will stay as it is."
+msgstr "Your published text will stay as it is."
+
+#. placeholder {0}: seat + 1
+#: src/features/read-edition/components/PowerMap.tsx:114
+msgid "Your seat · {0}"
+msgstr "Your seat · {0}"
+
+#: src/features/read-edition/components/BallotPanel.tsx:115
+#: src/features/read-edition/components/Proceedings.tsx:124
+msgid "Your vote breaks the tie."
+msgstr "Your vote breaks the tie."
+
+#: src/features/read-edition/components/EditionIndex.tsx:94
+msgid "Your vote is due"
+msgstr "Your vote is due"

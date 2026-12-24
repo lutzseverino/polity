@@ -1,0 +1,161 @@
+.polity-seal {
+  flex: none;
+  display: block;
+  aspect-ratio: 1;
+  letter-spacing: normal;
+}
+
+/* The document uses a small monochrome imprint. */
+.polity-imprint {
+  display: block;
+  aspect-ratio: 630/106;
+  overflow: hidden;
+}
+.polity-imprint .nib-display {
+  display: none;
+}
+.paper .mast-logo #home .polity-imprint {
+  width: 100%;
+  height: auto;
+}
+#home .pen-block {
+  fill: var(--accent);
+}
+@container edition-header (width >= 370px) {
+  #home .nib-display {
+    display: inline;
+  }
+  #home .nib-small {
+    display: none;
+  }
+}
+
+#home .previous {
+  display: none;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  #home:hover .polity-imprint {
+    filter: brightness(1.065);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Pull against the direction of print. The nib travels the other way. */
+  #home :is(.type-block, .pen-block) {
+    translate: 0 calc(var(--type-tension, 0) * var(--resistance, 4px));
+    transition: translate 135ms ease-out;
+  }
+  [data-pull] #home :is(.type-block, .pen-block) {
+    transition: none;
+  }
+  #home .block-1 {
+    --resistance: 2px;
+  }
+  #home .block-2 {
+    --resistance: 5px;
+  }
+  #home .block-3 {
+    --resistance: 3px;
+  }
+  #home .pen-block {
+    --resistance: -5px;
+  }
+  #home .type-block {
+    animation: edition-wash 440ms ease-in-out var(--delay) both paused;
+  }
+  #home[aria-busy="true"] .polity-imprint {
+    animation: waiting-for-ink 1.1s ease-in-out 490ms infinite;
+  }
+  /* The printed area is the moving window. The button never moves. */
+  #home .block-0 {
+    --delay: 0ms;
+    --duration: 324ms;
+  }
+  #home .block-1 {
+    --delay: 65ms;
+    --duration: 353ms;
+  }
+  #home .block-2 {
+    --delay: 26ms;
+    --duration: 302ms;
+  }
+  #home .block-3 {
+    --delay: 108ms;
+    --duration: 336ms;
+  }
+  #home .block-4 {
+    --delay: 77ms;
+    --duration: 307ms;
+  }
+  #home .pen-block {
+    --delay: 156ms;
+    --duration: 348ms;
+    --travel: -108%;
+  }
+  #home .previous,
+  #home .previous ~ .impression {
+    display: inline;
+    transform-box: view-box;
+    animation: edition-arrive var(--duration, 311ms)
+      cubic-bezier(0.58, 0.04, 0.16, 1) var(--delay) both paused;
+  }
+  #home .previous {
+    animation-name: edition-depart;
+  }
+  #home :is(.block-1, .block-3) .previous ~ .impression {
+    animation-timing-function: cubic-bezier(0.45, 0.02, 0.22, 1.05);
+  }
+  #home .pen-block .previous ~ .impression {
+    animation-name: edition-sign;
+  }
+}
+@keyframes edition-arrive {
+  from {
+    transform: translateY(108%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes edition-depart {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-1 * var(--travel, 108%)));
+    opacity: 0.72;
+  }
+}
+@keyframes edition-sign {
+  from {
+    transform: translateY(-108%);
+    filter: brightness(1.7);
+  }
+  52% {
+    filter: brightness(1.4);
+  }
+  to {
+    transform: translateY(0);
+    filter: none;
+  }
+}
+
+@keyframes edition-wash {
+  0%,
+  100% {
+    fill: currentColor;
+  }
+  19%,
+  55% {
+    fill: #929292;
+  }
+}
+@keyframes waiting-for-ink {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #home[aria-busy="true"] .polity-imprint {
+    opacity: 0.65;
+  }
+}
