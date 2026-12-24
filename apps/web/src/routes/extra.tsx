@@ -1,7 +1,7 @@
 import { editionSearch, readEditionLocation } from "./-edition-location";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, useRouter } from "@tanstack/react-router";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { AppPageLayout } from "@/components/app/AppPageLayout";
 import { AppLinkButton } from "@/components/app/AppLinkButton";
 import {
@@ -35,6 +35,17 @@ function ExtraRoute() {
   const { history } = router;
   const { isAuthenticated } = Route.useRouteContext();
   const { edition: sample } = Route.useSearch();
+  // Back/forward cache restores the whole React tree, including private
+  // demo state. Treat that return as a new visit just like a fresh load.
+  const [visit, setVisit] = useState(0);
+  useEffect(() => {
+    function onPageShow(event: PageTransitionEvent) {
+      if (event.persisted) setVisit((current) => current + 1);
+    }
+    window.addEventListener("pageshow", onPageShow);
+    return () => window.removeEventListener("pageshow", onPageShow);
+  }, []);
+
   const navigation = useMemo<EditionNavigation>(() => {
     function href(edition: EditionLocation) {
       const search = new URLSearchParams(editionSearch(edition));
@@ -93,7 +104,7 @@ function ExtraRoute() {
   return (
     <AppPageLayout measure="wide">
       <ExtraEdition
-        key={sample}
+        key={`${sample ?? "default"}-${visit}`}
         includeCommunities={sample !== "friends"}
         navigation={navigation}
         accountLink={

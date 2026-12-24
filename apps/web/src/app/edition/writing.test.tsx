@@ -1,5 +1,5 @@
 import userEvent from "@testing-library/user-event";
-import { screen, waitFor, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { createTestRouter, renderRouter, logInAsMina } from "./renderEdition";
 
@@ -152,6 +152,29 @@ describe("edition writing", () => {
     expect(
       await screen.findByRole("heading", { name: "Discussion" }),
     ).toBeVisible();
+  });
+
+  it("starts a fresh demo when Back restores the document from cache", async () => {
+    renderRouter(createTestRouter("/extra"));
+    const user = userEvent.setup();
+    await logInAsMina(user);
+    await user.click(screen.getByRole("button", { name: "Write a post" }));
+    await user.type(
+      await screen.findByRole("textbox", { name: "Your post" }),
+      "Only on this visit",
+    );
+    await user.click(screen.getByRole("button", { name: "Publish post" }));
+    await screen.findByRole("button", { name: "Edit post" });
+
+    fireEvent(
+      window,
+      new PageTransitionEvent("pageshow", { persisted: false }),
+    );
+    expect(screen.getByText("Only on this visit")).toBeVisible();
+    fireEvent(window, new PageTransitionEvent("pageshow", { persisted: true }));
+    expect(await screen.findByRole("button", { name: "Log in" })).toBeVisible();
+    expect(screen.queryByText("Only on this visit")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Edit post" })).toBeNull();
   });
 
   it("keeps an inline edit intact when the writer cancels logout", async () => {
