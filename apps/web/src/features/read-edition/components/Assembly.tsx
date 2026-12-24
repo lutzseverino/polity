@@ -1,4 +1,3 @@
-import { BallotDeadline } from "./RelativeTime";
 import { Trans } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
 import { AppText } from "@/components/app/AppText";
@@ -7,53 +6,10 @@ import {
   type Institution,
   type PublicOffice,
 } from "../model/institutions";
-import { type Story, isElector } from "../model/ballot";
-
 import { EditionLink, type LinkNavigation } from "./EditionLink";
 import { Avatar } from "./Avatar";
 
-import { useMotionLabels } from "./useMotionLabels";
-type Business = {
-  nav: LinkNavigation;
-  stories: Story[];
-  viewer: string;
-};
-
-export function BusinessLinks({ nav, stories, viewer }: Business) {
-  const { status, electorate } = useMotionLabels();
-  return stories.map((story) => {
-    const open = story.status === "Open";
-    const ballot = electorate(story);
-    return (
-      <EditionLink
-        key={story.id}
-        anchorId={`proceeding-${story.id}`}
-        nav={nav}
-        page={open ? "story" : "decision"}
-        id={story.id}
-        className="institution-motion"
-      >
-        <span>
-          <AppText as="small" variant="edition">
-            <Trans>Motion № {story.id}</Trans> · {status[story.status]}
-            {open && (story.closesAt !== undefined || story.closes) && (
-              <>
-                {" "}
-                · <BallotDeadline motion={story} />
-              </>
-            )}
-            {open && isElector(story, viewer) && !story.vote && (
-              <Trans> · You can vote</Trans>
-            )}
-          </AppText>
-          {story.title}
-          <span className="assembly-count">{ballot.turnout}</span>
-        </span>
-        <ArrowRight aria-hidden="true" />
-      </EditionLink>
-    );
-  });
-}
+import { BusinessLinks, type BusinessLinksProps } from "./BusinessLinks";
 
 function Writing({
   office,
@@ -122,18 +78,18 @@ export function Assembly({
   stories,
   citizens,
   standing,
-}: Business & { citizens: boolean; standing: string }) {
+}: BusinessLinksProps & { citizens: boolean; standing: string }) {
   return (
     <div className="assembly-page">
       <AppText
         as="h3"
-        variant="edition"
+        variant="editionHeading"
         className="group-heading"
         tabIndex={-1}
       >
         {citizens ? <Trans>Citizens</Trans> : <Trans>Members</Trans>}
       </AppText>
-      <AppText variant="edition" className="institution-remit">
+      <AppText variant="editionSummary" className="institution-remit">
         {citizens ? (
           <Trans>
             Every eligible citizen has one vote on public rules. You don’t need
@@ -148,7 +104,7 @@ export function Assembly({
       <AppText variant="editionCaption" className="group-note">
         {standing}
       </AppText>
-      <AppText as="h4" className="council-business" variant="edition">
+      <AppText as="h4" className="council-business" variant="editionSubheading">
         {citizens ? <Trans>Citizen votes</Trans> : <Trans>Member votes</Trans>}
       </AppText>
       <BusinessLinks stories={stories} nav={nav} viewer={viewer} />

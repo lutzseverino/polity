@@ -46,7 +46,7 @@ export function GroupDirectory({ edition }: { edition: Edition }) {
   return (
     <section className="group-directory" aria-labelledby="directory-title">
       <header>
-        <AppText as="h2" variant="edition" id="directory-title">
+        <AppText as="h2" variant="editionTitle" id="directory-title">
           <Trans>All groups</Trans>
         </AppText>
         <label>

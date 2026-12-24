@@ -1,7 +1,8 @@
 import { Charter } from "./Charter";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowLeft, Feather } from "lucide-react";
-import { Assembly, BusinessLinks, OfficeList } from "./Assembly";
+import { Assembly, OfficeList } from "./Assembly";
+import { BusinessLinks } from "./BusinessLinks";
 import { Council } from "./Council";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
@@ -144,7 +145,7 @@ export function Government({
           <div className="branch">
             <AppText
               as="h3"
-              variant="edition"
+              variant="editionHeading"
               className="group-heading"
               tabIndex={-1}
             >
@@ -152,7 +153,7 @@ export function Government({
             </AppText>
             {body.kind === "service" ? (
               <>
-                <AppText variant="edition" className="institution-remit">
+                <AppText variant="editionSummary" className="institution-remit">
                   {body.powers} {body.term}
                 </AppText>
                 <OfficeList institution={body} nav={nav} target={office} />
@@ -207,7 +208,7 @@ export function Government({
                           <AppText
                             as="h4"
                             className="council-business"
-                            variant="edition"
+                            variant="editionSubheading"
                           >
                             <Trans>Council business</Trans>
                           </AppText>

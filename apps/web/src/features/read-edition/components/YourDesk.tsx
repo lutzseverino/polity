@@ -88,7 +88,7 @@ export function YourDesk({ edition }: { edition: DeskModel }) {
   return (
     <section className="your-desk">
       <header>
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionTitle">
           <Trans>Your desk</Trans>
         </AppText>
         {name && published.length ? (

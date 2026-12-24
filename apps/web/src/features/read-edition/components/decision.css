@@ -133,8 +133,6 @@
 }
 .paper .decision-sheet .register-source {
   display: block;
-  color: #524a3c;
-  font: 600 0.8125rem/1.35 var(--typed);
   margin-top: var(--space-3);
 }
 .motion-fields + .register-source {

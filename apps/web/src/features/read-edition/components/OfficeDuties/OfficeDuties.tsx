@@ -20,7 +20,7 @@ export function OfficeDuties({ story, charter, nav }: Props) {
     <section className="office-duties" aria-labelledby="office-duties">
       <AppText
         as="h2"
-        variant="edition"
+        variant="editionHeading"
         id="office-duties"
         className="group-heading"
       >

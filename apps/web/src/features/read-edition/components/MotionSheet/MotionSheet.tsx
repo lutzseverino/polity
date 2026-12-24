@@ -132,7 +132,7 @@ export function MotionEntry({
         explanation
       )}
       {source && (
-        <AppText variant="edition" as="small" className="register-source">
+        <AppText variant="editionSource" as="small" className="register-source">
           <Trans>Borrowed from {source}</Trans>
         </AppText>
       )}

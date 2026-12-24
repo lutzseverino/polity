@@ -111,9 +111,6 @@
   gap: var(--space-7);
 }
 .paper .group-heading {
-  font: 800 2.125rem/1.1 var(--display);
-  color: var(--ink);
-  text-transform: uppercase;
   margin-bottom: var(--space-4);
 }
 .paper .group-charter {
@@ -257,7 +254,7 @@
     font-size: clamp(2rem, 10cqi, 3rem);
   }
   .paper .group-heading {
-    font-size: 1.875rem;
+    --edition-heading-size: 1.875rem;
   }
   .paper .group-actions button {
     padding-inline: var(--space-2);

@@ -9,6 +9,16 @@ const appTextVariants = cva("", {
       edition: "font-[inherit] text-inherit",
       editionCaption:
         "font-[family-name:var(--sans)] text-[length:var(--edition-caption-size,0.875rem)] leading-[1.42] font-medium text-[color:var(--sub)]",
+      editionTitle:
+        "edition-typeset font-[family-name:var(--display)] text-[clamp(2.75rem,5vw,4.25rem)] leading-[1.01] font-[830] tracking-[-0.015em] text-[color:var(--ink)] uppercase text-pretty [@media(max-width:767px)]:text-[2.1875rem]",
+      editionHeading:
+        "edition-typeset font-[family-name:var(--display)] text-[length:var(--edition-heading-size,2.125rem)] leading-[1.1] font-extrabold text-[color:var(--ink)] uppercase",
+      editionSubheading:
+        "font-[family-name:var(--serif)] text-[1.375rem] leading-[1.25] font-[750]",
+      editionSummary:
+        "font-[family-name:var(--serif)] text-[1.24rem] leading-[1.3] font-[510] text-pretty",
+      editionSource:
+        "edition-typeset font-[family-name:var(--typed)] text-[0.8125rem] leading-[1.35] font-semibold text-[#524a3c]",
       editionKicker:
         "font-[family-name:var(--sans)] text-[length:var(--edition-kicker-size,0.75rem)] leading-[1.35] font-[720] tracking-[var(--edition-kicker-tracking,0.075em)] text-[color:var(--accent)] uppercase",
       editionLead:

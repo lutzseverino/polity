@@ -97,7 +97,7 @@ export function MotionComposer({
         {petition && !choosing && (
           <AppText
             as="p"
-            variant="edition"
+            variant="editionSource"
             className="register-source"
             id={id + "-remit"}
           >
@@ -107,7 +107,7 @@ export function MotionComposer({
         {restrictedGroup && (
           <AppText
             as="p"
-            variant="edition"
+            variant="editionSource"
             className="register-source"
             id={id + "-access"}
           >
@@ -212,7 +212,11 @@ export function MotionComposer({
           </form>
         )}
         {!choosing && source && (
-          <AppText as="small" variant="edition" className="register-source">
+          <AppText
+            as="small"
+            variant="editionSource"
+            className="register-source"
+          >
             <Trans>Borrowed from {source}</Trans>
           </AppText>
         )}

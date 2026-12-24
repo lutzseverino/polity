@@ -108,7 +108,7 @@ export function GroupStream({
         <section aria-labelledby="group-open">
           <AppText
             as="h3"
-            variant="edition"
+            variant="editionHeading"
             className="group-heading"
             id="group-open"
           >
@@ -150,7 +150,7 @@ export function GroupStream({
         <section aria-labelledby="group-archive">
           <AppText
             as="h3"
-            variant="edition"
+            variant="editionHeading"
             className="group-heading"
             id="group-archive"
           >

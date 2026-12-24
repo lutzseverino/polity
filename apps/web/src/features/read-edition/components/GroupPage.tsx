@@ -3,7 +3,8 @@ import { useLayoutEffect, useRef } from "react";
 import { useNavigationHeight } from "../hooks/useNavigationHeight";
 import { useSingleColumn, usePhoneLayout } from "../hooks/useEditionLayout";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
-import { GroupContext, GroupPower, OfficeHolders } from "./GroupContext";
+import { GroupContext, OfficeHolders } from "./GroupContext";
+import { GroupPower } from "./GroupPower";
 import {
   Palette,
   Vote,

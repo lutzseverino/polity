@@ -10,10 +10,6 @@
   padding-bottom: var(--space-4);
   border-bottom: 1px solid var(--line);
 }
-.paper .group-directory h2 {
-  color: var(--ink);
-  font-size: clamp(2.75rem, 5vw, 4.25rem);
-}
 .paper .group-directory label {
   position: relative;
   width: min(100%, 22rem);

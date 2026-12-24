@@ -47,8 +47,6 @@
   text-wrap: balance;
 }
 .paper .institution-remit {
-  font: 510 1.24rem/1.3 var(--serif);
-  text-wrap: pretty;
   margin-bottom: var(--space-3);
 }
 .paper .officer-writing {
@@ -500,6 +498,5 @@
   color: var(--accent);
 }
 .paper .public-register .council-business {
-  font: 750 1.375rem/1.25 var(--serif);
   margin-block: var(--space-5) var(--space-3);
 }

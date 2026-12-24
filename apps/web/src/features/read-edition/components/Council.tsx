@@ -105,7 +105,7 @@ export function Council({
     >
       <div className="institution-brief">
         <CivicMark kind={institution.kind} />
-        <AppText variant="edition" className="institution-remit">
+        <AppText variant="editionSummary" className="institution-remit">
           {institution.powers} {institution.term}{" "}
           {institution.check && <strong>{institution.check.label}.</strong>}
         </AppText>
