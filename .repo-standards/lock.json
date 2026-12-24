@@ -14,7 +14,7 @@
     "platform": "github",
     "checks": "github"
   },
-  "inspection": "sha256:c07aa8b10d4b7cdd45374b68fd58995d63a2a2252a52ad96abdfda583dbcc0d2",
+  "inspection": "sha256:cead3da763de6d7175807affc34a2a9c6c77f61e548d09e0ac86fcfbe5df0505",
   "files": {
     "docs/agents/README.md": {
       "sha256": "a3754812d9c5866e2f276acd902d58a471a093603e926e1ef45d3c2d4c444da3",
@@ -1101,7 +1101,7 @@
       "executable": false
     },
     ".repo-standards/inputs/scope-history.json": {
-      "sha256": "7291eb9194dbac78324e461fc508097819f98b3a630f3a492fc3a5bbffcea76d",
+      "sha256": "9fe716bbfbc7632a0c0cb7780751c52f885fe061d5ba54014cb27d0d2acb16a7",
       "executable": false
     },
     ".repo-standards/rules/comments.md": {
@@ -1170,7 +1170,7 @@
     }
   },
   "state": {
-    "sha256": "5971c4c743e5c610154098850269f4e5accf8ae4f545530057f802e111d864b9",
+    "sha256": "525956280519a61e36a23739c6f11fd1d48d8494392b5ac06a4f4ac30dd0925b",
     "executable": false
   }
 }
