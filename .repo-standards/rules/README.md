@@ -1,6 +1,6 @@
 # Installed rules
 
-These rules come from https://github.com/lutzseverino/repo-canon v0.31.0, profile standard.
+These rules come from https://github.com/lutzseverino/repo-canon v0.36.0, profile standard.
 Repo Standards installs and verifies them; adopt again to change them.
 Run `repo-standards rules <path>` to print the rules that cover a path.
 
@@ -35,6 +35,7 @@ Run `repo-standards rules <path>` to print the rules that cover a path.
 - [`git-attributes`](git-attributes.md) covers:
   - `.gitattributes`
 - [`github-repository-configuration`](github-repository-configuration.md) covers the whole repository.
+- [`planning`](planning.md) covers the whole repository.
 - [`project-agent-guidance`](project-agent-guidance.md) covers:
   - `docs/agents/project.md`
 - [`project-readmes`](project-readmes.md) covers:
