@@ -1,0 +1,17 @@
+:root {
+  --extra-canvas: #121212;
+}
+
+[data-edition="extra"] {
+  --accent: #ffda45;
+  --ink: #f9f4de;
+  --sub: #c3c0b9;
+  --paper: var(--extra-canvas);
+  --line: #454545;
+  --wash: #303030;
+  --field-surface: color-mix(in srgb, var(--paper) 78%, black);
+  --red: #fa805d;
+  --display: "Big Shoulders Display Variable", Impact, sans-serif;
+  --serif: Newsreader, Georgia, serif;
+  --sans: "Geist Variable", sans-serif;
+}

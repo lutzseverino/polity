@@ -3,7 +3,13 @@ import { Dialog, DialogClose, DialogContent } from "@polity/ui/dialog";
 import { Drawer, DrawerContent } from "@polity/ui/drawer";
 import { useIsMobile } from "@polity/ui/use-mobile";
 import { X } from "lucide-react";
-import { type ComponentProps, useEffect, useState } from "react";
+import {
+  type ComponentProps,
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+} from "react";
 import { AppButton } from "@/components/app/AppButton";
 
 type DialogOpenChangeDetails = Parameters<
@@ -21,6 +27,9 @@ type AppDialogProps = Omit<ComponentProps<typeof Dialog>, "onOpenChange"> & {
 type AppDialogContentProps = ComponentProps<typeof DialogContent> &
   ComponentProps<typeof DrawerContent>;
 
+// Root and content must switch primitives in the same commit.
+const MobileDialogContext = createContext(false);
+
 function AppDialog({
   defaultOpen = false,
   onOpenChange,
@@ -30,20 +39,14 @@ function AppDialog({
   const isMobile = useIsMobile();
   const [uncontrolledOpen, setUncontrolledOpen] = useState(defaultOpen);
   const resolvedOpen = open ?? uncontrolledOpen;
-  const [renderedOpen, setRenderedOpen] = useState(false);
-
+  // A drawer mounted open needs one closed frame for its entrance.
+  // Already mounted drawers can accept focus in the opening interaction.
+  const [drawerReady, setDrawerReady] = useState(!resolvedOpen);
   useEffect(() => {
-    if (!resolvedOpen) {
-      setRenderedOpen(false);
-      return undefined;
-    }
-
-    const animationFrame = window.requestAnimationFrame(() => {
-      setRenderedOpen(true);
-    });
-
-    return () => window.cancelAnimationFrame(animationFrame);
-  }, [resolvedOpen]);
+    if (drawerReady) return;
+    const frame = window.requestAnimationFrame(() => setDrawerReady(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [drawerReady]);
 
   const handleOpenChange: NonNullable<AppDialogProps["onOpenChange"]> = (
     nextOpen,
@@ -51,20 +54,27 @@ function AppDialog({
   ) => {
     if (open === undefined) {
       setUncontrolledOpen(nextOpen);
-      setRenderedOpen(nextOpen);
     }
     onOpenChange?.(nextOpen, eventDetails);
   };
 
-  return isMobile ? (
-    <Drawer
-      {...props}
-      onOpenChange={handleOpenChange}
-      open={renderedOpen}
-      showSwipeHandle
-    />
-  ) : (
-    <Dialog {...props} onOpenChange={handleOpenChange} open={resolvedOpen} />
+  return (
+    <MobileDialogContext value={isMobile}>
+      {isMobile ? (
+        <Drawer
+          {...props}
+          onOpenChange={handleOpenChange}
+          open={drawerReady && resolvedOpen}
+          showSwipeHandle
+        />
+      ) : (
+        <Dialog
+          {...props}
+          onOpenChange={handleOpenChange}
+          open={resolvedOpen}
+        />
+      )}
+    </MobileDialogContext>
   );
 }
 
@@ -73,7 +83,7 @@ function AppDialogContent({
   showCloseButton = true,
   ...props
 }: AppDialogContentProps) {
-  const isMobile = useIsMobile();
+  const isMobile = useContext(MobileDialogContext);
   const content = (
     <>
       {children}

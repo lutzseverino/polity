@@ -6,6 +6,13 @@ import { cn } from "@/lib/utils";
 const appTextVariants = cva("", {
   variants: {
     variant: {
+      edition: "font-[inherit] text-inherit",
+      editionCaption:
+        "group-note font-[family-name:var(--sans)] text-sm leading-[1.42] font-medium text-[color:var(--sub)]",
+      editionKicker:
+        "group-kicker font-[family-name:var(--sans)] text-xs leading-[1.35] font-[720] tracking-[0.075em] text-[color:var(--accent)] uppercase",
+      editionLead:
+        "group-purpose font-[family-name:var(--serif)] text-[1.375rem] leading-[1.22] font-[510] italic text-pretty",
       body: "text-sm leading-6",
       caption: "text-xs text-muted-foreground",
       captionStrong: "text-xs font-medium text-muted-foreground",
@@ -27,7 +34,7 @@ const appTextVariants = cva("", {
 });
 
 type TextElement =
-  "dd" | "div" | "dt" | "h1" | "h2" | "h3" | "p" | "small" | "span";
+  "dd" | "div" | "dt" | "h1" | "h2" | "h3" | "h4" | "p" | "small" | "span";
 
 type AppTextProps = HTMLAttributes<HTMLElement> &
   VariantProps<typeof appTextVariants> &
