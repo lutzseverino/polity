@@ -1,7 +1,7 @@
 {
-  "format": "repo-standards/scope-history/v6",
+  "format": "repo-standards/scope-history/v7",
   "evidence": "historical",
-  "inspection": "sha256:b39b0165dfc2557d98661c6c46ada6d61210148bee33186ed18719934d790423",
+  "inspection": "sha256:329aa7864b40c7399b5d6ec5be6c81fcb3fecbcaabac226985ab4755c3c778dd",
   "resolved": {
     "description": "The Repo Canon standards for every adopting repository",
     "declarations": [
@@ -28,6 +28,26 @@
         "kind": "file",
         "target": ".github/ISSUE_TEMPLATE/bug-report.yml",
         "exact": ".github/ISSUE_TEMPLATE/bug-report.yml"
+      },
+      {
+        "id": "canonical-label-metadata",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "operations/lib/canonical-labels.mjs",
+        "exact": "operations/lib/canonical-labels.mjs"
+      },
+      {
+        "id": "comments",
+        "checks": [],
+        "fixes": [],
+        "kind": "repository",
+        "guidance": "guidance/comments.md",
+        "rules": "rules/comments.md",
+        "targets": {
+          "paths": [],
+          "directories": []
+        }
       },
       {
         "id": "contribution-guidance",
@@ -109,6 +129,14 @@
         "exact": "docs/agents/domain.md"
       },
       {
+        "id": "factory-label-metadata",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "operations/lib/factory-labels.mjs",
+        "exact": "operations/lib/factory-labels.mjs"
+      },
+      {
         "id": "feature-request-template",
         "checks": [],
         "fixes": [],
@@ -129,12 +157,30 @@
         "id": "github-repository-configuration",
         "checks": [
           {
+            "id": "required-checks",
+            "run": {
+              "executable": "node",
+              "script": "operations/check-required-checks.mjs",
+              "resources": [
+                ".agents/skills/babysit/required-checks.mjs"
+              ],
+              "arguments": []
+            },
+            "prerequisite": {
+              "version-arguments": [
+                "--version"
+              ],
+              "version": ">=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+            },
+            "timeout-seconds": 30
+          },
+          {
             "id": "pull-request-reviewer",
             "run": {
               "executable": "node",
               "script": "operations/check-pull-request-reviewer.mjs",
               "resources": [
-                "operations/lib/pull-request-reviewer.mjs"
+                ".agents/skills/babysit/pull-request-reviewer.mjs"
               ],
               "arguments": []
             },
@@ -152,7 +198,7 @@
               "executable": "node",
               "script": "operations/check-factory-review-policy.mjs",
               "resources": [
-                "operations/lib/review-policy.mjs"
+                ".agents/skills/babysit/review-policy.mjs"
               ],
               "arguments": []
             },
@@ -172,6 +218,8 @@
               "executable": "node",
               "script": "operations/setup-github-labels.mjs",
               "resources": [
+                "operations/lib/canonical-labels.mjs",
+                "operations/lib/factory-labels.mjs",
                 "operations/lib/github-operation.mjs",
                 "vendor/postern/postern.mjs",
                 "vendor/postern/LICENSE",
@@ -293,15 +341,42 @@
         "exact": ".github/ISSUE_TEMPLATE/implementation-ticket.yml"
       },
       {
+        "id": "issue-contract-cutoff",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-cutoff.mjs",
+        "exact": "scripts/issue-contract-cutoff.mjs"
+      },
+      {
+        "id": "issue-contract-sources",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-sources.mjs",
+        "exact": "scripts/issue-contract-sources.mjs"
+      },
+      {
+        "id": "issue-contract-store",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-store.mjs",
+        "exact": "scripts/issue-contract-store.mjs"
+      },
+      {
         "id": "issue-contract-validator",
         "checks": [],
         "fixes": [],
         "kind": "file",
-        "target": "scripts/validate-issue-contract.mjs",
-        "exact": "scripts/validate-issue-contract.mjs"
+        "target": "vendor/repo-canon/validate-issue-contract.mjs",
+        "exact": "vendor/repo-canon/validate-issue-contract.mjs"
       },
       {
         "id": "issue-contract-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -414,6 +489,9 @@
       },
       {
         "id": "pr-metadata-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -507,8 +585,12 @@
                 "operations/lib/entry-document.mjs",
                 "operations/lib/rendered-markdown.mjs",
                 "operations/lib/local-markdown-links.mjs",
+                "operations/lib/github-operation.mjs",
                 "vendor/marked",
-                "vendor/parse5"
+                "vendor/parse5",
+                "vendor/postern/postern.mjs",
+                "vendor/postern/LICENSE",
+                "vendor/postern/README.md"
               ],
               "arguments": []
             },
@@ -600,14 +682,6 @@
         "source": ".agents/skills/improve-codebase-architecture"
       },
       {
-        "id": "skill-orchestrate",
-        "checks": [],
-        "fixes": [],
-        "kind": "skill",
-        "name": "orchestrate",
-        "source": ".agents/skills/orchestrate"
-      },
-      {
         "id": "skill-pr",
         "checks": [],
         "fixes": [],
@@ -630,6 +704,14 @@
         "kind": "skill",
         "name": "research",
         "source": ".agents/skills/research"
+      },
+      {
+        "id": "skill-review",
+        "checks": [],
+        "fixes": [],
+        "kind": "skill",
+        "name": "review",
+        "source": ".agents/skills/review"
       },
       {
         "id": "skill-tdd",
@@ -689,6 +771,9 @@
       },
       {
         "id": "standards-update-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -771,8 +856,8 @@
         "checks": [],
         "fixes": [],
         "kind": "file",
-        "target": "scripts/validate.mjs",
-        "exact": "scripts/validate.mjs"
+        "target": "vendor/repo-canon/validate.mjs",
+        "exact": "vendor/repo-canon/validate.mjs"
       }
     ]
   },
@@ -802,6 +887,23 @@
         "kind": "file",
         "target": ".github/ISSUE_TEMPLATE/bug-report.yml",
         "exact": ".github/ISSUE_TEMPLATE/bug-report.yml"
+      },
+      {
+        "id": "canonical-label-metadata",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "operations/lib/canonical-labels.mjs",
+        "exact": "operations/lib/canonical-labels.mjs"
+      },
+      {
+        "id": "comments",
+        "checks": [],
+        "fixes": [],
+        "kind": "repository",
+        "guidance": "guidance/comments.md",
+        "rules": "rules/comments.md",
+        "discovery": "discovery/comments.md"
       },
       {
         "id": "contribution-guidance",
@@ -876,6 +978,14 @@
         "exact": "docs/agents/domain.md"
       },
       {
+        "id": "factory-label-metadata",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "operations/lib/factory-labels.mjs",
+        "exact": "operations/lib/factory-labels.mjs"
+      },
+      {
         "id": "feature-request-template",
         "checks": [],
         "fixes": [],
@@ -896,12 +1006,30 @@
         "id": "github-repository-configuration",
         "checks": [
           {
+            "id": "required-checks",
+            "run": {
+              "executable": "node",
+              "script": "operations/check-required-checks.mjs",
+              "resources": [
+                ".agents/skills/babysit/required-checks.mjs"
+              ],
+              "arguments": []
+            },
+            "prerequisite": {
+              "version-arguments": [
+                "--version"
+              ],
+              "version": ">=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+            },
+            "timeout-seconds": 30
+          },
+          {
             "id": "pull-request-reviewer",
             "run": {
               "executable": "node",
               "script": "operations/check-pull-request-reviewer.mjs",
               "resources": [
-                "operations/lib/pull-request-reviewer.mjs"
+                ".agents/skills/babysit/pull-request-reviewer.mjs"
               ],
               "arguments": []
             },
@@ -919,7 +1047,7 @@
               "executable": "node",
               "script": "operations/check-factory-review-policy.mjs",
               "resources": [
-                "operations/lib/review-policy.mjs"
+                ".agents/skills/babysit/review-policy.mjs"
               ],
               "arguments": []
             },
@@ -939,6 +1067,8 @@
               "executable": "node",
               "script": "operations/setup-github-labels.mjs",
               "resources": [
+                "operations/lib/canonical-labels.mjs",
+                "operations/lib/factory-labels.mjs",
                 "operations/lib/github-operation.mjs",
                 "vendor/postern/postern.mjs",
                 "vendor/postern/LICENSE",
@@ -1057,15 +1187,42 @@
         "exact": ".github/ISSUE_TEMPLATE/implementation-ticket.yml"
       },
       {
+        "id": "issue-contract-cutoff",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-cutoff.mjs",
+        "exact": "scripts/issue-contract-cutoff.mjs"
+      },
+      {
+        "id": "issue-contract-sources",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-sources.mjs",
+        "exact": "scripts/issue-contract-sources.mjs"
+      },
+      {
+        "id": "issue-contract-store",
+        "checks": [],
+        "fixes": [],
+        "kind": "file",
+        "target": "scripts/issue-contract-store.mjs",
+        "exact": "scripts/issue-contract-store.mjs"
+      },
+      {
         "id": "issue-contract-validator",
         "checks": [],
         "fixes": [],
         "kind": "file",
-        "target": "scripts/validate-issue-contract.mjs",
-        "exact": "scripts/validate-issue-contract.mjs"
+        "target": "vendor/repo-canon/validate-issue-contract.mjs",
+        "exact": "vendor/repo-canon/validate-issue-contract.mjs"
       },
       {
         "id": "issue-contract-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -1178,6 +1335,9 @@
       },
       {
         "id": "pr-metadata-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -1261,8 +1421,12 @@
                 "operations/lib/entry-document.mjs",
                 "operations/lib/rendered-markdown.mjs",
                 "operations/lib/local-markdown-links.mjs",
+                "operations/lib/github-operation.mjs",
                 "vendor/marked",
-                "vendor/parse5"
+                "vendor/parse5",
+                "vendor/postern/postern.mjs",
+                "vendor/postern/LICENSE",
+                "vendor/postern/README.md"
               ],
               "arguments": []
             },
@@ -1354,14 +1518,6 @@
         "source": ".agents/skills/improve-codebase-architecture"
       },
       {
-        "id": "skill-orchestrate",
-        "checks": [],
-        "fixes": [],
-        "kind": "skill",
-        "name": "orchestrate",
-        "source": ".agents/skills/orchestrate"
-      },
-      {
         "id": "skill-pr",
         "checks": [],
         "fixes": [],
@@ -1384,6 +1540,14 @@
         "kind": "skill",
         "name": "research",
         "source": ".agents/skills/research"
+      },
+      {
+        "id": "skill-review",
+        "checks": [],
+        "fixes": [],
+        "kind": "skill",
+        "name": "review",
+        "source": ".agents/skills/review"
       },
       {
         "id": "skill-tdd",
@@ -1443,6 +1607,9 @@
       },
       {
         "id": "standards-update-workflow",
+        "check-locations": [
+          "github"
+        ],
         "checks": [],
         "fixes": [],
         "kind": "file",
@@ -1621,24 +1788,62 @@
         "checks": [],
         "fixes": [],
         "kind": "file",
-        "target": "scripts/validate.mjs",
-        "exact": "scripts/validate.mjs"
+        "target": "vendor/repo-canon/validate.mjs",
+        "exact": "vendor/repo-canon/validate.mjs"
       }
     ]
   },
   "discovery": {
-    "identity": "sha256:341daa1a1c571dd6c9197af3944a0cd8406a6d2cce5b5d7a5e220d80beab4c19",
+    "identity": "sha256:d08ae3635ad716cbc4c843cc56f6be7ecff7a3531ce960a46514cd9e269abc5a",
     "proposal": {
       "format": "repo-standards/scope/v2",
       "declarations": [
         {
+          "id": "comments",
+          "coverage": "Intentionally empty. Issue and pull request comments are governed throughout the repository, regardless of changed paths.",
+          "candidates": [],
+          "unresolved": []
+        },
+        {
           "id": "documentation",
-          "coverage": "All maintained documentation roots, as reorganized by the initial adoption (#88): decisions under adr, explanation/reference under development, legacy root templates and conventions removed. Existing skill Markdown is executable workflow guidance and remains in its skill, not product documentation; root/project READMEs are covered by their own declarations.",
+          "coverage": "Root development guidance and each project docs tree, including their ADRs and indexes. Local skills and component AGENTS.md files contain agent instructions. Project and directory READMEs outside docs, vendored material and exact-owned agent guidance stay outside this scope.",
           "candidates": [
+            {
+              "path": "apps/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/README.md"
+              ]
+            },
+            {
+              "path": "apps/landing/.agents/skills/vercel-composition-patterns/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/landing/.agents/skills/vercel-composition-patterns/README.md"
+              ]
+            },
+            {
+              "path": "apps/landing/.agents/skills/vercel-react-best-practices/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/landing/.agents/skills/vercel-react-best-practices/README.md"
+              ]
+            },
+            {
+              "path": "apps/landing/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/landing/README.md"
+              ]
+            },
             {
               "path": "apps/landing/docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/landing/docs.",
               "evidence": [
                 "apps/landing/docs/README.md"
               ]
@@ -1646,15 +1851,23 @@
             {
               "path": "apps/landing/docs/development/README.md",
               "decision": "include",
-              "reason": "Canonical category entry or Project-owned component README link repair after doc reorganization.",
+              "reason": "Maintained documentation under apps/landing/docs.",
               "evidence": [
-                "apps/landing/package.json"
+                "apps/landing/docs/development/README.md"
+              ]
+            },
+            {
+              "path": "apps/mobile/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/mobile/README.md"
               ]
             },
             {
               "path": "apps/mobile/docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/mobile/docs.",
               "evidence": [
                 "apps/mobile/docs/README.md"
               ]
@@ -1662,15 +1875,23 @@
             {
               "path": "apps/mobile/docs/development/README.md",
               "decision": "include",
-              "reason": "Canonical category entry or Project-owned component README link repair after doc reorganization.",
+              "reason": "Maintained documentation under apps/mobile/docs.",
               "evidence": [
-                "apps/mobile/package.json"
+                "apps/mobile/docs/development/README.md"
+              ]
+            },
+            {
+              "path": "apps/web/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/web/README.md"
               ]
             },
             {
               "path": "apps/web/docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/README.md"
               ]
@@ -1678,7 +1899,7 @@
             {
               "path": "apps/web/docs/adr/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/README.md"
               ]
@@ -1686,7 +1907,7 @@
             {
               "path": "apps/web/docs/adr/api-mocking-for-tests.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/api-mocking-for-tests.md"
               ]
@@ -1694,7 +1915,7 @@
             {
               "path": "apps/web/docs/adr/cardo-session-boundary.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/cardo-session-boundary.md"
               ]
@@ -1702,7 +1923,7 @@
             {
               "path": "apps/web/docs/adr/data-access-and-server-state.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/data-access-and-server-state.md"
               ]
@@ -1710,7 +1931,7 @@
             {
               "path": "apps/web/docs/adr/inbox-attention-model.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/inbox-attention-model.md"
               ]
@@ -1718,7 +1939,7 @@
             {
               "path": "apps/web/docs/adr/page-layout-measures.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/page-layout-measures.md"
               ]
@@ -1726,7 +1947,7 @@
             {
               "path": "apps/web/docs/adr/routing-and-localization.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/routing-and-localization.md"
               ]
@@ -1734,7 +1955,7 @@
             {
               "path": "apps/web/docs/adr/shell-context-and-page-headings.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/adr/shell-context-and-page-headings.md"
               ]
@@ -1742,7 +1963,7 @@
             {
               "path": "apps/web/docs/development/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/development/README.md"
               ]
@@ -1750,7 +1971,7 @@
             {
               "path": "apps/web/docs/development/app-component-wrappers.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/development/app-component-wrappers.md"
               ]
@@ -1758,32 +1979,95 @@
             {
               "path": "apps/web/docs/development/source-architecture.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under apps/web/docs.",
               "evidence": [
                 "apps/web/docs/development/source-architecture.md"
               ]
             },
             {
+              "path": "apps/web/src/components/app/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "apps/web/src/components/app/README.md"
+              ]
+            },
+            {
+              "path": "deploy/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "deploy/README.md"
+              ]
+            },
+            {
               "path": "docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "A file under the documentation root `docs`.",
               "evidence": [
                 "docs/README.md"
               ]
             },
             {
+              "path": "docs/agents/README.md",
+              "decision": "exclude",
+              "reason": "Owned by the `agent-configuration-index` declaration.",
+              "evidence": [
+                "docs/agents/README.md"
+              ]
+            },
+            {
+              "path": "docs/agents/domain.md",
+              "decision": "exclude",
+              "reason": "Owned by the `domain-configuration` declaration.",
+              "evidence": [
+                "docs/agents/domain.md"
+              ]
+            },
+            {
+              "path": "docs/agents/issue-tracker.md",
+              "decision": "exclude",
+              "reason": "Owned by the `issue-tracker-configuration` declaration.",
+              "evidence": [
+                "docs/agents/issue-tracker.md"
+              ]
+            },
+            {
+              "path": "docs/agents/triage-labels.md",
+              "decision": "exclude",
+              "reason": "Owned by the `triage-label-configuration` declaration.",
+              "evidence": [
+                "docs/agents/triage-labels.md"
+              ]
+            },
+            {
               "path": "docs/development/README.md",
               "decision": "include",
-              "reason": "Required shared setup and validation guide.",
+              "reason": "A file under the documentation root `docs`.",
               "evidence": [
-                ".github/workflows/ci.yml",
-                "package.json"
+                "docs/development/README.md"
+              ]
+            },
+            {
+              "path": "packages/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "packages/README.md"
+              ]
+            },
+            {
+              "path": "packages/design/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "packages/design/README.md"
               ]
             },
             {
               "path": "packages/design/docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under packages/design/docs.",
               "evidence": [
                 "packages/design/docs/README.md"
               ]
@@ -1791,23 +2075,47 @@
             {
               "path": "packages/design/docs/development/README.md",
               "decision": "include",
-              "reason": "Canonical category entry or Project-owned component README link repair after doc reorganization.",
+              "reason": "Maintained documentation under packages/design/docs.",
               "evidence": [
-                "packages/design/package.json"
+                "packages/design/docs/development/README.md"
               ]
             },
             {
-              "path": "packages/ui/src/components/ui/AGENTS.md",
+              "path": "packages/ui/README.md",
               "decision": "exclude",
-              "reason": "Agent guidance kept beside generated registry components; governed as project agent guidance, not product documentation.",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
               "evidence": [
-                "packages/ui/src/components/ui/AGENTS.md"
+                "packages/ui/README.md"
+              ]
+            },
+            {
+              "path": "packages/ui/src/components/ui/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "packages/ui/src/components/ui/README.md"
+              ]
+            },
+            {
+              "path": "services/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "services/README.md"
+              ]
+            },
+            {
+              "path": "services/polity/README.md",
+              "decision": "exclude",
+              "reason": "A README.md outside the documentation roots, which the documentation check would read as a documentation root's index. If it is a Project README, the `project-readmes` declaration's proposal covers it.",
+              "evidence": [
+                "services/polity/README.md"
               ]
             },
             {
               "path": "services/polity/docs/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/README.md"
               ]
@@ -1815,7 +2123,7 @@
             {
               "path": "services/polity/docs/development/README.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/development/README.md"
               ]
@@ -1823,7 +2131,7 @@
             {
               "path": "services/polity/docs/development/architecture.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/development/architecture.md"
               ]
@@ -1831,7 +2139,7 @@
             {
               "path": "services/polity/docs/development/backend-conventions.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/development/backend-conventions.md"
               ]
@@ -1839,7 +2147,7 @@
             {
               "path": "services/polity/docs/development/membership-invitation-integration.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/development/membership-invitation-integration.md"
               ]
@@ -1847,7 +2155,7 @@
             {
               "path": "services/polity/docs/development/product-authentication.md",
               "decision": "include",
-              "reason": "Maintained documentation and category index.",
+              "reason": "Maintained documentation under services/polity/docs.",
               "evidence": [
                 "services/polity/docs/development/product-authentication.md"
               ]
@@ -1857,7 +2165,7 @@
         },
         {
           "id": "github-repository-configuration",
-          "coverage": "Remote configuration only; no content scope. Public lutzseverino/polity, REPO_CANON_RUNS_ON absent/unset. Personal account, no organization inheritance. Adoption authorizes reversible label and merge configuration.",
+          "coverage": "Intentionally empty. The authorized repository settings and workflow checks apply to public lutzseverino/polity, with the github check location. The standard profile uses GitHub Actions without a dedicated factory or runner account.",
           "candidates": [],
           "unresolved": []
         },
@@ -4004,7 +4312,7 @@
           "Is `apps/web/docs` a documentation root? Its `apps/web/docs/adr` and `apps/web/docs/development` directories hold Markdown documents. If it is, include its files and a new index for each of its directories without one, as this draft does for `docs`. If it is not, its README.md files stay out of this scope.",
           "Is `packages/design/docs` a documentation root? Its `packages/design/docs/development` directory holds Markdown documents. If it is, include its files and a new index for each of its directories without one, as this draft does for `docs`. If it is not, its README.md files stay out of this scope.",
           "Is `services/polity/docs` a documentation root? Its `services/polity/docs/development` directory holds Markdown documents. If it is, include its files and a new index for each of its directories without one, as this draft does for `docs`. If it is not, its README.md files stay out of this scope.",
-          "Which of these Markdown files under `.agents` are documentation this scope must cover, such as a document to move into a documentation category: `.agents/skills/implementation-governance/SKILL.md`, `.agents/skills/implementation-governance/references/change-kinds.md`, `.agents/skills/implementation-governance/references/contract-changes.md`, `.agents/skills/implementation-governance/references/conventions.md`, `.agents/skills/implementation-governance/references/escalation.md`, `.agents/skills/implementation-governance/references/extraction.md`, `.agents/skills/implementation-governance/references/materialization.md`, `.agents/skills/implementation-governance/references/overview.md`, `.agents/skills/implementation-governance/references/scoping.md`, `.agents/skills/implementation-governance/references/validation.md`, and `.agents/skills/implementation-governance/references/workflow.md`? Include each one, with its destination when it moves.",
+          "Which of these Markdown files under `.agents` are documentation this scope must cover, such as a document to move into a documentation category: `.agents/skills/implementation-governance/SKILL.md`, `.agents/skills/implementation-governance/references/change-kinds.md`, `.agents/skills/implementation-governance/references/contract-changes.md`, `.agents/skills/implementation-governance/references/conventions.md`, `.agents/skills/implementation-governance/references/escalation.md`, `.agents/skills/implementation-governance/references/extraction.md`, `.agents/skills/implementation-governance/references/materialization.md`, `.agents/skills/implementation-governance/references/overview.md`, `.agents/skills/implementation-governance/references/scoping.md`, `.agents/skills/implementation-governance/references/validation.md`, `.agents/skills/implementation-governance/references/workflow.md`, `.agents/skills/orchestrate/CREDITS.md`, and `.agents/skills/orchestrate/SKILL.md`? Include each one, with its destination when it moves.",
           "Which of these Markdown files under `apps` are documentation this scope must cover, such as a document to move into a documentation category: `apps/landing/.agents/skills/frontend-design/SKILL.md`, `apps/landing/.agents/skills/gsap-core/SKILL.md`, `apps/landing/.agents/skills/gsap-frameworks/SKILL.md`, `apps/landing/.agents/skills/gsap-performance/SKILL.md`, `apps/landing/.agents/skills/gsap-plugins/SKILL.md`, `apps/landing/.agents/skills/gsap-react/SKILL.md`, `apps/landing/.agents/skills/gsap-scrolltrigger/SKILL.md`, `apps/landing/.agents/skills/gsap-timeline/SKILL.md`, `apps/landing/.agents/skills/gsap-utils/SKILL.md`, `apps/landing/.agents/skills/react-component-governance/SKILL.md`, `apps/landing/.agents/skills/react-component-governance/references/boundary-cases.md`, `apps/landing/.agents/skills/react-component-governance/references/classification.md`, `apps/landing/.agents/skills/react-component-governance/references/extraction.md`, `apps/landing/.agents/skills/react-component-governance/references/overview.md`, `apps/landing/.agents/skills/react-component-governance/references/ownership.md`, `apps/landing/.agents/skills/react-component-governance/references/packaging.md`, `apps/landing/.agents/skills/react-component-governance/references/patterns.md`, `apps/landing/.agents/skills/react-component-governance/references/roles.md`, `apps/landing/.agents/skills/react-component-governance/references/workflow.md`, `apps/landing/.agents/skills/shadcn/SKILL.md`, `apps/landing/.agents/skills/shadcn/cli.md`, `apps/landing/.agents/skills/shadcn/customization.md`, `apps/landing/.agents/skills/shadcn/mcp.md`, `apps/landing/.agents/skills/shadcn/registry.md`, `apps/landing/.agents/skills/shadcn/rules/base-vs-radix.md`, `apps/landing/.agents/skills/shadcn/rules/chat.md`, `apps/landing/.agents/skills/shadcn/rules/composition.md`, `apps/landing/.agents/skills/shadcn/rules/forms.md`, `apps/landing/.agents/skills/shadcn/rules/icons.md`, `apps/landing/.agents/skills/shadcn/rules/styling.md`, `apps/landing/.agents/skills/vercel-composition-patterns/AGENTS.md`, `apps/landing/.agents/skills/vercel-composition-patterns/SKILL.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/_sections.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/_template.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/architecture-avoid-boolean-props.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/architecture-compound-components.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/patterns-children-over-render-props.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/patterns-explicit-variants.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/react19-no-forwardref.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/state-context-interface.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/state-decouple-implementation.md`, `apps/landing/.agents/skills/vercel-composition-patterns/rules/state-lift-state.md`, `apps/landing/.agents/skills/vercel-react-best-practices/AGENTS.md`, `apps/landing/.agents/skills/vercel-react-best-practices/SKILL.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/_sections.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/_template.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/advanced-effect-event-deps.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/advanced-event-handler-refs.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/advanced-init-once.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/advanced-use-latest.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-api-routes.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-cheap-condition-before-await.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-defer-await.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-dependencies.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-parallel.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/async-suspense-boundaries.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-analyzable-paths.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-barrel-imports.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-conditional.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-defer-third-party.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-dynamic-imports.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/bundle-preload.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/client-event-listeners.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/client-localstorage-schema.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/client-passive-event-listeners.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/client-swr-dedup.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-batch-dom-css.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-cache-function-results.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-cache-property-access.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-cache-storage.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-combine-iterations.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-early-exit.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-flatmap-filter.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-hoist-regexp.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-index-maps.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-length-check-first.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-min-max-loop.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-request-idle-callback.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-set-map-lookups.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/js-tosorted-immutable.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-activity.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-animate-svg-wrapper.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-conditional-render.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-content-visibility.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-hoist-jsx.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-hydration-no-flicker.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-hydration-suppress-warning.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-resource-hints.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-script-defer-async.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-svg-precision.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rendering-usetransition-loading.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-defer-reads.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-dependencies.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-derived-state-no-effect.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-derived-state.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-functional-setstate.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-lazy-state-init.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-memo-with-default-value.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-memo.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-move-effect-to-event.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-no-inline-components.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-simple-expression-in-memo.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-split-combined-hooks.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-transitions.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-use-deferred-value.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/rerender-use-ref-transient-values.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-after-nonblocking.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-auth-actions.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-cache-lru.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-cache-react.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-dedup-props.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-hoist-static-io.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-no-shared-module-state.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-parallel-fetching.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-parallel-nested-fetching.md`, `apps/landing/.agents/skills/vercel-react-best-practices/rules/server-serialization.md`, `apps/landing/.agents/skills/web-design-guidelines/SKILL.md`, `apps/mobile/.agents/skills/frontend-design/SKILL.md`, `apps/mobile/.agents/skills/react-component-governance/SKILL.md`, `apps/mobile/.agents/skills/react-component-governance/references/boundary-cases.md`, `apps/mobile/.agents/skills/react-component-governance/references/classification.md`, `apps/mobile/.agents/skills/react-component-governance/references/extraction.md`, `apps/mobile/.agents/skills/react-component-governance/references/overview.md`, `apps/mobile/.agents/skills/react-component-governance/references/ownership.md`, `apps/mobile/.agents/skills/react-component-governance/references/packaging.md`, `apps/mobile/.agents/skills/react-component-governance/references/patterns.md`, `apps/mobile/.agents/skills/react-component-governance/references/roles.md`, `apps/mobile/.agents/skills/react-component-governance/references/workflow.md`, `apps/web/.agents/skills/frontend-design/SKILL.md`, `apps/web/.agents/skills/react-component-governance/SKILL.md`, `apps/web/.agents/skills/react-component-governance/references/boundary-cases.md`, `apps/web/.agents/skills/react-component-governance/references/classification.md`, `apps/web/.agents/skills/react-component-governance/references/extraction.md`, `apps/web/.agents/skills/react-component-governance/references/overview.md`, `apps/web/.agents/skills/react-component-governance/references/ownership.md`, `apps/web/.agents/skills/react-component-governance/references/packaging.md`, `apps/web/.agents/skills/react-component-governance/references/patterns.md`, `apps/web/.agents/skills/react-component-governance/references/roles.md`, `apps/web/.agents/skills/react-component-governance/references/workflow.md`, `apps/web/.agents/skills/web-design-guidelines/SKILL.md`, `apps/web/docs/adr/api-mocking-for-tests.md`, `apps/web/docs/adr/cardo-session-boundary.md`, `apps/web/docs/adr/data-access-and-server-state.md`, `apps/web/docs/adr/inbox-attention-model.md`, `apps/web/docs/adr/page-layout-measures.md`, `apps/web/docs/adr/routing-and-localization.md`, `apps/web/docs/adr/shell-context-and-page-headings.md`, `apps/web/docs/development/app-component-wrappers.md`, and `apps/web/docs/development/source-architecture.md`? Include each one, with its destination when it moves.",
           "Which of these Markdown files under `packages` are documentation this scope must cover, such as a document to move into a documentation category: `packages/ui/src/components/ui/AGENTS.md`? Include each one, with its destination when it moves.",
           "Which of these Markdown files under `services` are documentation this scope must cover, such as a document to move into a documentation category: `services/polity/docs/development/architecture.md`, `services/polity/docs/development/backend-conventions.md`, `services/polity/docs/development/membership-invitation-integration.md`, and `services/polity/docs/development/product-authentication.md`? Include each one, with its destination when it moves."
@@ -5720,6 +6028,12 @@
     ],
     "declarations": [
       {
+        "id": "comments",
+        "source": "discovery/comments.md",
+        "sha256": "2e8f42521e7dd6c22c2386bf8411689a470fd976722400f6c42474bcbea76c6d",
+        "executable": false
+      },
+      {
         "id": "documentation",
         "source": "discovery/documentation.md",
         "sha256": "6ddffc023dfc46f7d11f292a245f8b9ffeffb77dff2f102baa20256af1dc8bfc",
@@ -5728,7 +6042,7 @@
       {
         "id": "github-repository-configuration",
         "source": "discovery/github-repository-configuration.md",
-        "sha256": "05f27e38f22870239eac4f15f63d9ff758c87ff3c8c5098dc7b8cd66a5685616",
+        "sha256": "c76ba654f007222e7c7e0ad555ed0ce214ed7ff55bd4647e585b541d071b8e59",
         "executable": false
       },
       {
@@ -5768,14 +6082,24 @@
           "sha256": "0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5",
           "executable": false
         },
+        ".agents/skills/babysit/CREDITS.md": {
+          "type": "file",
+          "sha256": "3e818ff6a36fad53ee4e9c72a190f4c4f8a01d27320561841414a188ad3b286a",
+          "executable": false
+        },
         ".agents/skills/babysit/SKILL.md": {
           "type": "file",
-          "sha256": "423fa02e5b9af190bead06d2875f53e4b33bce0ac331e7c48696d8d65132890e",
+          "sha256": "d5ad872bc16e66f328575704d65abc1cd60ef9b08e8214e6e8023421305292bf",
+          "executable": false
+        },
+        ".agents/skills/babysit/body-links.mjs": {
+          "type": "file",
+          "sha256": "01c984d07a0e1395daa6a111634f8a222b498c5dcb75ce20969699a0f0f7641e",
           "executable": false
         },
         ".agents/skills/babysit/merge.mjs": {
           "type": "file",
-          "sha256": "5a85197626db69f130cc45d889b363e89cdd29c655ce9f2edcffd7d90c34f1da",
+          "sha256": "52ec42a2592256b82ca2ee3474e93604eaf2d82169dbc8c087bf877bc23551e1",
           "executable": false
         },
         ".agents/skills/babysit/platform.mjs": {
@@ -5785,12 +6109,17 @@
         },
         ".agents/skills/babysit/pull-request-reviewer.mjs": {
           "type": "file",
-          "sha256": "2d9a9c62876ac00ef87ad820c5dbb2fbcd852aa6590273875d445d99fe21eb49",
+          "sha256": "d2b3ecf236b1758f299577cfd81ccdec3ec0980e46209fbec0cd06e9060c2f4a",
           "executable": false
         },
         ".agents/skills/babysit/request.mjs": {
           "type": "file",
-          "sha256": "54760df3ef658781331b776b141d3992315cc304b6fb4bbc5103b11cc7175ca6",
+          "sha256": "a293d000f9c190481e345a25bfe01ec7b894f263c0bb03917dde1f35db0b50c7",
+          "executable": false
+        },
+        ".agents/skills/babysit/review-outcome.mjs": {
+          "type": "file",
+          "sha256": "58632b2e8c8de4487204bdd14a5ff2208b6b824b53f49d3aa512ce606e940108",
           "executable": false
         },
         ".agents/skills/babysit/review-policy.mjs": {
@@ -5805,22 +6134,32 @@
         },
         ".agents/skills/babysit/trusted-review-config.mjs": {
           "type": "file",
-          "sha256": "f79d0065bffff1a8f5308cc769a730ff1b875db4e66761161ee16aaf6d6a19d4",
+          "sha256": "25d4cb7bf51366e305d2a741c0ebb4cf6f3dac510f2519e4d0f3977898821dc6",
           "executable": false
         },
         ".agents/skills/babysit/wait.mjs": {
           "type": "file",
-          "sha256": "22d2988b5424888821cb54245a3cc7a8a8490dde655a6f756ac73e5d0e07ea93",
+          "sha256": "f865d885a46d5943823eeca7407fab40bf9d5eea90ab0b5697a18c6d26610f30",
+          "executable": false
+        },
+        ".agents/skills/code-review/CREDITS.md": {
+          "type": "file",
+          "sha256": "a8a1e5930513f2e4500ed539291ac173800a9e0cf55d9284d6fc4cf7cdf40476",
           "executable": false
         },
         ".agents/skills/code-review/SKILL.md": {
           "type": "file",
-          "sha256": "47f4e52c21694def9c7c11cbfbf891ca35eac7a93e395797515be3c8a409ae50",
+          "sha256": "609b4a6d8e730dcea7ab239b9268160033dd192857587e065b6af716885f7c6f",
           "executable": false
         },
         ".agents/skills/code-review/agents/openai.yaml": {
           "type": "file",
           "sha256": "8229ca854e11dc8e6aef2131ee03f31fb1561cf905fab9ccc325180cf3331352",
+          "executable": false
+        },
+        ".agents/skills/codebase-design/CREDITS.md": {
+          "type": "file",
+          "sha256": "0a8a93ed13b6e8b65dd7c59a010c49558a1a670e4eb84b618976d2466e6437bc",
           "executable": false
         },
         ".agents/skills/codebase-design/DEEPENING.md": {
@@ -5835,7 +6174,7 @@
         },
         ".agents/skills/codebase-design/SKILL.md": {
           "type": "file",
-          "sha256": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+          "sha256": "ba1a4f9c57ba7f52e0e88b2149d1293495858bcf0993352cc7e0df193bfb67ea",
           "executable": false
         },
         ".agents/skills/codebase-design/agents/openai.yaml": {
@@ -5843,9 +6182,14 @@
           "sha256": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f",
           "executable": false
         },
+        ".agents/skills/diagnosing-bugs/CREDITS.md": {
+          "type": "file",
+          "sha256": "9073d0c470ac0b79c9385ec2f7364bd477c0b1a4c3b9125b59602a77a817fa48",
+          "executable": false
+        },
         ".agents/skills/diagnosing-bugs/SKILL.md": {
           "type": "file",
-          "sha256": "9168404abda0967a5d32977e3498cd95fda6807018852f3de736a78357c82b40",
+          "sha256": "a621ef3ea8a515ac253d1784246a773dc437b164b9e6f4d8a17ae03d2ca35af2",
           "executable": false
         },
         ".agents/skills/diagnosing-bugs/agents/openai.yaml": {
@@ -5860,7 +6204,12 @@
         },
         ".agents/skills/domain-modeling/ADR-FORMAT.md": {
           "type": "file",
-          "sha256": "944c92aa790e8fbdc9199640b170979abb8a34ba8d0fe18c2a01a63bce140ca0",
+          "sha256": "2e88f5a78472481b3dddac68707686867eb4270bdbaca9a9458d70b039157b65",
+          "executable": false
+        },
+        ".agents/skills/domain-modeling/CREDITS.md": {
+          "type": "file",
+          "sha256": "bbcc5a0d207d4c715189f3110887a379ca5e10787f9fdcf60bfb944aff1480ec",
           "executable": false
         },
         ".agents/skills/domain-modeling/GLOSSARY-FORMAT.md": {
@@ -5870,7 +6219,7 @@
         },
         ".agents/skills/domain-modeling/SKILL.md": {
           "type": "file",
-          "sha256": "7b925d7b1e341a2eeae33ad68a8a8c0ab889a38ddd22a7598e4c240e5a7556a3",
+          "sha256": "f7515e306cdb182678b6968bcc52f83dfa4a21db661538f4df30b7ee2bbef904",
           "executable": false
         },
         ".agents/skills/domain-modeling/agents/openai.yaml": {
@@ -5878,9 +6227,14 @@
           "sha256": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b",
           "executable": false
         },
+        ".agents/skills/grill-with-docs/CREDITS.md": {
+          "type": "file",
+          "sha256": "6bf2b0e20439662835b7ec5e8dff26c99f4e87876bdc7c355265aafb7c427b0d",
+          "executable": false
+        },
         ".agents/skills/grill-with-docs/SKILL.md": {
           "type": "file",
-          "sha256": "7de372c13488f1ee96cc11cd8907b56b6809cc93eef776eeddd37de6b6cbe3fe",
+          "sha256": "8cf85fcfe4d23acb4d1c50f98f760adbd526c0985551a9e53f34c07315775d0c",
           "executable": false
         },
         ".agents/skills/grill-with-docs/agents/openai.yaml": {
@@ -5888,9 +6242,14 @@
           "sha256": "94cd0ab161fb468a836349f5ed482ba58ce8e709a05c57ce533d739dbd35cca9",
           "executable": false
         },
+        ".agents/skills/grilling/CREDITS.md": {
+          "type": "file",
+          "sha256": "50702f66166d7fb00e555c44374c7d4be4a6d4a60f1b09e11b409b2c0b0bbf0e",
+          "executable": false
+        },
         ".agents/skills/grilling/SKILL.md": {
           "type": "file",
-          "sha256": "10ff989e7498b23b5acb49d5048f11dcd906757d2f79c5cdf8a00001381296f2",
+          "sha256": "550963b196dafccfb7b438e0772a04859e7c8f09e45fd62d43fdcde6a6104441",
           "executable": false
         },
         ".agents/skills/grilling/agents/openai.yaml": {
@@ -5898,14 +6257,19 @@
           "sha256": "1411d7df7d99b7e621a1ff8283c8133cc2464be63d064e52d8ce169c6800ee9b",
           "executable": false
         },
+        ".agents/skills/implement/CREDITS.md": {
+          "type": "file",
+          "sha256": "55c3fdf5d679908d21398c292069abc547fe4430897c57a441f5e3afb015d18a",
+          "executable": false
+        },
         ".agents/skills/implement/SKILL.md": {
           "type": "file",
-          "sha256": "6d3fd9e83b8f36e5213854779db49b256a457a7ebb4a503e53fa7dcff696adc3",
+          "sha256": "c8ee4b891bd4a6ae5d1cb3f73d20f3bf980ce66a783706042339ebcc436ce436",
           "executable": false
         },
         ".agents/skills/implement/agents/openai.yaml": {
           "type": "file",
-          "sha256": "8970a8596ade0c28ab427f41a4ea242d6bdf6186c59ebf55e1238dbecaab79dc",
+          "sha256": "7d531e17370288bdf5eabb7a586d7c2de16c21db12afb91873685b6165c88db6",
           "executable": false
         },
         ".agents/skills/implementation-governance/SKILL.md": {
@@ -5968,6 +6332,11 @@
           "sha256": "c40d37151c55b47eed102f93444164c2d9c44fa3d7cb42632a1f9b65b90d1fd5",
           "executable": false
         },
+        ".agents/skills/improve-codebase-architecture/CREDITS.md": {
+          "type": "file",
+          "sha256": "2cb8c96b72929b6cac2780d291f047a8ecb350a678add177159316619e2e2122",
+          "executable": false
+        },
         ".agents/skills/improve-codebase-architecture/HTML-REPORT.md": {
           "type": "file",
           "sha256": "581e8bb5a521e46bbda8ca7e19b15948bed882187108092ebb90c62513b77528",
@@ -5975,7 +6344,7 @@
         },
         ".agents/skills/improve-codebase-architecture/SKILL.md": {
           "type": "file",
-          "sha256": "552240a5ab5cec6b67c15dd1ad6e9f6962b1bca6ce870059a8c2713760c20392",
+          "sha256": "96942b6f0b302b2101cb78ea1a7743aa4972a149caba3364a11fad7770b6dc47",
           "executable": false
         },
         ".agents/skills/improve-codebase-architecture/agents/openai.yaml": {
@@ -5985,12 +6354,12 @@
         },
         ".agents/skills/orchestrate/CREDITS.md": {
           "type": "file",
-          "sha256": "2761d0a558ac5fb535af4933b813a4deb40bc3849937deb01441a0e56a994dfd",
+          "sha256": "aef2eeb3e1c130c9d5cd6e2805b5480d18a96e6bafd1c1c1cdf0c2dcb545a476",
           "executable": false
         },
         ".agents/skills/orchestrate/SKILL.md": {
           "type": "file",
-          "sha256": "6b1fd3940665674ce19352f256054641a1c663b412d88a45dafca3bcd51b1043",
+          "sha256": "83dabd0a7a3a534558d939edd04dab5a395262c1f627fc88377f0712d4b2cb89",
           "executable": false
         },
         ".agents/skills/orchestrate/agents/openai.yaml": {
@@ -6005,17 +6374,22 @@
         },
         ".agents/skills/pr/CREDITS.md": {
           "type": "file",
-          "sha256": "a7a087127665d7298a72280ef6e19c41ad8404523712a788c8dc3ab414bc2497",
+          "sha256": "2631c4c0899decfed35bc7c4c930e069e91769490ddcd128e523602469db4962",
           "executable": false
         },
         ".agents/skills/pr/SKILL.md": {
           "type": "file",
-          "sha256": "ab63f1cf78647389edcd386c9427c5dfca27ed2836930c24773ffee834c19bcd",
+          "sha256": "708ab786bb60e7b7c266375b00cebd3600b00e44b49c12d8e63b1d1868ce427e",
           "executable": false
         },
         ".agents/skills/pr/agents/openai.yaml": {
           "type": "file",
           "sha256": "2295b586624db4ef546f3fd4695492f039d941a46d8a1593a702ce3ca511b8ad",
+          "executable": false
+        },
+        ".agents/skills/prototype/CREDITS.md": {
+          "type": "file",
+          "sha256": "54273a012bf62110fe7cf392f6ac3e512a7d4a0ac1f7dbccac7dbcc3805e571f",
           "executable": false
         },
         ".agents/skills/prototype/LOGIC.md": {
@@ -6025,7 +6399,7 @@
         },
         ".agents/skills/prototype/SKILL.md": {
           "type": "file",
-          "sha256": "714de632d116bb73f65cdb5a882db15b9369a6713b9a47c0fad827848f0bfbe3",
+          "sha256": "4b33a0a2f568f9518f58bfc0c2d62781801d33235cd88ba3eba26d5123daa703",
           "executable": false
         },
         ".agents/skills/prototype/UI.md": {
@@ -6048,9 +6422,14 @@
           "sha256": "8619a54e8c098122a7f3881394f84ca89b684366e848233a29ad18b6ec363935",
           "executable": false
         },
+        ".agents/skills/research/CREDITS.md": {
+          "type": "file",
+          "sha256": "306f99289f0dcc2da9437d7b3b4d51b06446e2b4ca8395dffd2bdcd80afc51c9",
+          "executable": false
+        },
         ".agents/skills/research/SKILL.md": {
           "type": "file",
-          "sha256": "985569f15739c713d6784887c3d186d4ef9ac85bec5ad9c068d25bf0739928e4",
+          "sha256": "5d4f569e95e0041f8160837f7fba3e0609df1d8594307109299dff8ecd7b05b1",
           "executable": false
         },
         ".agents/skills/research/agents/openai.yaml": {
@@ -6058,9 +6437,14 @@
           "sha256": "9b4c470d63221c1f68f22df70b83e2f12401b317babe0d1b7b5f24a974474d0d",
           "executable": false
         },
+        ".agents/skills/tdd/CREDITS.md": {
+          "type": "file",
+          "sha256": "a14fe58f53cd2351f8ad7fe609bb656a726606d001d64c13c8df4a7ea004e8b5",
+          "executable": false
+        },
         ".agents/skills/tdd/SKILL.md": {
           "type": "file",
-          "sha256": "93ea419b76e9caaf26153b828e984f7c3fb136f4caa67b14af95f32ea965a1cc",
+          "sha256": "afcc4328e87a9e77a2447c90e25b976af4086163b7affaa2fa4efa2d8baef2b9",
           "executable": false
         },
         ".agents/skills/tdd/agents/openai.yaml": {
@@ -6078,9 +6462,14 @@
           "sha256": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a",
           "executable": false
         },
+        ".agents/skills/to-spec/CREDITS.md": {
+          "type": "file",
+          "sha256": "d03f2632fa36e602bcf0e9c38cb7f7fb18b19c821cf1186c1270103b477f264e",
+          "executable": false
+        },
         ".agents/skills/to-spec/SKILL.md": {
           "type": "file",
-          "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+          "sha256": "f747048852302b2d5a5327d76da2ef5c193c9e937fbef0a2e22f8447e44e29d5",
           "executable": false
         },
         ".agents/skills/to-spec/agents/openai.yaml": {
@@ -6088,9 +6477,14 @@
           "sha256": "1c5b4d1e3d8e52287ef19cc2742fdbbfae1914ac75d33af3e4c8174f08cc55bb",
           "executable": false
         },
+        ".agents/skills/to-tickets/CREDITS.md": {
+          "type": "file",
+          "sha256": "9db8d0779baae0285125baff989a039e6dcb9db11d21d3e667a6671e55441add",
+          "executable": false
+        },
         ".agents/skills/to-tickets/SKILL.md": {
           "type": "file",
-          "sha256": "5c9fba69845c2519b9b35b9af42ae5142c21f8ca15ac2123dc2722002c8058ae",
+          "sha256": "db4c14dc5d5e78db9e275634ef2284a225dd421106a97b8362d3ac4a84625c90",
           "executable": false
         },
         ".agents/skills/to-tickets/agents/openai.yaml": {
@@ -6105,7 +6499,7 @@
         },
         ".agents/skills/triage/CREDITS.md": {
           "type": "file",
-          "sha256": "b5c9d6514746fdfa842447874c09b9b49bf575b8e258f6d7b36280df76be1320",
+          "sha256": "837ca57f46f720fda1b1ae50ae7b1c0c7a5eceadc3df312974486d0953cc586a",
           "executable": false
         },
         ".agents/skills/triage/OUT-OF-SCOPE.md": {
@@ -6115,7 +6509,7 @@
         },
         ".agents/skills/triage/SKILL.md": {
           "type": "file",
-          "sha256": "2e12b157ddc6f2cdd2da182c2c7b7843e88d9942e0795fc010193c60f6bbc2a4",
+          "sha256": "bab14b50498f86a0629c6955fb5416f2c166cfe24239d33279dfdfb30187656b",
           "executable": false
         },
         ".agents/skills/triage/agents/openai.yaml": {
@@ -6125,17 +6519,27 @@
         },
         ".agents/skills/triage/ready.mjs": {
           "type": "file",
-          "sha256": "a471017ec0a7cf3e5c44753a04f5886e14d22b23667a8b739fc3544ee690dafb",
+          "sha256": "d35dbec41fd48778ef5e95a64e94b9482948b992456272827dd6f41a3ce02f54",
+          "executable": false
+        },
+        ".agents/skills/wayfinder/CREDITS.md": {
+          "type": "file",
+          "sha256": "e1eea56ad12a8fa780b3d746f2108f421bf1a322c1a5c52c82466a12ecd5c933",
           "executable": false
         },
         ".agents/skills/wayfinder/SKILL.md": {
           "type": "file",
-          "sha256": "fee6e1d0c50f0e736b4ef8a599060c959afae904c9a97d82c97f049fcc3aa0f1",
+          "sha256": "89d8e3f68a5ef0e65f15ff94321dc7feeb22c9f03f5f32b874a6068bee9cb182",
           "executable": false
         },
         ".agents/skills/wayfinder/agents/openai.yaml": {
           "type": "file",
           "sha256": "88bc81a11a6d52ac67aeaa76b8b619e387020d47c5133a4dd4927fd15c4ad073",
+          "executable": false
+        },
+        ".agents/skills/writing-for-agents/CREDITS.md": {
+          "type": "file",
+          "sha256": "f55ac668257fa933322d694da377d6a49b8b934c883eabec7732bbe53677a9e5",
           "executable": false
         },
         ".agents/skills/writing-for-agents/SKILL-MECHANICS.md": {
@@ -6145,7 +6549,7 @@
         },
         ".agents/skills/writing-for-agents/SKILL.md": {
           "type": "file",
-          "sha256": "551adca942227b44192edba88acd4e8db911f0121ce58ad16944ccf6a896a74a",
+          "sha256": "1fc09f935cc73c873ee164d400517a182c5c51b187716758993aaf3b66fc09af",
           "executable": false
         },
         ".agents/skills/writing-for-agents/agents/openai.yaml": {
@@ -6307,6 +6711,11 @@
           "sha256": "b133d715e3afe88a5146f8bd1132491bdb70219dc53a3e30cdb557ca9d9ef1c5",
           "executable": false
         },
+        ".github/required-checks.json": {
+          "type": "file",
+          "sha256": "638d03949607600077c8abab8d879bfb5b56c420660900a17dd8b5fb1cd50421",
+          "executable": false
+        },
         ".github/scripts/check-pr-policy.py": {
           "type": "file",
           "sha256": "82dc50656d511b4b8a73299192c05c43d6b0a692c04c2fee670998dc202e1c21",
@@ -6369,12 +6778,12 @@
         },
         ".oxlintrc.json": {
           "type": "file",
-          "sha256": "16fe1bc86496912d6b175eb0ad7184666aa1fc234211d3ffa06d3ae7c679591d",
+          "sha256": "e84962c59ee2fbed9ac41ed7dcf8bde92e5498737461367b0c546bdac25d6374",
           "executable": false
         },
         ".prettierignore": {
           "type": "file",
-          "sha256": "5a8aa611f58901db7e75c518b8a84992b2746b685b3bf95deae3c6d3f44923b1",
+          "sha256": "76ec5afd7d211fbb97bc6a243299fd6bb442649593315ee58ef3031d127447dc",
           "executable": false
         },
         ".prettierrc.json": {
@@ -6399,7 +6808,7 @@
         },
         "CONTRIBUTING.md": {
           "type": "file",
-          "sha256": "aba9cc5949f5e78855ddde0b8fa7c9a07cd2da0b05b5b5a674e24e64d28638ed",
+          "sha256": "7339c01ea325a5537d74bedf311b671930a24c6b1134618565167e20ea2b18de",
           "executable": false
         },
         "LICENSE": {
@@ -9188,7 +9597,7 @@
         },
         "docs/agents/README.md": {
           "type": "file",
-          "sha256": "6d85984e4f6ae21c5d08f58bc37e260e11661beb7da481696483e635d5c9b502",
+          "sha256": "ec642abe47a6e67e2d7a6d030a7daf762f97e1b39a655b415f5905514d37f8f9",
           "executable": false
         },
         "docs/agents/domain.md": {
@@ -9198,12 +9607,12 @@
         },
         "docs/agents/issue-tracker.md": {
           "type": "file",
-          "sha256": "afd6852a80185217bd28aa5cbe456bef1e85be25be7bd1fba382d5b8ee428325",
+          "sha256": "bcd5dd6c974b269c98f2b2a9ce81a979e33676f3442c8110bfa4f018fefde895",
           "executable": false
         },
         "docs/agents/triage-labels.md": {
           "type": "file",
-          "sha256": "4f53c9b40ce2651e3611aa090eaedbd6dbc9b71ef8c5f7e65eac0d8263190d0d",
+          "sha256": "7103db589b82930dc1f0b7b6d291c5e1aa9bfc40c34354ae18279127573b23d7",
           "executable": false
         },
         "docs/development/README.md": {
@@ -9823,7 +10232,7 @@
         },
         "scripts/validate-issue-contract.mjs": {
           "type": "file",
-          "sha256": "7d831d293ace7d00e43a11a1cdaafebcd866ce7d4b3d0c85e781e8f0d8d940f3",
+          "sha256": "704e738a2baa5ddc826b1ef6bcbc852f49d3f6899c2ea5fd8df2f6f78b20b027",
           "executable": false
         },
         "scripts/validate.mjs": {
@@ -12638,17 +13047,21 @@
           ".agents/skills/writing-for-agents"
         ],
         ".agents/skills/babysit": [
+          ".agents/skills/babysit/CREDITS.md",
           ".agents/skills/babysit/SKILL.md",
+          ".agents/skills/babysit/body-links.mjs",
           ".agents/skills/babysit/merge.mjs",
           ".agents/skills/babysit/platform.mjs",
           ".agents/skills/babysit/pull-request-reviewer.mjs",
           ".agents/skills/babysit/request.mjs",
+          ".agents/skills/babysit/review-outcome.mjs",
           ".agents/skills/babysit/review-policy.mjs",
           ".agents/skills/babysit/reviewer.mjs",
           ".agents/skills/babysit/trusted-review-config.mjs",
           ".agents/skills/babysit/wait.mjs"
         ],
         ".agents/skills/code-review": [
+          ".agents/skills/code-review/CREDITS.md",
           ".agents/skills/code-review/SKILL.md",
           ".agents/skills/code-review/agents"
         ],
@@ -12656,6 +13069,7 @@
           ".agents/skills/code-review/agents/openai.yaml"
         ],
         ".agents/skills/codebase-design": [
+          ".agents/skills/codebase-design/CREDITS.md",
           ".agents/skills/codebase-design/DEEPENING.md",
           ".agents/skills/codebase-design/DESIGN-IT-TWICE.md",
           ".agents/skills/codebase-design/SKILL.md",
@@ -12665,6 +13079,7 @@
           ".agents/skills/codebase-design/agents/openai.yaml"
         ],
         ".agents/skills/diagnosing-bugs": [
+          ".agents/skills/diagnosing-bugs/CREDITS.md",
           ".agents/skills/diagnosing-bugs/SKILL.md",
           ".agents/skills/diagnosing-bugs/agents",
           ".agents/skills/diagnosing-bugs/scripts"
@@ -12677,6 +13092,7 @@
         ],
         ".agents/skills/domain-modeling": [
           ".agents/skills/domain-modeling/ADR-FORMAT.md",
+          ".agents/skills/domain-modeling/CREDITS.md",
           ".agents/skills/domain-modeling/GLOSSARY-FORMAT.md",
           ".agents/skills/domain-modeling/SKILL.md",
           ".agents/skills/domain-modeling/agents"
@@ -12685,6 +13101,7 @@
           ".agents/skills/domain-modeling/agents/openai.yaml"
         ],
         ".agents/skills/grill-with-docs": [
+          ".agents/skills/grill-with-docs/CREDITS.md",
           ".agents/skills/grill-with-docs/SKILL.md",
           ".agents/skills/grill-with-docs/agents"
         ],
@@ -12692,6 +13109,7 @@
           ".agents/skills/grill-with-docs/agents/openai.yaml"
         ],
         ".agents/skills/grilling": [
+          ".agents/skills/grilling/CREDITS.md",
           ".agents/skills/grilling/SKILL.md",
           ".agents/skills/grilling/agents"
         ],
@@ -12699,6 +13117,7 @@
           ".agents/skills/grilling/agents/openai.yaml"
         ],
         ".agents/skills/implement": [
+          ".agents/skills/implement/CREDITS.md",
           ".agents/skills/implement/SKILL.md",
           ".agents/skills/implement/agents"
         ],
@@ -12726,6 +13145,7 @@
           ".agents/skills/implementation-governance/references/workflow.md"
         ],
         ".agents/skills/improve-codebase-architecture": [
+          ".agents/skills/improve-codebase-architecture/CREDITS.md",
           ".agents/skills/improve-codebase-architecture/HTML-REPORT.md",
           ".agents/skills/improve-codebase-architecture/SKILL.md",
           ".agents/skills/improve-codebase-architecture/agents"
@@ -12751,6 +13171,7 @@
           ".agents/skills/pr/agents/openai.yaml"
         ],
         ".agents/skills/prototype": [
+          ".agents/skills/prototype/CREDITS.md",
           ".agents/skills/prototype/LOGIC.md",
           ".agents/skills/prototype/SKILL.md",
           ".agents/skills/prototype/UI.md",
@@ -12767,6 +13188,7 @@
           ".agents/skills/repository-standards/agents/openai.yaml"
         ],
         ".agents/skills/research": [
+          ".agents/skills/research/CREDITS.md",
           ".agents/skills/research/SKILL.md",
           ".agents/skills/research/agents"
         ],
@@ -12774,6 +13196,7 @@
           ".agents/skills/research/agents/openai.yaml"
         ],
         ".agents/skills/tdd": [
+          ".agents/skills/tdd/CREDITS.md",
           ".agents/skills/tdd/SKILL.md",
           ".agents/skills/tdd/agents",
           ".agents/skills/tdd/mocking.md",
@@ -12783,6 +13206,7 @@
           ".agents/skills/tdd/agents/openai.yaml"
         ],
         ".agents/skills/to-spec": [
+          ".agents/skills/to-spec/CREDITS.md",
           ".agents/skills/to-spec/SKILL.md",
           ".agents/skills/to-spec/agents"
         ],
@@ -12790,6 +13214,7 @@
           ".agents/skills/to-spec/agents/openai.yaml"
         ],
         ".agents/skills/to-tickets": [
+          ".agents/skills/to-tickets/CREDITS.md",
           ".agents/skills/to-tickets/SKILL.md",
           ".agents/skills/to-tickets/agents"
         ],
@@ -12808,6 +13233,7 @@
           ".agents/skills/triage/agents/openai.yaml"
         ],
         ".agents/skills/wayfinder": [
+          ".agents/skills/wayfinder/CREDITS.md",
           ".agents/skills/wayfinder/SKILL.md",
           ".agents/skills/wayfinder/agents"
         ],
@@ -12815,6 +13241,7 @@
           ".agents/skills/wayfinder/agents/openai.yaml"
         ],
         ".agents/skills/writing-for-agents": [
+          ".agents/skills/writing-for-agents/CREDITS.md",
           ".agents/skills/writing-for-agents/SKILL-MECHANICS.md",
           ".agents/skills/writing-for-agents/SKILL.md",
           ".agents/skills/writing-for-agents/agents"
@@ -12853,6 +13280,7 @@
           ".github/ISSUE_TEMPLATE",
           ".github/PULL_REQUEST_TEMPLATE.md",
           ".github/dependabot.yml",
+          ".github/required-checks.json",
           ".github/scripts",
           ".github/workflows"
         ],

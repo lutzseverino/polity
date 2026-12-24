@@ -1,9 +1,10 @@
 # Installed rules
 
-These rules come from https://github.com/lutzseverino/repo-canon v0.22.0, profile standard.
-Repository Standards installs and verifies them; adopt again to change them.
+These rules come from https://github.com/lutzseverino/repo-canon v0.31.0, profile standard.
+Repo Standards installs and verifies them; adopt again to change them.
 Run `repo-standards rules <path>` to print the rules that cover a path.
 
+- [`comments`](comments.md) covers the whole repository.
 - [`documentation`](documentation.md) covers:
   - `apps/landing/docs/README.md`
   - `apps/landing/docs/development/README.md`
