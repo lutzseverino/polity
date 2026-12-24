@@ -2,7 +2,7 @@ format: repo-standards/v2
 name: repo-canon
 description: Repository documentation, contribution, agent workflow, and GitHub validation standards
 requires:
-  repo-standards: ">=10.0.0"
+  repo-standards: ">=11.0.0"
 
 defaults:
   declarations:
@@ -20,6 +20,12 @@ defaults:
       kind: file
       target: .github/ISSUE_TEMPLATE/bug-report.yml
       exact: .github/ISSUE_TEMPLATE/bug-report.yml
+
+    comments:
+      kind: repository
+      rules: rules/comments.md
+      guidance: guidance/comments.md
+      discovery: discovery/comments.md
 
     contribution-guidance:
       kind: file
@@ -88,12 +94,23 @@ defaults:
       rules: rules/github-repository-configuration.md
       discovery: discovery/github-repository-configuration.md
       checks:
+        - id: required-checks
+          run:
+            executable: node
+            script: operations/check-required-checks.mjs
+            resources:
+              - .agents/skills/babysit/required-checks.mjs
+            arguments: []
+          prerequisite:
+            version-arguments: ["--version"]
+            version: ">=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+          timeout-seconds: 30
         - id: pull-request-reviewer
           run:
             executable: node
             script: operations/check-pull-request-reviewer.mjs
             resources:
-              - operations/lib/pull-request-reviewer.mjs
+              - .agents/skills/babysit/pull-request-reviewer.mjs
             arguments: []
           prerequisite:
             version-arguments: ["--version"]
@@ -104,7 +121,7 @@ defaults:
             executable: node
             script: operations/check-factory-review-policy.mjs
             resources:
-              - operations/lib/review-policy.mjs
+              - .agents/skills/babysit/review-policy.mjs
             arguments: []
           prerequisite:
             version-arguments: ["--version"]
@@ -116,6 +133,8 @@ defaults:
             executable: node
             script: operations/setup-github-labels.mjs
             resources:
+              - operations/lib/canonical-labels.mjs
+              - operations/lib/factory-labels.mjs
               - operations/lib/github-operation.mjs
               - vendor/postern/postern.mjs
               - vendor/postern/LICENSE
@@ -189,8 +208,8 @@ defaults:
 
     validator-command:
       kind: file
-      target: scripts/validate.mjs
-      exact: scripts/validate.mjs
+      target: vendor/repo-canon/validate.mjs
+      exact: vendor/repo-canon/validate.mjs
 
     github-validator-trigger:
       kind: file
@@ -214,11 +233,27 @@ defaults:
 
     issue-contract-validator:
       kind: file
-      target: scripts/validate-issue-contract.mjs
-      exact: scripts/validate-issue-contract.mjs
+      target: vendor/repo-canon/validate-issue-contract.mjs
+      exact: vendor/repo-canon/validate-issue-contract.mjs
+
+    issue-contract-sources:
+      kind: file
+      target: scripts/issue-contract-sources.mjs
+      exact: scripts/issue-contract-sources.mjs
+
+    issue-contract-store:
+      kind: file
+      target: scripts/issue-contract-store.mjs
+      exact: scripts/issue-contract-store.mjs
+
+    issue-contract-cutoff:
+      kind: file
+      target: scripts/issue-contract-cutoff.mjs
+      exact: scripts/issue-contract-cutoff.mjs
 
     issue-contract-workflow:
       kind: file
+      check-locations: [github]
       target: .github/workflows/issue-contracts.yml
       exact: .github/workflows/issue-contracts.yml
 
@@ -267,6 +302,16 @@ defaults:
       target: vendor/parse5/README.md
       exact: vendor/parse5/README.md
 
+    factory-label-metadata:
+      kind: file
+      target: operations/lib/factory-labels.mjs
+      exact: operations/lib/factory-labels.mjs
+
+    canonical-label-metadata:
+      kind: file
+      target: operations/lib/canonical-labels.mjs
+      exact: operations/lib/canonical-labels.mjs
+
     rendered-markdown-runtime:
       kind: file
       target: operations/lib/rendered-markdown.mjs
@@ -279,11 +324,13 @@ defaults:
 
     pr-metadata-workflow:
       kind: file
+      check-locations: [github]
       target: .github/workflows/pr-metadata.yml
       exact: .github/workflows/pr-metadata.yml
 
     standards-update-workflow:
       kind: file
+      check-locations: [github]
       target: .github/workflows/standards-update.yml
       exact: .github/workflows/standards-update.yml
 
@@ -339,8 +386,12 @@ defaults:
               - operations/lib/entry-document.mjs
               - operations/lib/rendered-markdown.mjs
               - operations/lib/local-markdown-links.mjs
+              - operations/lib/github-operation.mjs
               - vendor/marked
               - vendor/parse5
+              - vendor/postern/postern.mjs
+              - vendor/postern/LICENSE
+              - vendor/postern/README.md
             arguments: []
           prerequisite:
             version-arguments: ["--version"]
@@ -392,11 +443,6 @@ defaults:
       name: improve-codebase-architecture
       source: .agents/skills/improve-codebase-architecture
 
-    skill-orchestrate:
-      kind: skill
-      name: orchestrate
-      source: .agents/skills/orchestrate
-
     skill-pr:
       kind: skill
       name: pr
@@ -411,6 +457,11 @@ defaults:
       kind: skill
       name: research
       source: .agents/skills/research
+
+    skill-review:
+      kind: skill
+      name: review
+      source: .agents/skills/review
 
     skill-tdd:
       kind: skill
@@ -564,17 +615,25 @@ defaults:
           timeout-seconds: 30
 
 profiles:
+  # Seam (deferred): per-check-group locations; consumers: 1; extract at 2.
   standard:
     description: The Repo Canon standards for every adopting repository
+    check-locations: [github, runner, self-reported]
     declarations: {}
 
   factory:
     description: The standard profile plus the factory's repository files and workflow rules, for a repository a factory serves
+    check-locations: [github, runner, self-reported]
     declarations:
+      skill-factory:
+        kind: skill
+        name: factory
+        source: .agents/skills/factory
+
       factory-configuration:
         kind: file
-        target: .factory/config.json
-        exact: .factory/config.json
+        target: .scriptorium/config.json
+        exact: .scriptorium/config.json
 
       factory-workflow:
         kind: repository
@@ -583,22 +642,43 @@ profiles:
         discovery: discovery/factory-workflow.md
 
       factory-sandbox-image:
-        kind: file
-        target: .factory/Dockerfile
+        kind: repository
+        targets:
+          paths:
+            [.scriptorium/Dockerfile, .factory/Dockerfile, .factory/config.json]
+          directories: []
         rules: rules/factory-sandbox-image.md
         guidance: guidance/factory-sandbox-image.md
 
       factory-sandbox-image-workflow:
         kind: file
+        check-locations: [github]
         target: .github/workflows/sandbox-image.yml
         exact: .github/workflows/sandbox-image.yml
 
   workbench:
     description: Only the workflow skills, with the files they need to run and their license notices, for the orchestrating agent's workbench
     declarations:
+      skill-create-repository:
+        kind: skill
+        name: create-repository
+        source: .agents/skills/create-repository
+      skill-create-adopted-repo:
+        kind: skill
+        name: create-adopted-repo
+        source: .agents/skills/create-adopted-repo
+      skill-orchestrate:
+        kind: skill
+        name: orchestrate
+        source: .agents/skills/orchestrate
+      skill-retro:
+        kind: skill
+        name: retro
+        source: .agents/skills/retro
       agent-configuration-index: { exclude: true }
       agent-guidance: { exclude: true }
       bug-report-template: { exclude: true }
+      comments: { exclude: true }
       contribution-guidance: { exclude: true }
       documentation: { exclude: true }
       domain-configuration: { exclude: true }
@@ -608,6 +688,7 @@ profiles:
       github-validator-trigger: { exclude: true }
       implementation-ticket-template: { exclude: true }
       issue-contract-workflow: { exclude: true }
+      issue-contract-cutoff: { exclude: true }
       issue-tracker-configuration: { exclude: true }
       pr-metadata-validator: { exclude: true }
       pr-metadata-workflow: { exclude: true }

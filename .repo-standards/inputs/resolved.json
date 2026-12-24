@@ -26,6 +26,26 @@
       "exact": ".github/ISSUE_TEMPLATE/bug-report.yml"
     },
     {
+      "id": "canonical-label-metadata",
+      "checks": [],
+      "fixes": [],
+      "kind": "file",
+      "target": "operations/lib/canonical-labels.mjs",
+      "exact": "operations/lib/canonical-labels.mjs"
+    },
+    {
+      "id": "comments",
+      "checks": [],
+      "fixes": [],
+      "kind": "repository",
+      "guidance": "guidance/comments.md",
+      "rules": "rules/comments.md",
+      "targets": {
+        "paths": [],
+        "directories": []
+      }
+    },
+    {
       "id": "contribution-guidance",
       "checks": [],
       "fixes": [],
@@ -105,6 +125,14 @@
       "exact": "docs/agents/domain.md"
     },
     {
+      "id": "factory-label-metadata",
+      "checks": [],
+      "fixes": [],
+      "kind": "file",
+      "target": "operations/lib/factory-labels.mjs",
+      "exact": "operations/lib/factory-labels.mjs"
+    },
+    {
       "id": "feature-request-template",
       "checks": [],
       "fixes": [],
@@ -125,12 +153,30 @@
       "id": "github-repository-configuration",
       "checks": [
         {
+          "id": "required-checks",
+          "run": {
+            "executable": "node",
+            "script": "operations/check-required-checks.mjs",
+            "resources": [
+              ".agents/skills/babysit/required-checks.mjs"
+            ],
+            "arguments": []
+          },
+          "prerequisite": {
+            "version-arguments": [
+              "--version"
+            ],
+            "version": ">=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+          },
+          "timeout-seconds": 30
+        },
+        {
           "id": "pull-request-reviewer",
           "run": {
             "executable": "node",
             "script": "operations/check-pull-request-reviewer.mjs",
             "resources": [
-              "operations/lib/pull-request-reviewer.mjs"
+              ".agents/skills/babysit/pull-request-reviewer.mjs"
             ],
             "arguments": []
           },
@@ -148,7 +194,7 @@
             "executable": "node",
             "script": "operations/check-factory-review-policy.mjs",
             "resources": [
-              "operations/lib/review-policy.mjs"
+              ".agents/skills/babysit/review-policy.mjs"
             ],
             "arguments": []
           },
@@ -168,6 +214,8 @@
             "executable": "node",
             "script": "operations/setup-github-labels.mjs",
             "resources": [
+              "operations/lib/canonical-labels.mjs",
+              "operations/lib/factory-labels.mjs",
               "operations/lib/github-operation.mjs",
               "vendor/postern/postern.mjs",
               "vendor/postern/LICENSE",
@@ -289,15 +337,42 @@
       "exact": ".github/ISSUE_TEMPLATE/implementation-ticket.yml"
     },
     {
+      "id": "issue-contract-cutoff",
+      "checks": [],
+      "fixes": [],
+      "kind": "file",
+      "target": "scripts/issue-contract-cutoff.mjs",
+      "exact": "scripts/issue-contract-cutoff.mjs"
+    },
+    {
+      "id": "issue-contract-sources",
+      "checks": [],
+      "fixes": [],
+      "kind": "file",
+      "target": "scripts/issue-contract-sources.mjs",
+      "exact": "scripts/issue-contract-sources.mjs"
+    },
+    {
+      "id": "issue-contract-store",
+      "checks": [],
+      "fixes": [],
+      "kind": "file",
+      "target": "scripts/issue-contract-store.mjs",
+      "exact": "scripts/issue-contract-store.mjs"
+    },
+    {
       "id": "issue-contract-validator",
       "checks": [],
       "fixes": [],
       "kind": "file",
-      "target": "scripts/validate-issue-contract.mjs",
-      "exact": "scripts/validate-issue-contract.mjs"
+      "target": "vendor/repo-canon/validate-issue-contract.mjs",
+      "exact": "vendor/repo-canon/validate-issue-contract.mjs"
     },
     {
       "id": "issue-contract-workflow",
+      "check-locations": [
+        "github"
+      ],
       "checks": [],
       "fixes": [],
       "kind": "file",
@@ -410,6 +485,9 @@
     },
     {
       "id": "pr-metadata-workflow",
+      "check-locations": [
+        "github"
+      ],
       "checks": [],
       "fixes": [],
       "kind": "file",
@@ -503,8 +581,12 @@
               "operations/lib/entry-document.mjs",
               "operations/lib/rendered-markdown.mjs",
               "operations/lib/local-markdown-links.mjs",
+              "operations/lib/github-operation.mjs",
               "vendor/marked",
-              "vendor/parse5"
+              "vendor/parse5",
+              "vendor/postern/postern.mjs",
+              "vendor/postern/LICENSE",
+              "vendor/postern/README.md"
             ],
             "arguments": []
           },
@@ -596,14 +678,6 @@
       "source": ".agents/skills/improve-codebase-architecture"
     },
     {
-      "id": "skill-orchestrate",
-      "checks": [],
-      "fixes": [],
-      "kind": "skill",
-      "name": "orchestrate",
-      "source": ".agents/skills/orchestrate"
-    },
-    {
       "id": "skill-pr",
       "checks": [],
       "fixes": [],
@@ -626,6 +700,14 @@
       "kind": "skill",
       "name": "research",
       "source": ".agents/skills/research"
+    },
+    {
+      "id": "skill-review",
+      "checks": [],
+      "fixes": [],
+      "kind": "skill",
+      "name": "review",
+      "source": ".agents/skills/review"
     },
     {
       "id": "skill-tdd",
@@ -685,6 +767,9 @@
     },
     {
       "id": "standards-update-workflow",
+      "check-locations": [
+        "github"
+      ],
       "checks": [],
       "fixes": [],
       "kind": "file",
@@ -767,8 +852,8 @@
       "checks": [],
       "fixes": [],
       "kind": "file",
-      "target": "scripts/validate.mjs",
-      "exact": "scripts/validate.mjs"
+      "target": "vendor/repo-canon/validate.mjs",
+      "exact": "vendor/repo-canon/validate.mjs"
     }
   ]
 }

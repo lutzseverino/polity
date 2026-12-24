@@ -16,12 +16,52 @@ Until the PR metadata validation workflow is on the default branch, requiring
 the check is deferred, and the next adoption or update after the workflow
 merges requires it.
 
+For a public repository, the fix establishes the active
+`Repo Canon PR metadata events` repository Actions policy alongside that check,
+allowing `pull_request_target` for `.github/workflows/pr-metadata.yml` after
+GitHub's default block. The policy uses `conditions.workflow_path.include`
+and a `restrict_action_events` rule with `allowed_events` containing
+`pull_request_target`. It creates a missing policy, matches its name without
+case sensitivity, and blocks duplicate managed names. Differences in existing
+enforcement, targeting or event rules require confirmation before any writes;
+confirmed reconciliation keeps other conditions, rules and allowed events
+and leaves other policies untouched. Final readback confirms active workflow
+targeting and the event allowance. Matching configuration needs no writes.
+
+Unsupported or refused policy requests return `blocked` with the missing
+capability or permission and credential-redacted platform status and message,
+confirmed partial effects and remaining work; no further mutation follows.
+There is no trigger fallback. Private and internal repositories receive no
+policy requests. An absent workflow on default defers the policy with the
+check until the next adoption or update. Enterprise or organization Actions
+policies can still block execution; repository-level readback cannot detect
+that. See the [setup policy documentation](../docs/development/github-pr-integration-setup.md#public-repository-actions-event-policy)
+for API and reconciliation details.
+
+For a first adoption that installs the workflow absent from default, deliver
+through the owner, including when both protection mechanisms are proven
+unavailable on the private plan. After separate review, leave the PR open and
+stop with its exact reviewed head, pre-commit ready-to-commit summary and
+verdict, validation outcomes, missing prerequisites and owner action. Record
+absent hosted checks as absent, not passed. This bootstrap step grants no agent
+merge exception and changes no wait or merge refusal. Once owner delivery or
+correction is confirmed, continue from clean updated default with the next
+full adoption, preserving its own pre-commit evidence and ordinary gates.
+
 The fix establishes and reads back strict required-check freshness through
 classic protection or its managed ruleset when it establishes the required
 check, preserving other checks, rules and bypass settings. Changes to existing
 policy require confirmation. Adoption deferrals do not authorize unattended
-merging: unavailable, unreadable or unconfirmed freshness stops it until the
-owner fixes the repository, as the rules require.
+merging. On a confirmed private repository, immediate merging-agent freshness
+verification under the rules requires recognized plan-limit 403 responses on
+the branch-rules and rulesets-list reads. The classic-protection read must
+return either the recognized plan-limit 403 or HTTP 403 with the platform
+message `Resource not accessible by integration`; this integration refusal
+qualifies only on that protection probe after the plan-limited branch-rules
+read. The residual concurrent-base race is accepted only on this proven
+plan-limited path. Strict GitHub enforcement remains required wherever
+available; every other permission refusal, unreadable or missing evidence and
+unconfirmed freshness stop delivery.
 
 ## Remote setup
 
@@ -47,6 +87,25 @@ applies the unchanged selection again, probes again and applies a deferred
 remote setup once its probe is ready. A probe changes nothing, locally or on
 GitHub, and does not read the labels, rules, or settings its fix reconciles,
 so a ready fix can still return `confirmation-required` or `blocked`.
+
+`canonical-labels` renames each workflow state or category label the rules'
+families replace in place, so its issues keep it. Readiness approved before the
+rename names the former label, so the issue-contract workflow removes it on
+its next run; review each such issue's current revision again before applying
+`state:ready`. Issues left with a former label that has no single successor
+get `state:triage` and go back to triage.
+
+## Required checks
+
+The required repository-owned `.github/required-checks.json` follows the rules'
+Required-check authority and merge gate schema. The declaration owns no file or
+names and adoption never creates or rewrites it. Its read-only check fails on
+absence, malformed data or an empty list. Establish repository-chosen names before starting adoption, in
+a separate repository-policy change outside the adoption commit and PR.
+An absent trusted declaration stops wait and merge: correct it on the destination
+default branch through the applicable owner procedure, then invoke again.
+Do not infer names from observed results or GitHub settings, or bypass the gate
+to bootstrap a declaration present only locally or on the PR branch.
 
 ## Pull request reviewer
 
@@ -94,16 +153,26 @@ declarations, including plain human logins, and file-read failures fail with
 a correction identifying the policy and the requirement from the rules. The
 check never rewrites the file or treats invalid content as absence.
 
-## Installed workflow runners
+## Check location
 
-Assess the repository's visibility and the repository-level
-`REPO_CANON_RUNS_ON` variable as unset, valid with its labels, or invalid,
-following the
-[discovery guidance](../discovery/github-repository-configuration.md), against
-the runner rules. Disclose uncertainty about an organization-level value the
-run cannot read. Report parsed falsy JSON such as `false`, `0`, `null`, or `""`
-as invalid, even though it selects the hosted default.
+Assess against the selection's check location, following the
+[discovery guidance](../discovery/github-repository-configuration.md) and the
+runner rules. At `github`, Repo Canon's workflows install and every job runs
+on `ubuntu-latest`; disclose when a private repository's jobs consume its
+account's hosted Actions minutes. At `runner` (a repository-named machine
+posting commit statuses, independent of the Actions scheduler) or
+`self-reported` (the authoring agent's own sandbox, identified as such and
+repeated by the separate review run), Repo Canon installs no workflow file.
+Every location runs the one required check command the repository's
+development guide names; the repository owns that command.
 
-The adoption or update run reports this setting but never sets, changes, or
-deletes the variable. Setting it without matching runners would strand every
-installed job. The assessment changes nothing remotely.
+Off-Actions execution is separate check-execution work. Until it ships, a
+`runner` or `self-reported` repository gets no issue-contract result, so no
+readiness, no PR metadata result and no automated standards updates, and merge
+gates that need results only Repo Canon's workflows produce refuse or hand off
+to the owner rather than pass. Report that limit; the first-adoption owner
+handoff above still applies.
+
+The `REPO_CANON_RUNS_ON` variable is retired: the run neither reads nor sets,
+changes, or deletes it, and repository-owned workflows that read it keep their
+own behavior. The assessment changes nothing remotely.

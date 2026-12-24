@@ -14,6 +14,12 @@ Polity helps groups manage membership, constitutions, offices, motions,
 voting and official records. Its backend uses the shared identity,
 authorization and billing services from [Cardo](https://github.com/lutzseverino/cardo).
 
+## Installation
+
+To try Polity locally, follow the [workspace setup](docs/development/README.md#setup-and-validation),
+then run `VITE_API_MOCKING=true pnpm dev:web` from the repository root.
+Open the local address printed by Vite.
+
 ## Features
 
 - Manage group membership and invitations.
@@ -22,10 +28,13 @@ authorization and billing services from [Cardo](https://github.com/lutzseverino/
 
 ## Usage
 
-Run the web application against its in-memory development scenario to explore
-membership invitations and voting workflows. Follow the
-[web application guide](apps/web/README.md) for mock and live-service setup.
-For self-hosting, follow the [runtime deployment guide](deploy/README.md).
+Open `/inbox` in the local app and accept a pending invitation. It disappears
+from the list. Reload to restore the sample invitations.
+
+## Configuration
+
+See the [web application guide](apps/web/README.md) for the mock and live
+service settings and the [deployment guide](deploy/README.md) for self-hosting.
 
 ## Workspace
 

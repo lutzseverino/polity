@@ -3,12 +3,14 @@ name: repo-canon
 description: Repository documentation, contribution, agent workflow, and GitHub
   validation standards
 requires:
-  repo-standards: ">=10.0.0"
+  repo-standards: ">=11.0.0"
 defaults:
   declarations: {}
 profiles:
   standard:
     description: The Repo Canon standards for every adopting repository
+    check-locations:
+      - github
     declarations:
       agent-configuration-index:
         checks: []
@@ -28,6 +30,19 @@ profiles:
         kind: file
         target: .github/ISSUE_TEMPLATE/bug-report.yml
         exact: .github/ISSUE_TEMPLATE/bug-report.yml
+      canonical-label-metadata:
+        checks: []
+        fixes: []
+        kind: file
+        target: operations/lib/canonical-labels.mjs
+        exact: operations/lib/canonical-labels.mjs
+      comments:
+        checks: []
+        fixes: []
+        kind: repository
+        guidance: guidance/comments.md
+        rules: rules/comments.md
+        discovery: discovery/comments.md
       contribution-guidance:
         checks: []
         fixes: []
@@ -82,6 +97,12 @@ profiles:
         kind: file
         target: docs/agents/domain.md
         exact: docs/agents/domain.md
+      factory-label-metadata:
+        checks: []
+        fixes: []
+        kind: file
+        target: operations/lib/factory-labels.mjs
+        exact: operations/lib/factory-labels.mjs
       feature-request-template:
         checks: []
         fixes: []
@@ -97,12 +118,24 @@ profiles:
         rules: rules/git-attributes.md
       github-repository-configuration:
         checks:
+          - id: required-checks
+            run:
+              executable: node
+              script: operations/check-required-checks.mjs
+              resources:
+                - .agents/skills/babysit/required-checks.mjs
+              arguments: []
+            prerequisite:
+              version-arguments:
+                - --version
+              version: ">=24.0.0 <25.0.0 || >=26.0.0 <27.0.0"
+            timeout-seconds: 30
           - id: pull-request-reviewer
             run:
               executable: node
               script: operations/check-pull-request-reviewer.mjs
               resources:
-                - operations/lib/pull-request-reviewer.mjs
+                - .agents/skills/babysit/pull-request-reviewer.mjs
               arguments: []
             prerequisite:
               version-arguments:
@@ -114,7 +147,7 @@ profiles:
               executable: node
               script: operations/check-factory-review-policy.mjs
               resources:
-                - operations/lib/review-policy.mjs
+                - .agents/skills/babysit/review-policy.mjs
               arguments: []
             prerequisite:
               version-arguments:
@@ -127,6 +160,8 @@ profiles:
               executable: node
               script: operations/setup-github-labels.mjs
               resources:
+                - operations/lib/canonical-labels.mjs
+                - operations/lib/factory-labels.mjs
                 - operations/lib/github-operation.mjs
                 - vendor/postern/postern.mjs
                 - vendor/postern/LICENSE
@@ -213,13 +248,33 @@ profiles:
         kind: file
         target: .github/ISSUE_TEMPLATE/implementation-ticket.yml
         exact: .github/ISSUE_TEMPLATE/implementation-ticket.yml
+      issue-contract-cutoff:
+        checks: []
+        fixes: []
+        kind: file
+        target: scripts/issue-contract-cutoff.mjs
+        exact: scripts/issue-contract-cutoff.mjs
+      issue-contract-sources:
+        checks: []
+        fixes: []
+        kind: file
+        target: scripts/issue-contract-sources.mjs
+        exact: scripts/issue-contract-sources.mjs
+      issue-contract-store:
+        checks: []
+        fixes: []
+        kind: file
+        target: scripts/issue-contract-store.mjs
+        exact: scripts/issue-contract-store.mjs
       issue-contract-validator:
         checks: []
         fixes: []
         kind: file
-        target: scripts/validate-issue-contract.mjs
-        exact: scripts/validate-issue-contract.mjs
+        target: vendor/repo-canon/validate-issue-contract.mjs
+        exact: vendor/repo-canon/validate-issue-contract.mjs
       issue-contract-workflow:
+        check-locations:
+          - github
         checks: []
         fixes: []
         kind: file
@@ -304,6 +359,8 @@ profiles:
         target: .github/scripts/validate-pr-metadata.mjs
         exact: .github/scripts/validate-pr-metadata.mjs
       pr-metadata-workflow:
+        check-locations:
+          - github
         checks: []
         fixes: []
         kind: file
@@ -367,8 +424,12 @@ profiles:
                 - operations/lib/entry-document.mjs
                 - operations/lib/rendered-markdown.mjs
                 - operations/lib/local-markdown-links.mjs
+                - operations/lib/github-operation.mjs
                 - vendor/marked
                 - vendor/parse5
+                - vendor/postern/postern.mjs
+                - vendor/postern/LICENSE
+                - vendor/postern/README.md
               arguments: []
             prerequisite:
               version-arguments:
@@ -434,12 +495,6 @@ profiles:
         kind: skill
         name: improve-codebase-architecture
         source: .agents/skills/improve-codebase-architecture
-      skill-orchestrate:
-        checks: []
-        fixes: []
-        kind: skill
-        name: orchestrate
-        source: .agents/skills/orchestrate
       skill-pr:
         checks: []
         fixes: []
@@ -458,6 +513,12 @@ profiles:
         kind: skill
         name: research
         source: .agents/skills/research
+      skill-review:
+        checks: []
+        fixes: []
+        kind: skill
+        name: review
+        source: .agents/skills/review
       skill-tdd:
         checks: []
         fixes: []
@@ -501,6 +562,8 @@ profiles:
         target: .github/ISSUE_TEMPLATE/specification.yml
         exact: .github/ISSUE_TEMPLATE/specification.yml
       standards-update-workflow:
+        check-locations:
+          - github
         checks: []
         fixes: []
         kind: file
@@ -633,5 +696,5 @@ profiles:
         checks: []
         fixes: []
         kind: file
-        target: scripts/validate.mjs
-        exact: scripts/validate.mjs
+        target: vendor/repo-canon/validate.mjs
+        exact: vendor/repo-canon/validate.mjs

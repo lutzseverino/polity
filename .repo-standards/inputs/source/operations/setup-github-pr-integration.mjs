@@ -13,6 +13,8 @@ const operationName = "GitHub PR integration setup";
 const checkName = "PR metadata";
 const rulesetName = "Repo Canon required PR checks";
 const workflowPath = ".github/workflows/pr-metadata.yml";
+const policyName = "Repo Canon PR metadata events";
+const workflowEvent = "pull_request_target";
 const mergeSettings = {
   allow_squash_merge: true,
   allow_merge_commit: false,
@@ -389,6 +391,166 @@ function rulesetMatches(rulesets, id, defaultBranch) {
   );
 }
 
+// Seam (deferred): managed Actions event policies; consumers: 1; extract at 3.
+function canonicalPolicy() {
+  return {
+    name: policyName,
+    enforcement: "active",
+    conditions: { workflow_path: { include: [workflowPath], exclude: [] } },
+    rules: [
+      {
+        type: "restrict_action_events",
+        parameters: { allowed_events: [workflowEvent] },
+      },
+    ],
+  };
+}
+
+async function readManagedPolicy(identity, access) {
+  const response = await githubRequest(
+    access,
+    `${apiEndpoint(identity, "/actions/policies")}?has_parents=false&per_page=100`,
+    { paginate: true },
+  );
+  if (response.error) return response;
+  if (
+    !Array.isArray(response.value) ||
+    !response.value.every((page) => Array.isArray(page?.policies))
+  )
+    return { error: "invalid repository Actions policies response" };
+  const policies = response.value.flatMap((page) => page.policies);
+  if (
+    !policies.every(
+      (policy) =>
+        Number.isInteger(policy?.id) && typeof policy.name === "string",
+    )
+  )
+    return { error: "invalid repository Actions policy summary" };
+  const matches = policies.filter(
+    (policy) => policy.name.toLowerCase() === policyName.toLowerCase(),
+  );
+  if (matches.length > 1)
+    return {
+      error: `multiple repository Actions policies are named ${policyName}; resolve the ambiguous managed policy before setup`,
+      reconciliation: true,
+    };
+  if (matches.length === 0) return { value: null };
+  const detail = await githubRequest(
+    access,
+    apiEndpoint(identity, `/actions/policies/${matches[0].id}`),
+  );
+  if (detail.error) return detail;
+  if (
+    detail.value?.id !== matches[0].id ||
+    typeof detail.value?.name !== "string" ||
+    detail.value.name.toLowerCase() !== policyName.toLowerCase()
+  )
+    return { error: "invalid managed Actions event policy response" };
+  return detail;
+}
+
+function matchesWorkflow(pattern) {
+  if (
+    typeof pattern !== "string" ||
+    (pattern.startsWith("~") && pattern !== "~ALL")
+  )
+    return null;
+  return matchesDefaultRef(pattern, workflowPath);
+}
+
+function managedPolicyPlan(existing) {
+  if (!existing)
+    return { kind: "create", payload: canonicalPolicy(), changes: [] };
+  const conditions = structuredClone(existing.conditions ?? {});
+  // An omitted workflow condition already targets every workflow.
+  const workflow = conditions.workflow_path;
+  if (workflow) {
+    if (
+      !Array.isArray(workflow.include) ||
+      !Array.isArray(workflow.exclude) ||
+      !workflow.include.every((pattern) => typeof pattern === "string")
+    )
+      return { error: `${policyName} has invalid workflow conditions` };
+    if (workflow.exclude.some((pattern) => matchesWorkflow(pattern) === null))
+      return {
+        error: `${policyName} has a workflow exclusion whose applicability cannot be established safely`,
+      };
+    if (
+      workflow.include.length > 0 &&
+      !workflow.include.some((pattern) => matchesWorkflow(pattern) === true)
+    )
+      workflow.include.push(workflowPath);
+    workflow.exclude = workflow.exclude.filter(
+      (pattern) => !matchesWorkflow(pattern),
+    );
+    conditions.workflow_path = workflow;
+  }
+  const rules = structuredClone(existing.rules ?? []);
+  if (
+    !Array.isArray(rules) ||
+    !rules.every((rule) => typeof rule?.type === "string")
+  )
+    return { error: `${policyName} has invalid rules` };
+  const events = rules.filter((rule) => rule.type === "restrict_action_events");
+  if (events.length > 1)
+    return { error: `${policyName} has multiple event rules` };
+  if (events.length === 0) rules.push(canonicalPolicy().rules[0]);
+  else {
+    const allowed = events[0].parameters?.allowed_events;
+    if (
+      !Array.isArray(allowed) ||
+      !allowed.every((event) => typeof event === "string")
+    )
+      return { error: `${policyName} has invalid allowed events` };
+    if (!allowed.includes(workflowEvent)) allowed.push(workflowEvent);
+  }
+  const payload = {
+    name: existing.name,
+    enforcement: "active",
+    conditions,
+    rules,
+  };
+  // Even a missing field in an existing policy is a change to chosen policy.
+  const changes = describeSettingChanges(
+    {
+      enforcement: existing.enforcement ?? null,
+      conditions: existing.conditions ?? {},
+      rules: existing.rules ?? null,
+    },
+    { enforcement: payload.enforcement, conditions, rules },
+    `Actions event policy ${existing.name} (${existing.id})`,
+  );
+  return {
+    kind: changes.length ? "update" : "none",
+    id: existing.id,
+    payload,
+    changes,
+  };
+}
+
+function policyFailure(
+  identity,
+  read,
+  effects = [],
+  remaining = ["Actions event policy inspection"],
+) {
+  if (read.reconciliation) {
+    result(
+      "blocked",
+      `${operationName} cannot reconcile Actions event policy for ${identity}: ${read.error}. ${effectSummary(effects)} ${remainingWork(remaining)}`,
+    );
+    return;
+  }
+  result(
+    "blocked",
+    `${operationName} is incomplete for ${identity}; managing Actions event policy ${policyName} requires repository Actions policies support and Administration write permission (${read.error}). ${effectSummary(effects)} ${remainingWork(remaining)}`,
+  );
+}
+
+function remainingWork(items) {
+  return `${items.join(" and ")} ${items.length === 1 ? "remains" : "remain"}; inspect remote state and retry.`;
+}
+
 function effectSummary(effects) {
   if (effects.length === 0) return "No changes were confirmed.";
   return `Confirmed partial effects: ${effects.join(" and ")}.`;
@@ -472,8 +634,15 @@ async function setupMergeSettingsOnly(
   );
 }
 
-function unavailableRequirement(identity) {
-  const offered = `matches what GitHub offers this repository: squash-only integration, PR-title subjects, and PR-body messages. Requiring \`${checkName}\` is unavailable because GitHub offers neither branch protection nor rulesets for this private repository on its current plan. Upgrade the plan or make the repository public; the next adoption or update then requires the check. Strict freshness is unconfirmed; unattended merging stops until GitHub enforcement is confirmed.`;
+function workflowBootstrap(defaultBranch) {
+  return `The default branch \`${defaultBranch}\` does not carry the PR metadata validation workflow yet, so GitHub cannot report the check. Merge this adoption through the owner; after confirmed delivery, run the next adoption or update from updated default. Missing workflow evidence grants no freshness exception; unattended merging stops.`;
+}
+
+function unavailableRequirement(identity, defaultBranch, workflowPresent) {
+  const delivery = workflowPresent
+    ? "On this proven private-plan limitation, babysit verifies current-head validation and default-branch freshness immediately before merging; a concurrent base advance after that check can still merge, an accepted residual race."
+    : workflowBootstrap(defaultBranch);
+  const offered = `matches what GitHub offers this repository: squash-only integration, PR-title subjects, and PR-body messages. Requiring \`${checkName}\` is unavailable because GitHub offers neither branch protection nor rulesets for this private repository on its current plan. Upgrade the plan or make the repository public; the next adoption or update then requires the check. ${delivery} Strict GitHub enforcement remains required wherever available.`;
   return {
     unchanged: `GitHub PR integration for ${identity} ${offered}`,
     changed: `GitHub PR integration ${offered}`,
@@ -514,28 +683,18 @@ async function setupIntegration(request) {
     prepared.access,
   );
   const rulesetsBefore = await readRulesets(inferred.identity, prepared.access);
-  if (
+  const planLimited =
     repository.private === true &&
     branchBefore.planLimited &&
-    rulesetsBefore.planLimited
-  ) {
-    await setupMergeSettingsOnly(
-      inferred.identity,
-      repository,
-      request,
-      unavailableRequirement(inferred.identity),
-      prepared.access,
-    );
-    return;
-  }
-  if (branchBefore.error) {
+    rulesetsBefore.planLimited;
+  if (branchBefore.error && !planLimited) {
     result(
       "blocked",
       `${operationName} could not inspect required checks on ${repository.default_branch} (${branchBefore.error}).`,
     );
     return;
   }
-  if (rulesetsBefore.error) {
+  if (rulesetsBefore.error && !planLimited) {
     result(
       "blocked",
       `${operationName} could not inspect repository rulesets for ${inferred.identity} (${rulesetsBefore.error}).`,
@@ -554,6 +713,20 @@ async function setupIntegration(request) {
     );
     return;
   }
+  if (planLimited) {
+    await setupMergeSettingsOnly(
+      inferred.identity,
+      repository,
+      request,
+      unavailableRequirement(
+        inferred.identity,
+        repository.default_branch,
+        workflow.value,
+      ),
+      prepared.access,
+    );
+    return;
+  }
   if (!workflow.value) {
     await setupMergeSettingsOnly(
       inferred.identity,
@@ -563,6 +736,20 @@ async function setupIntegration(request) {
       prepared.access,
     );
     return;
+  }
+
+  let policyPlan;
+  if (repository.visibility === "public") {
+    const policy = await readManagedPolicy(inferred.identity, prepared.access);
+    if (policy.error) {
+      policyFailure(inferred.identity, policy);
+      return;
+    }
+    policyPlan = managedPolicyPlan(policy.value);
+    if (policyPlan.error) {
+      policyFailure(inferred.identity, { ...policyPlan, reconciliation: true });
+      return;
+    }
   }
 
   let checkAction;
@@ -593,6 +780,7 @@ async function setupIntegration(request) {
   }
   const settingsNeedUpdate = !matchingMergeSettings(repository);
   const changes = mergeSettingChanges(repository);
+  changes.push(...(policyPlan?.changes ?? []));
   if (checkAction?.type === "branch") {
     const { contexts, strict } = branchBefore.value.statusChecks;
     changes.push(
@@ -622,6 +810,13 @@ async function setupIntegration(request) {
   }
   if (requireOverwriteConfirmation(request, operationName, changes)) return;
   const effects = [];
+  const pendingEnforcement = [
+    "Required-check enforcement",
+    ...(policyPlan && policyPlan.kind !== "none"
+      ? ["Actions event policy"]
+      : []),
+    ...(settingsNeedUpdate ? ["squash merge settings"] : []),
+  ];
 
   if (checkAction?.type === "branch") {
     const endpoint = apiEndpoint(
@@ -653,7 +848,7 @@ async function setupIntegration(request) {
         );
       result(
         "blocked",
-        `${operationName} is incomplete for ${inferred.identity}; configuring ${checkName} and strict freshness on ${repository.default_branch} branch protection failed (${freshness.detail}). ${effectSummary(effects)} Required-check enforcement${settingsNeedUpdate ? " and squash merge settings remain" : " remains"}; inspect remote state and retry.`,
+        `${operationName} is incomplete for ${inferred.identity}; configuring ${checkName} and strict freshness on ${repository.default_branch} branch protection failed (${freshness.detail}). ${effectSummary(effects)} ${remainingWork(pendingEnforcement)}`,
       );
       return;
     }
@@ -675,7 +870,7 @@ async function setupIntegration(request) {
     if (!mutation.ok) {
       result(
         "blocked",
-        `${operationName} is incomplete for ${inferred.identity}; the required-check ruleset mutation failed (${mutation.detail}). ${effectSummary(effects)} Required-check enforcement${settingsNeedUpdate ? " and squash merge settings remain" : " remains"}; inspect remote state and retry.`,
+        `${operationName} is incomplete for ${inferred.identity}; the required-check ruleset mutation failed (${mutation.detail}). ${effectSummary(effects)} ${remainingWork(pendingEnforcement)}`,
       );
       return;
     }
@@ -683,7 +878,7 @@ async function setupIntegration(request) {
     if (parsed.error || !Number.isInteger(parsed.value?.id)) {
       result(
         "blocked",
-        `${operationName} is incomplete for ${inferred.identity}; the required-check ruleset mutation returned an invalid response. ${effectSummary(effects)} Inspect remote state and retry.`,
+        `${operationName} is incomplete for ${inferred.identity}; the required-check ruleset mutation returned an invalid response. ${effectSummary(effects)} ${policyPlan ? remainingWork(pendingEnforcement) : "Inspect remote state and retry."}`,
       );
       return;
     }
@@ -696,11 +891,64 @@ async function setupIntegration(request) {
     );
   }
 
+  if (policyPlan && policyPlan.kind !== "none") {
+    const suffix =
+      policyPlan.kind === "create"
+        ? "/actions/policies"
+        : `/actions/policies/${policyPlan.id}`;
+    const mutation = await githubRequest(
+      prepared.access,
+      apiEndpoint(inferred.identity, suffix),
+      {
+        method: policyPlan.kind === "create" ? "POST" : "PUT",
+        body: policyPlan.payload,
+      },
+    );
+    if (mutation.error) {
+      policyFailure(inferred.identity, mutation, effects, [
+        "Actions event policy",
+        ...(settingsNeedUpdate ? ["squash merge settings"] : []),
+      ]);
+      return;
+    }
+    effects.push(
+      `${policyPlan.kind === "create" ? "created" : "updated"} Actions event policy ${policyName}`,
+    );
+  }
+
   if (
     settingsNeedUpdate &&
     !(await updateMergeSettings(inferred.identity, prepared.access, effects))
   ) {
     return;
+  }
+
+  if (policyPlan) {
+    const policyAfter = await readManagedPolicy(
+      inferred.identity,
+      prepared.access,
+    );
+    if (policyAfter.error) {
+      policyFailure(inferred.identity, policyAfter, effects, [
+        "Actions event policy readback",
+        "required-check and squash merge settings readback",
+      ]);
+      return;
+    }
+    const afterPlan = managedPolicyPlan(policyAfter.value);
+    if (afterPlan.error || afterPlan.kind !== "none") {
+      blockReadback(
+        inferred.identity,
+        [
+          mismatch(
+            `Actions event policy ${policyName} active workflow targeting and ${workflowEvent} allowance`,
+            afterPlan,
+          ),
+        ],
+        effects,
+      );
+      return;
+    }
   }
 
   const repositoryAfter = await githubRequest(
