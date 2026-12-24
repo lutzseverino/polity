@@ -6,11 +6,11 @@ import { useEffect, useState, type ReactNode } from "react";
 
 import { AppButton as Button } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import type { Edition } from "../hooks/useEdition";
 import { isCastingVote, pendingBallots, type Side } from "../model/ballot";
 import { Clipping } from "./Clipping";
-import { CopyBlock } from "./PollTools";
+import { CopyBlock } from "./CopyBlock";
 import { Tally } from "./VoteGraphic";
 import { BallotMark } from "./ReaderPoll";
 

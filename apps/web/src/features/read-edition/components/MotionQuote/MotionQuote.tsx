@@ -1,6 +1,6 @@
 import { MotionFolio } from "../Letterhead";
 import { Trans } from "@lingui/react/macro";
-import { Seal } from "../../edition/brand";
+import { Seal } from "../Seal";
 import type { Story } from "../../model/ballot";
 import { useMotionLabels } from "../useMotionLabels";
 

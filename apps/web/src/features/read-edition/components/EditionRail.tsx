@@ -5,7 +5,7 @@ import { AppButton as Button } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 
 import { type Edition } from "../hooks/useEdition";
 

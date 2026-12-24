@@ -1,7 +1,7 @@
 import { Trans } from "@lingui/react/macro";
 
 import { AppText } from "@/components/app/AppText";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import type { GroupCharter } from "../model/government";
 export function Charter({
   charter,
@@ -19,7 +19,7 @@ export function Charter({
         <Seal name={group} mono />
       </div>
       {!!charter.institutions?.length && (
-        <AppText variant="editionLead" as="p">
+        <AppText variant="editionLead" className="group-purpose" as="p">
           {charter.purpose}
         </AppText>
       )}

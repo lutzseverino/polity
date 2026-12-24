@@ -178,7 +178,7 @@ export function GroupContext(props: Props) {
             </span>
           </EditionLink>
         )}
-        <AppText variant="editionCaption">
+        <AppText variant="editionCaption" className="group-note">
           {member ? (
             <Trans>
               As a member, you can propose rules. Look for an open ballot on

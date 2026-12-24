@@ -64,9 +64,15 @@ export function Discussion({
       </div>
       {actions.linkedReplyId !== undefined &&
         !replies.some((entry) => entry.id === actions.linkedReplyId) && (
-          <p id="unavailable-reply" role="status" tabIndex={-1}>
+          <AppText
+            as="p"
+            variant="edition"
+            id="unavailable-reply"
+            role="status"
+            tabIndex={-1}
+          >
             <Trans>This reply is no longer available.</Trans>
-          </p>
+          </AppText>
         )}
       {name ? (
         <ReplyForm

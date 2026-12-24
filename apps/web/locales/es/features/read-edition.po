@@ -18,7 +18,7 @@ msgid " · You can vote"
 msgstr ""
 
 #: src/features/read-edition/components/Council.tsx:153
-#: src/features/read-edition/components/Council.tsx:220
+#: src/features/read-edition/components/Council.tsx:224
 msgid " (you)"
 msgstr ""
 
@@ -53,7 +53,7 @@ msgstr ""
 
 #. placeholder {0}: post.replies.length
 #. placeholder {0}: story.replies.length
-#: src/features/read-edition/components/Motion.tsx:49
+#: src/features/read-edition/components/Motion/Motion.tsx:49
 #: src/features/read-edition/components/Post/Post.tsx:227
 msgid "{0, plural, =0 {Reply} one {# reply} other {# replies}}"
 msgstr ""
@@ -120,7 +120,7 @@ msgstr ""
 
 #. placeholder {0}: officer.role
 #. placeholder {1}: officer.holder
-#: src/features/read-edition/components/ElectionNotice.tsx:43
+#: src/features/read-edition/components/ElectionNotice/ElectionNotice.tsx:43
 msgid "{0} {1} {duty} before the vote on <0/>."
 msgstr ""
 
@@ -128,24 +128,24 @@ msgstr ""
 #. placeholder {0}: i18n.number(yes)
 #. placeholder {1}: i18n.number(m.no)
 #. placeholder {1}: i18n.number(no)
-#: src/features/read-edition/components/Clipping.tsx:42
+#: src/features/read-edition/components/Clipping/Clipping.tsx:43
 #: src/features/read-edition/components/VoteGraphic/VoteGraphic.tsx:203
 msgid "{0} aye, {1} nay"
 msgstr ""
 
 #. placeholder {0}: i18n.number(existingGroup.population)
-#: src/features/read-edition/components/ProposalSteps.tsx:209
+#: src/features/read-edition/components/ProposalSteps.tsx:210
 msgid "{0} citizens"
 msgstr ""
 
 #. placeholder {0}: i18n.number(existingGroup.petition.seats)
-#: src/features/read-edition/components/ProposalSteps.tsx:227
+#: src/features/read-edition/components/ProposalSteps.tsx:228
 msgid "{0} councillors"
 msgstr ""
 
 #. placeholder {0}: openBallot.group
 #. placeholder {1}: openBallot.id
-#: src/features/read-edition/components/ProposalSteps.tsx:242
+#: src/features/read-edition/components/ProposalSteps.tsx:243
 msgid "{0} is already voting on this rule in motion № {1}."
 msgstr ""
 
@@ -219,7 +219,7 @@ msgstr ""
 msgid "{group} · {institution}"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:53
+#: src/features/read-edition/components/Clipping/Clipping.tsx:54
 msgid "{group} · {title} · {outcome} · {tally} · {footer}"
 msgstr ""
 
@@ -231,7 +231,7 @@ msgstr ""
 msgid "{hours}h ago"
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:25
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:26
 msgid "{label} text"
 msgstr ""
 
@@ -298,7 +298,7 @@ msgid "{votes, plural, one {# open vote} other {# open votes}}"
 msgstr ""
 
 #. placeholder {0}: i18n.number(story.seats - cast)
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:208
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:209
 msgid "<0/> · {0} still to vote"
 msgstr ""
 
@@ -323,7 +323,7 @@ msgstr ""
 msgid "Account · Log in or sign up"
 msgstr "Cuenta · Inicia sesión o regístrate"
 
-#: src/features/read-edition/components/PostFields.tsx:94
+#: src/features/read-edition/components/PostFields/PostFields.tsx:94
 msgid "Add a comment to publish…"
 msgstr ""
 
@@ -340,9 +340,9 @@ msgstr ""
 msgid "All eligible citizens of {0} could vote. Your text, reasons and chat tally stay with the draft."
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:82
-#: src/features/read-edition/components/EditionIndex.tsx:115
-#: src/features/read-edition/components/ExtraEdition.tsx:208
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:82
+#: src/features/read-edition/components/EditionIndex.tsx:118
+#: src/features/read-edition/components/ExtraEdition.tsx:210
 #: src/features/read-edition/components/GroupDirectory.tsx:50
 #: src/features/read-edition/components/headings.ts:173
 #: src/features/read-edition/components/Masthead.tsx:230
@@ -361,7 +361,7 @@ msgstr ""
 msgid "Answer a reader poll to see your opinion here."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:288
+#: src/features/read-edition/components/ProposalSteps.tsx:289
 msgid "Any member can petition the council. Only councillors vote. You can join the discussion."
 msgstr ""
 
@@ -383,7 +383,7 @@ msgstr ""
 msgid "Article"
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:48
+#: src/features/read-edition/components/PostFields/PostFields.tsx:48
 msgid "Article title"
 msgstr ""
 
@@ -391,7 +391,7 @@ msgstr ""
 msgid "Articles"
 msgstr ""
 
-#: src/features/read-edition/components/ElectionNotice.tsx:42
+#: src/features/read-edition/components/ElectionNotice/ElectionNotice.tsx:42
 msgid "As a guest, you can’t stand or vote."
 msgstr ""
 
@@ -431,13 +431,13 @@ msgstr ""
 msgid "aye"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:181
-#: src/features/read-edition/components/PollTools.tsx:110
+#: src/features/read-edition/components/Count/Count.tsx:44
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:182
 #: src/features/read-edition/components/useMotionLabels.ts:38
 msgid "Aye"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:40
+#: src/features/read-edition/components/Clipping/Clipping.tsx:41
 msgid "Ayes win"
 msgstr ""
 
@@ -467,7 +467,7 @@ msgid "Back to my motion"
 msgstr ""
 
 #: src/features/read-edition/components/AccountPanel.tsx:79
-#: src/features/read-edition/components/ProposalSteps.tsx:71
+#: src/features/read-edition/components/ProposalSteps.tsx:72
 msgid "Back to my poll"
 msgstr ""
 
@@ -479,7 +479,7 @@ msgstr ""
 msgid "Back to the paper"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:218
+#: src/features/read-edition/components/ExtraEdition.tsx:220
 msgid "Back to top"
 msgstr ""
 
@@ -496,16 +496,16 @@ msgid "Blue"
 msgstr ""
 
 #. placeholder {0}: story.source
-#: src/features/read-edition/components/Motion.tsx:93
+#: src/features/read-edition/components/Motion/Motion.tsx:93
 msgid "Borrowed from {0}"
 msgstr ""
 
 #: src/features/read-edition/components/MotionComposer.tsx:216
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:135
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:136
 msgid "Borrowed from {source}"
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:97
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:97
 msgid "Browse all motions"
 msgstr ""
 
@@ -532,13 +532,13 @@ msgstr ""
 
 #: src/features/read-edition/components/EditablePost.tsx:85
 #: src/features/read-edition/components/FlagEditor.tsx:109
-#: src/features/read-edition/components/Nominations.tsx:114
-#: src/features/read-edition/components/ReplyForm.tsx:116
+#: src/features/read-edition/components/Nominations.tsx:120
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:116
 msgid "Cancel"
 msgstr ""
 
 #. placeholder {0}: entry.candidate
-#: src/features/read-edition/components/Nominations.tsx:41
+#: src/features/read-edition/components/Nominations.tsx:47
 msgid "Candidate · {0}"
 msgstr ""
 
@@ -554,8 +554,8 @@ msgstr ""
 msgid "Cast final vote · Nay"
 msgstr ""
 
-#: src/features/read-edition/components/FeedMotion.tsx:71
-#: src/features/read-edition/components/Motion.tsx:226
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:71
+#: src/features/read-edition/components/Motion/Motion.tsx:226
 msgid "Cast your vote"
 msgstr ""
 
@@ -564,11 +564,11 @@ msgstr ""
 msgid "Change attachment № {linked} · {0}"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:143
+#: src/features/read-edition/components/ProposalSteps.tsx:144
 msgid "Change tally"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:157
+#: src/features/read-edition/components/ExtraEdition.tsx:159
 msgid "Changes are only in this tab. Try saving again before leaving."
 msgstr ""
 
@@ -581,7 +581,7 @@ msgid "Choose a demo profile to try voting as a member."
 msgstr ""
 
 #: src/features/read-edition/components/MotionComposer.tsx:290
-#: src/features/read-edition/components/ProposalSteps.tsx:394
+#: src/features/read-edition/components/ProposalSteps.tsx:395
 msgid "Choose a group"
 msgstr ""
 
@@ -609,13 +609,13 @@ msgstr ""
 msgid "Citizen vote"
 msgstr ""
 
-#: src/features/read-edition/components/Assembly.tsx:150
+#: src/features/read-edition/components/Assembly.tsx:152
 msgid "Citizen votes"
 msgstr ""
 
 #: src/features/read-edition/components/Assembly.tsx:134
 #: src/features/read-edition/components/PowerMap.tsx:53
-#: src/features/read-edition/components/ProposalSteps.tsx:207
+#: src/features/read-edition/components/ProposalSteps.tsx:208
 msgid "Citizens"
 msgstr ""
 
@@ -627,7 +627,7 @@ msgstr ""
 msgid "Clear group filter for {filter}"
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:83
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:83
 msgid "Clear reply recipient"
 msgstr ""
 
@@ -636,7 +636,7 @@ msgstr ""
 msgid "Clear search"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:128
+#: src/features/read-edition/components/Clipping/Clipping.tsx:129
 msgid "Clipping prepared. Check your downloads."
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "Compare reader opinion"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:158
+#: src/features/read-edition/components/Nominations.tsx:169
 msgid "Confirm discard"
 msgstr ""
 
@@ -660,7 +660,7 @@ msgstr ""
 msgid "Confirm to cast your final vote. Members can see it. Other demo votes follow immediately."
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:156
+#: src/features/read-edition/components/Nominations.tsx:167
 msgid "Confirm withdrawal"
 msgstr ""
 
@@ -672,7 +672,7 @@ msgstr ""
 msgid "Continue motion"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:56
+#: src/features/read-edition/components/Nominations.tsx:62
 msgid "Continue nomination"
 msgstr ""
 
@@ -695,16 +695,16 @@ msgstr ""
 msgid "Continue your post"
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:45
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:46
 msgid "Copied. Paste it into your group chat."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:361
+#: src/features/read-edition/components/ProposalSteps.tsx:362
 msgid "Copy poll"
 msgstr ""
 
 #: src/features/read-edition/components/BallotPanel.tsx:79
-#: src/features/read-edition/components/ProposalSteps.tsx:116
+#: src/features/read-edition/components/ProposalSteps.tsx:117
 msgid "Copy result"
 msgstr ""
 
@@ -712,7 +712,7 @@ msgstr ""
 msgid "Copy the poll to your group chat. Friends reply in that chat. Only you enter the totals here."
 msgstr ""
 
-#: src/features/read-edition/components/FeedMotion.tsx:98
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:98
 msgid "Copy to draft"
 msgstr ""
 
@@ -724,7 +724,7 @@ msgstr ""
 msgid "Correspondence"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:328
+#: src/features/read-edition/components/ProposalSteps.tsx:329
 msgid "Couldn’t file the motion. Your draft is here. Try again."
 msgstr ""
 
@@ -740,7 +740,7 @@ msgstr ""
 msgid "Councillor"
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:99
+#: src/features/read-edition/components/Count/Count.tsx:33
 msgid "Count at least one vote."
 msgstr ""
 
@@ -764,7 +764,7 @@ msgstr ""
 msgid "Create demo account"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:350
+#: src/features/read-edition/components/ProposalSteps.tsx:351
 msgid "Create group & file motion"
 msgstr ""
 
@@ -808,15 +808,15 @@ msgstr ""
 msgid "Delete reply"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:198
+#: src/features/read-edition/components/ExtraEdition.tsx:200
 msgid "Demo edition · Changes reset on reload"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:317
+#: src/features/read-edition/components/ProposalSteps.tsx:318
 msgid "Demo members vote as soon as you do."
 msgstr ""
 
-#: src/features/read-edition/components/MembershipRequest.tsx:51
+#: src/features/read-edition/components/MembershipRequest.tsx:56
 msgid "Demo only."
 msgstr ""
 
@@ -846,17 +846,17 @@ msgstr ""
 msgid "Discard and write about {0}"
 msgstr ""
 
-#: src/features/read-edition/components/WritingForm.tsx:83
+#: src/features/read-edition/components/WritingForm/WritingForm.tsx:83
 msgid "Discard changes"
 msgstr ""
 
-#: src/features/read-edition/components/WritingForm.tsx:68
+#: src/features/read-edition/components/WritingForm/WritingForm.tsx:68
 msgid "Discard changes?"
 msgstr ""
 
 #: src/features/read-edition/components/CreateSheet.tsx:44
 #: src/features/read-edition/components/EditionDialog.tsx:115
-#: src/features/read-edition/components/Nominations.tsx:119
+#: src/features/read-edition/components/Nominations.tsx:125
 #: src/features/read-edition/components/PageNavigation.tsx:90
 msgid "Discard draft"
 msgstr ""
@@ -873,11 +873,11 @@ msgstr ""
 msgid "Discard unfinished work?"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:138
+#: src/features/read-edition/components/Nominations.tsx:149
 msgid "Discard your private draft? Filed statements stay public."
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:83
+#: src/features/read-edition/components/EditionIndex.tsx:85
 msgid "Discover groups"
 msgstr ""
 
@@ -890,15 +890,15 @@ msgstr ""
 msgid "Discussion · {title}"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:242
+#: src/features/read-edition/components/ExtraEdition.tsx:244
 msgid "Dismiss"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:202
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:203
 msgid "Disposition"
 msgstr ""
 
-#: src/features/read-edition/components/CreationModes.tsx:51
+#: src/features/read-edition/components/CreationModes/CreationModes.tsx:51
 msgid "Draft"
 msgstr ""
 
@@ -914,7 +914,7 @@ msgstr ""
 msgid "Draft kept until reload"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:92
+#: src/features/read-edition/components/Nominations.tsx:98
 msgid "Drafts stay private. Filing adds your name and statement to the candidate list in this demo until you withdraw or reload."
 msgstr ""
 
@@ -926,7 +926,7 @@ msgstr ""
 msgid "e.g. Scout"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:265
+#: src/features/read-edition/components/ProposalSteps.tsx:266
 msgid "e.g. The Dinner Committee"
 msgstr ""
 
@@ -934,7 +934,7 @@ msgstr ""
 msgid "Edit"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:58
+#: src/features/read-edition/components/Nominations.tsx:64
 msgid "Edit nomination"
 msgstr ""
 
@@ -947,13 +947,13 @@ msgstr ""
 msgid "Edit reasons"
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:64
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:64
 #: src/features/read-edition/components/ReplyList.tsx:186
 msgid "Edit reply"
 msgstr ""
 
 #: src/features/read-edition/components/MotionComposer.tsx:86
-#: src/features/read-edition/components/ProposalSteps.tsx:76
+#: src/features/read-edition/components/ProposalSteps.tsx:77
 msgid "Edit rule"
 msgstr ""
 
@@ -961,7 +961,7 @@ msgstr ""
 msgid "Edit your post"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:202
+#: src/features/read-edition/components/ExtraEdition.tsx:204
 msgid "Edition links"
 msgstr ""
 
@@ -982,7 +982,7 @@ msgstr ""
 msgid "Enter the replies from your chat. This informal tally stays on this page and never counts toward the official vote."
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:97
+#: src/features/read-edition/components/Count/Count.tsx:31
 msgid "Enter whole numbers from 0 to 999."
 msgstr ""
 
@@ -1006,15 +1006,15 @@ msgstr ""
 msgid "File a petition"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:349
+#: src/features/read-edition/components/ProposalSteps.tsx:350
 msgid "File motion"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:107
+#: src/features/read-edition/components/Nominations.tsx:113
 msgid "File nomination"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:129
+#: src/features/read-edition/components/ProposalSteps.tsx:130
 msgid "File the motion for a citizen vote. The chat tally stays separate."
 msgstr ""
 
@@ -1022,7 +1022,7 @@ msgstr ""
 msgid "File the motion for a citizen vote. The motion and your pen name will be public in this demo."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:130
+#: src/features/read-edition/components/ProposalSteps.tsx:131
 msgid "File the motion for a member vote. The chat tally stays separate."
 msgstr ""
 
@@ -1030,24 +1030,24 @@ msgstr ""
 msgid "File the motion for a member vote. The motion and your pen name will be public in this demo."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:391
+#: src/features/read-edition/components/ProposalSteps.tsx:392
 msgid "File the motion with a group. Only members’ votes count."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:390
+#: src/features/read-edition/components/ProposalSteps.tsx:391
 msgid "File the motion with the group. Only eligible citizens vote."
 msgstr ""
 
-#: src/features/read-edition/components/MotionByline.tsx:45
+#: src/features/read-edition/components/MotionByline/MotionByline.tsx:45
 msgid "Filed"
 msgstr ""
 
 #. placeholder {0}: i18n.date(date, { dateStyle: "medium", timeStyle: "short" })
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:108
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:109
 msgid "Filed {0}"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:323
+#: src/features/read-edition/components/ProposalSteps.tsx:324
 msgid "Filing motion…"
 msgstr ""
 
@@ -1085,7 +1085,7 @@ msgid "Follow"
 msgstr ""
 
 #. placeholder {0}: m.group
-#: src/features/read-edition/components/FeedMotion.tsx:142
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:142
 msgid "Follow {0}"
 msgstr ""
 
@@ -1108,8 +1108,8 @@ msgid "Following"
 msgstr ""
 
 #. placeholder {0}: m.group
-#: src/features/read-edition/components/FeedMotion.tsx:142
-#: src/features/read-edition/components/FeedMotion.tsx:152
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:142
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:152
 msgid "Following {0}"
 msgstr ""
 
@@ -1125,7 +1125,7 @@ msgstr ""
 msgid "For a real account, follow a group invitation."
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:91
+#: src/features/read-edition/components/ExtraEdition.tsx:93
 #: src/features/read-edition/components/GroupPage.tsx:173
 msgid "For you"
 msgstr ""
@@ -1150,7 +1150,7 @@ msgstr ""
 msgid "Give me an idea"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:258
+#: src/features/read-edition/components/ProposalSteps.tsx:259
 msgid "Go to the open ballot"
 msgstr ""
 
@@ -1158,7 +1158,7 @@ msgstr ""
 msgid "Gold"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:83
+#: src/features/read-edition/components/ExtraEdition.tsx:85
 #: src/features/read-edition/components/GroupPage.tsx:176
 msgid "Government"
 msgstr ""
@@ -1171,7 +1171,7 @@ msgstr ""
 msgid "Government structure"
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:53
+#: src/features/read-edition/components/EditionIndex.tsx:54
 msgid "group"
 msgstr ""
 
@@ -1180,16 +1180,16 @@ msgid "Group"
 msgstr ""
 
 #: src/features/read-edition/components/Charter.tsx:17
-#: src/features/read-edition/components/ExtraEdition.tsx:79
+#: src/features/read-edition/components/ExtraEdition.tsx:81
 #: src/features/read-edition/components/PowerMap.tsx:138
 msgid "Group charter"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:111
+#: src/features/read-edition/components/ProposalSteps.tsx:112
 msgid "Group chat"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:264
+#: src/features/read-edition/components/ProposalSteps.tsx:265
 msgid "Group name"
 msgstr ""
 
@@ -1211,7 +1211,7 @@ msgid "Groups make their own rules."
 msgstr ""
 
 #: src/features/read-edition/components/PostAuthors/PostAuthors.tsx:32
-#: src/features/read-edition/components/ReplyForm.tsx:43
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:43
 msgid "Guest"
 msgstr ""
 
@@ -1219,11 +1219,11 @@ msgstr ""
 msgid "Guest · Until reload"
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:59
+#: src/features/read-edition/components/PostFields/PostFields.tsx:59
 msgid "Headline"
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:130
+#: src/features/read-edition/components/PostFields/PostFields.tsx:130
 msgid "Hide title"
 msgstr ""
 
@@ -1237,11 +1237,11 @@ msgid "Home feed"
 msgstr ""
 
 #: src/features/read-edition/components/headings.ts:52
-#: src/features/read-edition/components/ProposalSteps.tsx:366
+#: src/features/read-edition/components/ProposalSteps.tsx:367
 msgid "How did they vote?"
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:120
+#: src/features/read-edition/components/EditionIndex.tsx:123
 #: src/features/read-edition/components/FeedFilter.tsx:54
 #: src/features/read-edition/components/Masthead.tsx:237
 #: src/features/read-edition/components/PostPage.tsx:173
@@ -1260,7 +1260,7 @@ msgstr ""
 msgid "I’m asking because…"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:136
+#: src/features/read-edition/components/Clipping/Clipping.tsx:137
 msgid "Image unavailable. You can still copy the result below."
 msgstr ""
 
@@ -1309,13 +1309,13 @@ msgstr ""
 msgid "Just now"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:112
+#: src/features/read-edition/components/Nominations.tsx:118
 msgid "Keep draft"
 msgstr ""
 
 #: src/features/read-edition/components/EditionDialog.tsx:113
-#: src/features/read-edition/components/Nominations.tsx:145
-#: src/features/read-edition/components/WritingForm.tsx:80
+#: src/features/read-edition/components/Nominations.tsx:156
+#: src/features/read-edition/components/WritingForm/WritingForm.tsx:80
 msgid "Keep editing"
 msgstr ""
 
@@ -1365,7 +1365,7 @@ msgstr ""
 #: src/features/read-edition/components/AccountPanel.tsx:208
 #: src/features/read-edition/components/headings.ts:70
 #: src/features/read-edition/components/Masthead.tsx:159
-#: src/features/read-edition/components/ProposalSteps.tsx:399
+#: src/features/read-edition/components/ProposalSteps.tsx:400
 msgid "Log in"
 msgstr "Inicia sesión"
 
@@ -1385,11 +1385,11 @@ msgstr ""
 msgid "Logging out clears draft proposals, chat tallies, unfinished posts, nomination drafts, edits and replies. Published writing stays public in this demo."
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:141
+#: src/features/read-edition/components/Count/Count.tsx:75
 msgid "Make a result clipping"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:123
+#: src/features/read-edition/components/ProposalSteps.tsx:124
 msgid "Make it a group rule?"
 msgstr ""
 
@@ -1413,7 +1413,7 @@ msgstr ""
 msgid "Member vote."
 msgstr ""
 
-#: src/features/read-edition/components/Assembly.tsx:150
+#: src/features/read-edition/components/Assembly.tsx:152
 msgid "Member votes"
 msgstr ""
 
@@ -1426,15 +1426,15 @@ msgstr ""
 msgid "Members propose rules and vote directly. Each member has one vote."
 msgstr ""
 
-#: src/features/read-edition/components/CreationModes.tsx:40
+#: src/features/read-edition/components/CreationModes/CreationModes.tsx:40
 msgid "Motion"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:163
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:164
 msgid "Motion before the group"
 msgstr ""
 
-#: src/features/read-edition/components/FeedMotion.tsx:68
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:68
 msgid "Motion filed"
 msgstr ""
 
@@ -1452,10 +1452,10 @@ msgstr ""
 #: src/features/read-edition/components/Assembly.tsx:38
 #: src/features/read-edition/components/BallotPanel.tsx:91
 #: src/features/read-edition/components/BallotPanel.tsx:100
-#: src/features/read-edition/components/Council.tsx:237
+#: src/features/read-edition/components/Council.tsx:245
 #: src/features/read-edition/components/GroupContext.tsx:176
 #: src/features/read-edition/components/Letterhead/Letterhead.tsx:48
-#: src/features/read-edition/components/MotionByline.tsx:19
+#: src/features/read-edition/components/MotionByline/MotionByline.tsx:19
 #: src/features/read-edition/components/MotionQuote/MotionQuote.tsx:29
 #: src/features/read-edition/components/PageNavigation.tsx:44
 #: src/features/read-edition/components/Proceedings.tsx:59
@@ -1470,7 +1470,7 @@ msgstr ""
 msgid "Motion rejected"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:52
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:53
 msgid "Motion to adopt a rule"
 msgstr ""
 
@@ -1483,7 +1483,7 @@ msgstr ""
 msgid "Motions"
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:83
+#: src/features/read-edition/components/EditionIndex.tsx:85
 msgid "My groups"
 msgstr ""
 
@@ -1495,13 +1495,13 @@ msgstr ""
 msgid "nay"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:187
-#: src/features/read-edition/components/PollTools.tsx:110
+#: src/features/read-edition/components/Count/Count.tsx:44
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:188
 #: src/features/read-edition/components/useMotionLabels.ts:38
 msgid "Nay"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:41
+#: src/features/read-edition/components/Clipping/Clipping.tsx:42
 msgid "Nays win"
 msgstr ""
 
@@ -1524,12 +1524,12 @@ msgid "Next ballot · № {0}"
 msgstr ""
 
 #. placeholder {0}: institution.name
-#: src/features/read-edition/components/Council.tsx:200
+#: src/features/read-edition/components/Council.tsx:204
 msgid "Next office in {0}"
 msgstr ""
 
 #. placeholder {0}: institution.name
-#: src/features/read-edition/components/Council.tsx:199
+#: src/features/read-edition/components/Council.tsx:203
 msgid "Next seat in {0}"
 msgstr ""
 
@@ -1571,15 +1571,15 @@ msgstr ""
 msgid "No votes are open."
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:77
+#: src/features/read-edition/components/Nominations.tsx:83
 msgid "Nomination of {viewer}"
 msgstr ""
 
-#: src/features/read-edition/components/ElectionNotice.tsx:36
+#: src/features/read-edition/components/ElectionNotice/ElectionNotice.tsx:36
 msgid "Nominations closed on <0/>"
 msgstr ""
 
-#: src/features/read-edition/components/ElectionNotice.tsx:32
+#: src/features/read-edition/components/ElectionNotice/ElectionNotice.tsx:32
 msgid "Nominations open until <0/>"
 msgstr ""
 
@@ -1588,7 +1588,7 @@ msgid "of readers are for it"
 msgstr ""
 
 #. placeholder {0}: selected + 1
-#: src/features/read-edition/components/Council.tsx:181
+#: src/features/read-edition/components/Council.tsx:185
 msgid "Office {0} of {count}"
 msgstr ""
 
@@ -1596,7 +1596,7 @@ msgstr ""
 msgid "Officeholder"
 msgstr ""
 
-#: src/features/read-edition/components/OfficeDuties.tsx:27
+#: src/features/read-edition/components/OfficeDuties/OfficeDuties.tsx:27
 msgid "Official duties"
 msgstr ""
 
@@ -1605,7 +1605,7 @@ msgid "Official motion"
 msgstr ""
 
 #. placeholder {0}: story.id
-#: src/features/read-edition/components/MotionByline.tsx:20
+#: src/features/read-edition/components/MotionByline/MotionByline.tsx:20
 msgid "Official motion № {0}"
 msgstr ""
 
@@ -1636,7 +1636,7 @@ msgstr ""
 msgid "Only eligible citizens vote."
 msgstr ""
 
-#: src/features/read-edition/components/MembershipRequest.tsx:49
+#: src/features/read-edition/components/MembershipRequest.tsx:54
 msgid "Only eligible members can vote."
 msgstr ""
 
@@ -1645,7 +1645,7 @@ msgid "Only members can file a motion in {restrictedGroup}. You can draft privat
 msgstr ""
 
 #. placeholder {0}: existingGroup.name
-#: src/features/read-edition/components/ProposalSteps.tsx:295
+#: src/features/read-edition/components/ProposalSteps.tsx:296
 msgid "Only members of {0} can vote."
 msgstr ""
 
@@ -1698,19 +1698,19 @@ msgstr ""
 msgid "Original reply deleted"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:61
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:62
 msgid "Page 1 of 1"
 msgstr ""
 
 #: src/features/read-edition/components/BallotPanel.tsx:65
-#: src/features/read-edition/components/Clipping.tsx:35
+#: src/features/read-edition/components/Clipping/Clipping.tsx:36
 #: src/features/read-edition/components/HowPolityWorks.tsx:59
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:228
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:229
 #: src/features/read-edition/components/useMotionLabels.ts:37
 msgid "Passed"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:370
+#: src/features/read-edition/components/ProposalSteps.tsx:371
 msgid "Paste it in your chat, then come back here to count the replies. Reloading clears the poll."
 msgstr ""
 
@@ -1728,7 +1728,7 @@ msgstr ""
 
 #. placeholder {0}: edition.destination.petition.name
 #. placeholder {0}: petition.name
-#: src/features/read-edition/components/EditionDestination.tsx:219
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:219
 #: src/features/read-edition/components/MotionComposer.tsx:95
 msgid "Petition to the {0}"
 msgstr ""
@@ -1745,31 +1745,31 @@ msgstr ""
 msgid "Plain"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:51
+#: src/features/read-edition/components/Clipping/Clipping.tsx:52
 msgid "Polity · Group decision"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:52
+#: src/features/read-edition/components/Clipping/Clipping.tsx:53
 msgid "Polity · Informal chat result"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:57
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:58
 msgid "Polity · Motions"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:50
+#: src/features/read-edition/components/Clipping/Clipping.tsx:51
 msgid "Polity · Simulated group decision"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:45
+#: src/features/read-edition/components/Clipping/Clipping.tsx:46
 msgid "Polity / {ballotTitle}"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:47
+#: src/features/read-edition/components/Clipping/Clipping.tsx:48
 msgid "Polity / Chat poll"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:46
+#: src/features/read-edition/components/Clipping/Clipping.tsx:47
 msgid "Polity / Member vote"
 msgstr ""
 
@@ -1783,7 +1783,7 @@ msgstr ""
 
 #. placeholder {0}: count[0]
 #. placeholder {1}: count[1]
-#: src/features/read-edition/components/ProposalSteps.tsx:117
+#: src/features/read-edition/components/ProposalSteps.tsx:118
 msgid "Polity • Chat poll\n"
 "{draft}\n"
 "{0} aye, {1} nay. Informal result."
@@ -1797,7 +1797,7 @@ msgstr ""
 msgid "Poppy"
 msgstr ""
 
-#: src/features/read-edition/components/CreationModes.tsx:45
+#: src/features/read-edition/components/CreationModes/CreationModes.tsx:45
 #: src/features/read-edition/components/Post/Post.tsx:163
 #: src/features/read-edition/components/YourDesk.tsx:195
 msgid "Post"
@@ -1826,7 +1826,7 @@ msgstr ""
 msgid "Post replies"
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:122
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:122
 msgid "Post reply"
 msgstr ""
 
@@ -1843,7 +1843,7 @@ msgid "Post updated"
 msgstr ""
 
 #. placeholder {0}: post.author
-#: src/features/read-edition/components/EditionDestination.tsx:135
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:135
 msgid "Posted as {0}"
 msgstr ""
 
@@ -1852,7 +1852,7 @@ msgid "Posted in <0/>"
 msgstr ""
 
 #. placeholder {0}: post.author
-#: src/features/read-edition/components/EditionDestination.tsx:134
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:134
 msgid "Posted to {group} as {0}"
 msgstr ""
 
@@ -1860,7 +1860,7 @@ msgstr ""
 msgid "Posts"
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:88
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:88
 #: src/features/read-edition/components/headings.ts:186
 #: src/features/read-edition/components/PostPage.tsx:165
 #: src/features/read-edition/components/YourDesk.tsx:178
@@ -1879,7 +1879,7 @@ msgstr ""
 msgid "Preview chat poll"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:275
+#: src/features/read-edition/components/ProposalSteps.tsx:276
 msgid "Preview friend invitation"
 msgstr ""
 
@@ -1892,12 +1892,12 @@ msgid "Preview invitation"
 msgstr ""
 
 #. placeholder {0}: institution.name
-#: src/features/read-edition/components/Council.tsx:190
+#: src/features/read-edition/components/Council.tsx:194
 msgid "Previous office in {0}"
 msgstr ""
 
 #. placeholder {0}: institution.name
-#: src/features/read-edition/components/Council.tsx:189
+#: src/features/read-edition/components/Council.tsx:193
 msgid "Previous seat in {0}"
 msgstr ""
 
@@ -1914,12 +1914,12 @@ msgstr ""
 msgid "Propose another rule"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:99
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:100
 msgid "Proposed by <0>{author}</0>"
 msgstr ""
 
 #: src/features/read-edition/components/MotionComposer.tsx:143
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:104
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:105
 msgid "Proposed rule"
 msgstr ""
 
@@ -1940,7 +1940,7 @@ msgstr ""
 msgid "Public in <0>{group}</0> as {name} until reload."
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:71
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:71
 msgid "Public in this demo."
 msgstr ""
 
@@ -1966,15 +1966,15 @@ msgstr ""
 
 #. placeholder {0}: office.holder
 #: src/features/read-edition/components/Assembly.tsx:74
-#: src/features/read-edition/components/Council.tsx:253
+#: src/features/read-edition/components/Council.tsx:261
 msgid "Read {0}’s writing"
 msgstr ""
 
-#: src/features/read-edition/components/Motion.tsx:109
+#: src/features/read-edition/components/Motion/Motion.tsx:109
 msgid "Read decision"
 msgstr ""
 
-#: src/features/read-edition/components/Motion.tsx:109
+#: src/features/read-edition/components/Motion/Motion.tsx:109
 msgid "Read motion"
 msgstr ""
 
@@ -2015,12 +2015,12 @@ msgstr "Estás leyendo como invitado"
 msgid "Ready for the group chat"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:89
+#: src/features/read-edition/components/ExtraEdition.tsx:91
 #: src/features/read-edition/components/GroupPage.tsx:175
 msgid "Record"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:166
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:167
 msgid "Record of proceedings"
 msgstr ""
 
@@ -2029,9 +2029,9 @@ msgid "Recording your vote…"
 msgstr ""
 
 #: src/features/read-edition/components/BallotPanel.tsx:65
-#: src/features/read-edition/components/Clipping.tsx:36
+#: src/features/read-edition/components/Clipping/Clipping.tsx:37
 #: src/features/read-edition/components/HowPolityWorks.tsx:59
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:230
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:231
 #: src/features/read-edition/components/useMotionLabels.ts:37
 msgid "Rejected"
 msgstr ""
@@ -2052,7 +2052,7 @@ msgstr ""
 msgid "Remove the unavailable motion to publish."
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:133
+#: src/features/read-edition/components/Nominations.tsx:144
 msgid "Remove your name from the candidate list and discard any edits?"
 msgstr ""
 
@@ -2086,12 +2086,12 @@ msgid "Replies"
 msgstr ""
 
 #: src/features/read-edition/components/DecisionPage.tsx:90
-#: src/features/read-edition/components/ReplyForm.tsx:124
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:124
 #: src/features/read-edition/components/ReplyList.tsx:175
 msgid "Reply"
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:66
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:66
 msgid "Reply as {byline}"
 msgstr ""
 
@@ -2103,7 +2103,7 @@ msgstr ""
 msgid "Reply deleted"
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:62
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:62
 msgid "Reply posted"
 msgstr ""
 
@@ -2112,19 +2112,19 @@ msgstr ""
 msgid "Reply to {0}"
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:167
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:167
 #: src/features/read-edition/components/PostPage.tsx:129
 msgid "Reply updated"
 msgstr ""
 
 #. placeholder {0}: parent.author
 #. placeholder {0}: replies[parentIndex].author
-#: src/features/read-edition/components/ReplyForm.tsx:78
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:78
 #: src/features/read-edition/components/ReplyList.tsx:146
 msgid "Replying to {0}"
 msgstr ""
 
-#: src/features/read-edition/components/MembershipRequest.tsx:47
+#: src/features/read-edition/components/MembershipRequest.tsx:52
 msgid "Request pending. Each new motion sets who can vote."
 msgstr ""
 
@@ -2132,7 +2132,7 @@ msgstr ""
 msgid "Reset"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:106
+#: src/features/read-edition/components/ExtraEdition.tsx:108
 msgid "Restored"
 msgstr ""
 
@@ -2148,7 +2148,7 @@ msgstr ""
 msgid "Resume unsaved edit"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:161
+#: src/features/read-edition/components/ExtraEdition.tsx:163
 msgid "Retry save"
 msgstr ""
 
@@ -2190,12 +2190,12 @@ msgid "Save a motion, post or article to read it later."
 msgstr ""
 
 #: src/features/read-edition/components/EditablePost.tsx:88
-#: src/features/read-edition/components/Nominations.tsx:105
-#: src/features/read-edition/components/ReplyForm.tsx:124
+#: src/features/read-edition/components/Nominations.tsx:111
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:124
 msgid "Save changes"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:132
+#: src/features/read-edition/components/Clipping/Clipping.tsx:133
 msgid "Save clipping as PNG"
 msgstr ""
 
@@ -2228,7 +2228,7 @@ msgstr ""
 msgid "Saved post"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:167
+#: src/features/read-edition/components/ExtraEdition.tsx:169
 msgid "Saving changes…"
 msgstr ""
 
@@ -2263,17 +2263,17 @@ msgid "Search this edition"
 msgstr ""
 
 #. placeholder {0}: selected + 1
-#: src/features/read-edition/components/Council.tsx:177
+#: src/features/read-edition/components/Council.tsx:181
 msgid "Seat {0} of {count}"
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:66
+#: src/features/read-edition/components/EditionIndex.tsx:67
 #: src/features/read-edition/components/Masthead.tsx:193
 #: src/features/read-edition/components/MobileNavigation.tsx:35
 msgid "Sections"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:366
+#: src/features/read-edition/components/ProposalSteps.tsx:367
 msgid "See chat result"
 msgstr ""
 
@@ -2281,15 +2281,15 @@ msgstr ""
 msgid "See my activity"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:127
+#: src/features/read-edition/components/ProposalSteps.tsx:128
 msgid "Send the petition for a council vote. The chat tally stays separate."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:388
+#: src/features/read-edition/components/ProposalSteps.tsx:389
 msgid "Send the petition to the council. Only councillors vote."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:347
+#: src/features/read-edition/components/ProposalSteps.tsx:348
 msgid "Send to council"
 msgstr ""
 
@@ -2313,7 +2313,7 @@ msgstr ""
 msgid "Share a poll with friends, or start a group with your first rule. Add a title to a post to publish an article."
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:67
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:68
 msgid "Share poll"
 msgstr ""
 
@@ -2322,7 +2322,7 @@ msgstr ""
 msgid "Share result"
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:57
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:58
 msgid "Share sheet closed. Count your friends’ replies here."
 msgstr ""
 
@@ -2330,7 +2330,7 @@ msgstr ""
 msgid "Share the rule in your group chat. Your friends can reply there without joining Polity. Enter the totals here."
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:62
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:63
 msgid "Sharing is unavailable here. Use Copy poll."
 msgstr ""
 
@@ -2365,7 +2365,7 @@ msgid "Sign up to draft a motion."
 msgstr ""
 
 #: src/features/read-edition/components/MotionComposer.tsx:292
-#: src/features/read-edition/components/ProposalSteps.tsx:394
+#: src/features/read-edition/components/ProposalSteps.tsx:395
 msgid "Sign up to file a motion"
 msgstr ""
 
@@ -2386,7 +2386,7 @@ msgid "Sign up to post under your own name, or log in to vote as a member. Demo 
 msgstr "Regístrate para publicar con tu nombre o inicia sesión para votar como miembro. Los perfiles de prueba se restablecen al recargar la página."
 
 #: src/features/read-edition/components/DecisionPage.tsx:77
-#: src/features/read-edition/components/Discussion/Discussion.tsx:88
+#: src/features/read-edition/components/Discussion/Discussion.tsx:94
 msgid "Sign up to reply"
 msgstr ""
 
@@ -2415,7 +2415,7 @@ msgstr ""
 msgid "Signed in as {name}."
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:144
+#: src/features/read-edition/components/ExtraEdition.tsx:146
 msgid "Skip to content"
 msgstr ""
 
@@ -2423,19 +2423,19 @@ msgstr ""
 msgid "Sky"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:60
+#: src/features/read-edition/components/Nominations.tsx:66
 msgid "Stand again"
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:62
+#: src/features/read-edition/components/Nominations.tsx:68
 msgid "Stand for council"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:136
+#: src/features/read-edition/components/ProposalSteps.tsx:137
 msgid "Start a citizen vote"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:134
+#: src/features/read-edition/components/ProposalSteps.tsx:135
 msgid "Start a council vote"
 msgstr ""
 
@@ -2443,15 +2443,15 @@ msgstr ""
 msgid "Start a group"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:137
+#: src/features/read-edition/components/ProposalSteps.tsx:138
 msgid "Start a member vote"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:184
+#: src/features/read-edition/components/ProposalSteps.tsx:185
 msgid "Start a new group"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:85
+#: src/features/read-edition/components/ProposalSteps.tsx:86
 msgid "Start a new proposal"
 msgstr ""
 
@@ -2459,7 +2459,7 @@ msgstr ""
 msgid "Start the conversation with a post of your own."
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:92
+#: src/features/read-edition/components/PostFields/PostFields.tsx:92
 msgid "Start writing…"
 msgstr ""
 
@@ -2467,7 +2467,7 @@ msgstr ""
 msgid "State the proposed rule in one sentence. You can review it before filing."
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:126
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:127
 msgid "Statement in support"
 msgstr ""
 
@@ -2487,11 +2487,11 @@ msgstr ""
 msgid "Switch to petition…"
 msgstr ""
 
-#: src/features/read-edition/components/PollTools.tsx:37
+#: src/features/read-edition/components/CopyBlock/CopyBlock.tsx:38
 msgid "Text selected. Copy it using your device’s copy command."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:282
+#: src/features/read-edition/components/ProposalSteps.tsx:283
 msgid "That group name is taken. Pick another."
 msgstr ""
 
@@ -2503,7 +2503,7 @@ msgstr ""
 msgid "The Friday Club"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:335
+#: src/features/read-edition/components/ProposalSteps.tsx:336
 msgid "The group couldn’t accept the motion. Check the group name and your membership."
 msgstr ""
 
@@ -2511,11 +2511,11 @@ msgstr ""
 msgid "The image and text include the group, motion and totals. Individual votes stay with members."
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:213
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:214
 msgid "The motion carried. The group adopted the rule."
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:215
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:216
 msgid "The motion failed. The existing rules stand."
 msgstr ""
 
@@ -2571,12 +2571,12 @@ msgstr ""
 msgid "This is a preview. No invitations are sent and nobody is added to the group."
 msgstr ""
 
-#: src/features/read-edition/components/EditionDestination.tsx:76
+#: src/features/read-edition/components/EditionDestination/EditionDestination.tsx:76
 msgid "This item isn’t in this edition."
 msgstr ""
 
 #. placeholder {0}: existingGroup.name
-#: src/features/read-edition/components/ProposalSteps.tsx:294
+#: src/features/read-edition/components/ProposalSteps.tsx:295
 msgid "This motion goes to eligible citizens of {0}."
 msgstr ""
 
@@ -2584,7 +2584,7 @@ msgstr ""
 msgid "This petition is private. Try a chat poll or send it to the council for a vote."
 msgstr ""
 
-#: src/features/read-edition/components/Discussion/Discussion.tsx:68
+#: src/features/read-edition/components/Discussion/Discussion.tsx:74
 msgid "This reply is no longer available."
 msgstr ""
 
@@ -2592,7 +2592,7 @@ msgstr ""
 msgid "This rule would…"
 msgstr ""
 
-#: src/features/read-edition/components/Clipping.tsx:38
+#: src/features/read-edition/components/Clipping/Clipping.tsx:39
 msgid "Tie"
 msgstr ""
 
@@ -2625,7 +2625,7 @@ msgstr ""
 msgid "Unavailable"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:240
+#: src/features/read-edition/components/ExtraEdition.tsx:242
 msgid "Undo"
 msgstr ""
 
@@ -2634,7 +2634,7 @@ msgid "Unfiled"
 msgstr ""
 
 #. placeholder {0}: m.group
-#: src/features/read-edition/components/FeedMotion.tsx:152
+#: src/features/read-edition/components/FeedMotion/FeedMotion.tsx:152
 msgid "Unfollowed {0}"
 msgstr ""
 
@@ -2670,8 +2670,8 @@ msgstr ""
 msgid "Use your Polity account to join a group."
 msgstr ""
 
-#: src/features/read-edition/components/Motion.tsx:204
-#: src/features/read-edition/components/Motion.tsx:213
+#: src/features/read-edition/components/Motion/Motion.tsx:204
+#: src/features/read-edition/components/Motion/Motion.tsx:213
 #: src/features/read-edition/components/MotionPages.tsx:36
 msgid "View decision"
 msgstr ""
@@ -2682,7 +2682,7 @@ msgstr ""
 
 #: src/features/read-edition/components/BallotPanel.tsx:140
 #: src/features/read-edition/components/BallotPanel.tsx:208
-#: src/features/read-edition/components/Motion.tsx:204
+#: src/features/read-edition/components/Motion/Motion.tsx:204
 msgid "View motion"
 msgstr ""
 
@@ -2713,16 +2713,16 @@ msgstr ""
 msgid "Vote recorded"
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:88
+#: src/features/read-edition/components/ExtraEdition.tsx:90
 #: src/features/read-edition/components/GroupPage.tsx:174
 msgid "Votes"
 msgstr ""
 
-#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:226
+#: src/features/read-edition/components/MotionSheet/MotionSheet.tsx:227
 msgid "Voting"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:309
+#: src/features/read-edition/components/ProposalSteps.tsx:310
 msgid "Voting ends after two days or when everyone votes. The motion passes if there are more ayes than nays."
 msgstr ""
 
@@ -2730,19 +2730,19 @@ msgstr ""
 msgid "Voting has closed."
 msgstr ""
 
-#: src/features/read-edition/components/ExtraEdition.tsx:80
+#: src/features/read-edition/components/ExtraEdition.tsx:82
 msgid "Voting rights"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:383
+#: src/features/read-edition/components/ProposalSteps.tsx:384
 msgid "Want a citizen vote?"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:381
+#: src/features/read-edition/components/ProposalSteps.tsx:382
 msgid "Want a council vote?"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:384
+#: src/features/read-edition/components/ProposalSteps.tsx:385
 msgid "Want a member vote?"
 msgstr ""
 
@@ -2762,7 +2762,7 @@ msgstr ""
 msgid "Welcome, {n}."
 msgstr ""
 
-#: src/features/read-edition/components/CreationModes.tsx:26
+#: src/features/read-edition/components/CreationModes/CreationModes.tsx:26
 msgid "What are you writing?"
 msgstr ""
 
@@ -2771,15 +2771,15 @@ msgid "What should we vote on?"
 msgstr ""
 
 #: src/features/read-edition/components/FeedComposer.tsx:48
-#: src/features/read-edition/components/PostFields.tsx:95
+#: src/features/read-edition/components/PostFields/PostFields.tsx:95
 msgid "What’s on your mind?"
 msgstr ""
 
-#: src/features/read-edition/components/ReplyForm.tsx:98
+#: src/features/read-edition/components/ReplyForm/ReplyForm.tsx:98
 msgid "What’s your take?"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:163
+#: src/features/read-edition/components/ProposalSteps.tsx:164
 msgid "Which group?"
 msgstr ""
 
@@ -2791,8 +2791,8 @@ msgstr ""
 msgid "Who does what"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:163
-#: src/features/read-edition/components/ProposalSteps.tsx:198
+#: src/features/read-edition/components/ProposalSteps.tsx:164
+#: src/features/read-edition/components/ProposalSteps.tsx:199
 msgid "Who votes?"
 msgstr ""
 
@@ -2800,7 +2800,7 @@ msgstr ""
 msgid "Whoever sends the last ‘where are we going?’ has to pick the restaurant."
 msgstr ""
 
-#: src/features/read-edition/components/Nominations.tsx:124
+#: src/features/read-edition/components/Nominations.tsx:130
 msgid "Withdraw nomination"
 msgstr ""
 
@@ -2834,7 +2834,7 @@ msgstr ""
 msgid "Write about motion № {0}"
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:136
+#: src/features/read-edition/components/PostFields/PostFields.tsx:136
 msgid "Write an article"
 msgstr ""
 
@@ -2855,7 +2855,7 @@ msgstr ""
 msgid "You"
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:296
+#: src/features/read-edition/components/ProposalSteps.tsx:297
 msgid "You and two demo members will form a public group."
 msgstr ""
 
@@ -2891,7 +2891,7 @@ msgstr ""
 msgid "You haven’t put a rule to a vote yet."
 msgstr ""
 
-#: src/features/read-edition/components/ProposalSteps.tsx:287
+#: src/features/read-edition/components/ProposalSteps.tsx:288
 msgid "You hold a council seat. You can vote on your own motion."
 msgstr ""
 
@@ -2913,7 +2913,7 @@ msgstr ""
 msgid "You voted <0>{0}</0>."
 msgstr ""
 
-#: src/features/read-edition/components/Motion.tsx:188
+#: src/features/read-edition/components/Motion/Motion.tsx:188
 msgid "You voted aye"
 msgstr ""
 
@@ -2921,7 +2921,7 @@ msgstr ""
 msgid "You voted aye."
 msgstr ""
 
-#: src/features/read-edition/components/Motion.tsx:188
+#: src/features/read-edition/components/Motion/Motion.tsx:188
 msgid "You voted nay"
 msgstr ""
 
@@ -2945,7 +2945,7 @@ msgstr ""
 msgid "Your account changed. Reload the page to switch accounts."
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:105
+#: src/features/read-edition/components/PostFields/PostFields.tsx:105
 msgid "Your article"
 msgstr ""
 
@@ -2977,7 +2977,7 @@ msgid "Your membership request is pending. You can post and reply while you wait
 msgstr ""
 
 #. placeholder {0}: openBallot.group
-#: src/features/read-edition/components/ProposalSteps.tsx:247
+#: src/features/read-edition/components/ProposalSteps.tsx:248
 msgid "Your new group will vote separately. The original vote is still open in {0}."
 msgstr ""
 
@@ -2985,7 +2985,7 @@ msgstr ""
 msgid "Your opinion doesn’t count toward the vote."
 msgstr ""
 
-#: src/features/read-edition/components/PostFields.tsx:105
+#: src/features/read-edition/components/PostFields/PostFields.tsx:105
 msgid "Your post"
 msgstr ""
 
@@ -2998,7 +2998,7 @@ msgstr ""
 msgid "Your profile · {name}"
 msgstr "Tu perfil · {name}"
 
-#: src/features/read-edition/components/WritingForm.tsx:71
+#: src/features/read-edition/components/WritingForm/WritingForm.tsx:71
 msgid "Your published text will stay as it is."
 msgstr ""
 
@@ -3012,6 +3012,6 @@ msgstr ""
 msgid "Your vote breaks the tie."
 msgstr ""
 
-#: src/features/read-edition/components/EditionIndex.tsx:94
+#: src/features/read-edition/components/EditionIndex.tsx:97
 msgid "Your vote is due"
 msgstr ""

@@ -11,7 +11,7 @@ import { MobileNavigation } from "./MobileNavigation";
 
 import { AppButton as Button } from "@/components/app/AppButton";
 
-import { EditionBrand } from "../edition/brand";
+import { EditionBrand } from "./EditionBrand";
 import type { Edition } from "../hooks/useEdition";
 import { sections, isProposalPage } from "../model/navigation";
 

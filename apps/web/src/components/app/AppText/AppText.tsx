@@ -1,5 +1,5 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, RefCallback } from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -8,11 +8,11 @@ const appTextVariants = cva("", {
     variant: {
       edition: "font-[inherit] text-inherit",
       editionCaption:
-        "group-note font-[family-name:var(--sans)] text-sm leading-[1.42] font-medium text-[color:var(--sub)]",
+        "font-[family-name:var(--sans)] text-[length:var(--edition-caption-size,0.875rem)] leading-[1.42] font-medium text-[color:var(--sub)]",
       editionKicker:
-        "group-kicker font-[family-name:var(--sans)] text-xs leading-[1.35] font-[720] tracking-[0.075em] text-[color:var(--accent)] uppercase",
+        "font-[family-name:var(--sans)] text-[length:var(--edition-kicker-size,0.75rem)] leading-[1.35] font-[720] tracking-[var(--edition-kicker-tracking,0.075em)] text-[color:var(--accent)] uppercase",
       editionLead:
-        "group-purpose font-[family-name:var(--serif)] text-[1.375rem] leading-[1.22] font-[510] italic text-pretty",
+        "font-[family-name:var(--serif)] text-[length:var(--edition-lead-size,1.375rem)] leading-[1.22] font-[510] italic text-pretty",
       body: "text-sm leading-6",
       caption: "text-xs text-muted-foreground",
       captionStrong: "text-xs font-medium text-muted-foreground",
@@ -40,6 +40,7 @@ type AppTextProps = HTMLAttributes<HTMLElement> &
   VariantProps<typeof appTextVariants> &
   Readonly<{
     as?: TextElement;
+    ref?: RefCallback<HTMLElement>;
   }>;
 
 export function AppText({

@@ -96,7 +96,7 @@
   font: 500 0.875rem/1.42 var(--sans);
 }
 .paper .join-request .group-note {
-  font-size: 0.8125rem;
+  --edition-caption-size: 0.8125rem;
 }
 .paper .group-body {
   display: grid;
@@ -246,11 +246,11 @@
     width: clamp(62px, 17cqi, 96px);
   }
   .paper .group-kicker {
-    font-size: var(--edition-caption);
-    letter-spacing: 0.03em;
+    --edition-kicker-size: var(--edition-caption);
+    --edition-kicker-tracking: 0.03em;
   }
   .paper .group-purpose {
-    font-size: 1.1875rem;
+    --edition-lead-size: 1.1875rem;
     margin-top: var(--space-2);
   }
   .paper .edition-group h2 {

@@ -75,7 +75,7 @@ export function Government({
           viewer={member ? viewer : undefined}
         />
         {voters === undefined && !institutions.length && (
-          <AppText variant="editionCaption">
+          <AppText variant="editionCaption" className="group-note">
             <Trans>This group hasn’t published its government yet.</Trans>
           </AppText>
         )}

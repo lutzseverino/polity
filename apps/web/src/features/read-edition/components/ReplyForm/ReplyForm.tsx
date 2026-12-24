@@ -1,18 +1,18 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import { replyTargets } from "../hooks/replyTargets";
+import { replyTargets } from "../../hooks/replyTargets";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 import { AppTextarea } from "@/components/app/AppTextarea";
 
 import { X } from "lucide-react";
-import { useReplyViewport } from "../hooks/useWritingViewport";
-import type { Reply } from "../model/replies";
-import { measureReply } from "../model/writing";
-import { focusEditor } from "../hooks/focus";
-import { Avatar } from "./Avatar";
-import { WritingLimit } from "./WritingLimit";
-import { WritingForm } from "./WritingForm";
+import { useReplyViewport } from "../../hooks/useWritingViewport";
+import type { Reply } from "../../model/replies";
+import { measureReply } from "../../model/writing";
+import { focusEditor } from "../../hooks/focus";
+import { Avatar } from "../Avatar";
+import { WritingLimit } from "../WritingLimit";
+import { WritingForm } from "../WritingForm";
 
 type ReplyFormProps = {
   draft: string;

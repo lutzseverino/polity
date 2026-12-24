@@ -1,4 +1,4 @@
-import type { Institution } from "../model/institutions";
+import type { Institution } from "../../model/institutions";
 
 // Two inks, a common plinth and the same line weight across the public register.
 function AssemblyMark() {

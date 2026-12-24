@@ -1,5 +1,5 @@
 import { Trans, useLingui } from "@lingui/react/macro";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import { ArrowRight, Check, Landmark, Plus, Users } from "lucide-react";
 
 import { AppButton as Button } from "@/components/app/AppButton";
@@ -9,7 +9,8 @@ import { AppText } from "@/components/app/AppText";
 import type { Edition } from "../hooks/useEdition";
 import { PanelLink } from "./PanelLink";
 import { Clipping } from "./Clipping";
-import { CopyBlock, Count } from "./PollTools";
+import { CopyBlock } from "./CopyBlock";
+import { Count } from "./Count";
 
 type ProposalStepsModel = Pick<
   Edition,

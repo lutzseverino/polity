@@ -5,7 +5,8 @@ import type { ReactNode } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
 import { AppText } from "@/components/app/AppText";
-import { Seal, EditionBrand } from "../../edition/brand";
+import { Seal } from "../Seal";
+import { EditionBrand } from "../EditionBrand";
 import type { Story } from "../../model/ballot";
 import { EditionLink, type LinkNavigation } from "../EditionLink";
 

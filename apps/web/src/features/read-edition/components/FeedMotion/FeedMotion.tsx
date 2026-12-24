@@ -1,17 +1,17 @@
-import { focusDiscussion } from "../hooks/focus";
-import { isElector, type Story } from "../model/ballot";
-import { MotionByline } from "./MotionByline";
-import { EditionLink } from "./EditionLink";
-import { Motion } from "./Motion";
-import { headlineSize } from "../model/excerpt";
-import { FollowButton } from "./FollowButton";
+import { focusDiscussion } from "../../hooks/focus";
+import { isElector, type Story } from "../../model/ballot";
+import { MotionByline } from "../MotionByline";
+import { EditionLink } from "../EditionLink";
+import { Motion } from "../Motion";
+import { headlineSize } from "../../model/excerpt";
+import { FollowButton } from "../FollowButton";
 import { AppButton as Button } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowRight, Check, SquarePen } from "lucide-react";
-import { Seal } from "../edition/brand";
+import { Seal } from "../Seal";
 
-import { type Edition } from "../hooks/useEdition";
+import { type Edition } from "../../hooks/useEdition";
 
 export type FeedMotionModel = Pick<Edition, "write"> & {
   nav: Pick<

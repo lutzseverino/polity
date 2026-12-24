@@ -1,10 +1,10 @@
-import { Avatar } from "./Avatar";
+import { Avatar } from "../Avatar";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
-import type { Edition } from "../hooks/useEdition";
-import type { Story } from "../model/ballot";
-import { RelativeTime } from "./RelativeTime";
+import type { Edition } from "../../hooks/useEdition";
+import type { Story } from "../../model/ballot";
+import { RelativeTime } from "../RelativeTime";
 
 export function MotionByline({
   story,

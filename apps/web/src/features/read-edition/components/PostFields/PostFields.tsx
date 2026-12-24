@@ -1,18 +1,18 @@
-import { Letterhead } from "./Letterhead";
+import { Letterhead } from "../Letterhead";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Heading, X } from "lucide-react";
 import { useId, useRef } from "react";
 
 import { AppButton } from "@/components/app/AppButton";
-import { MotionReference } from "./MotionReference";
+import { MotionReference } from "../MotionReference";
 import { AppTextarea } from "@/components/app/AppTextarea";
 
-import type { PostDraft } from "../model/posts";
-import type { Story } from "../model/ballot";
-import type { usePostFormat } from "../hooks/usePostFormat";
-import { focusEditor } from "../hooks/focus";
-import { foldFor } from "./noteStyle";
-import { WritingLimit } from "./WritingLimit";
+import type { PostDraft } from "../../model/posts";
+import type { Story } from "../../model/ballot";
+import type { usePostFormat } from "../../hooks/usePostFormat";
+import { focusEditor } from "../../hooks/focus";
+import { foldFor } from "../noteStyle";
+import { WritingLimit } from "../WritingLimit";
 
 export function PostFields({
   writerId,

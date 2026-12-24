@@ -1,5 +1,6 @@
+import { useSectionLabels } from "../hooks/useSectionLabels";
 import { findBranch } from "../model/institutions";
-import { EditionBrand } from "../edition/brand";
+import { EditionBrand } from "./EditionBrand";
 import { EditionLink } from "./EditionLink";
 import { editionIcon } from "../edition/wordmark";
 import { useEditionIndex } from "../hooks/useEditionLayout";
@@ -70,10 +71,11 @@ export function LoadedEdition({
   useEffect(() => {
     if (panel === "create" && undo) dismissUndo();
   }, [panel, undo, dismissUndo]);
+  const sectionLabels = useSectionLabels();
   const screenTitle = page
     ? pageHeading(page)
     : (edition.community.stories.find((s) => s.groupId === edition.nav.filter)
-        ?.group ?? edition.nav.section);
+        ?.group ?? sectionLabels[edition.nav.section]);
   function governmentTitle() {
     const { mapTarget, office } = edition.nav;
     if (mapTarget === "charter") return t`Group charter`;

@@ -13,10 +13,10 @@ msgstr ""
 "Language-Team: \n"
 "Plural-Forms: \n"
 
-#: src/routes/extra.tsx:106
+#: src/routes/extra.tsx:117
 msgid "Open my groups"
 msgstr "Open my groups"
 
-#: src/routes/extra.tsx:114
+#: src/routes/extra.tsx:125
 msgid "Sign in to Polity"
 msgstr "Sign in to Polity"

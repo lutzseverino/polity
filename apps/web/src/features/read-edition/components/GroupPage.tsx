@@ -228,7 +228,7 @@ export function GroupPage({ edition }: { edition: GroupEdition }) {
               <OfficeHolders {...contextProps} />
             ) : (
               charter && (
-                <AppText variant="editionLead" as="p">
+                <AppText variant="editionLead" className="group-purpose" as="p">
                   {charter.purpose}
                 </AppText>
               )

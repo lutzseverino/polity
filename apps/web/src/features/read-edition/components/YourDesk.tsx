@@ -6,7 +6,7 @@ import { useId, type ReactElement, type ReactNode } from "react";
 
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import type { Edition } from "../hooks/useEdition";
 import { RelativeTime } from "./RelativeTime";
 import { EditionLink, type ItemLink as DeskLink } from "./EditionLink";

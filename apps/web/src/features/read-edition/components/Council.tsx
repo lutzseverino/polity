@@ -171,7 +171,11 @@ export function Council({
           }
         >
           <div className="seat-browse">
-            <AppText as="small" variant="editionKicker">
+            <AppText
+              as="small"
+              variant="editionKicker"
+              className="group-kicker"
+            >
               {institution.name} ·{" "}
               {institution.kind === "council" ? (
                 <Trans>
@@ -233,7 +237,11 @@ export function Council({
                 anchorId={`office-business-${officeId(office)}`}
               >
                 <span>
-                  <AppText as="small" variant="editionKicker">
+                  <AppText
+                    as="small"
+                    variant="editionKicker"
+                    className="group-kicker"
+                  >
                     <Trans>Motion № {motion.id}</Trans> ·{" "}
                     {status[motion.status]}
                   </AppText>

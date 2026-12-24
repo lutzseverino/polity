@@ -145,7 +145,9 @@ export function Assembly({
           </Trans>
         )}
       </AppText>
-      <AppText variant="editionCaption">{standing}</AppText>
+      <AppText variant="editionCaption" className="group-note">
+        {standing}
+      </AppText>
       <AppText as="h4" className="council-business" variant="edition">
         {citizens ? <Trans>Citizen votes</Trans> : <Trans>Member votes</Trans>}
       </AppText>

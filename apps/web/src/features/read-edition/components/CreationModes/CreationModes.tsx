@@ -3,7 +3,7 @@ import { Feather, FilePenLine } from "lucide-react";
 import type { ReactNode } from "react";
 import { AppButton } from "@/components/app/AppButton";
 
-export type WritingMode = "motion" | "post";
+type WritingMode = "motion" | "post";
 
 export function CreationModes({
   mode,

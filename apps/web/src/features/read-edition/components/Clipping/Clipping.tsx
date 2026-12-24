@@ -1,9 +1,10 @@
+import { AppText } from "@/components/app/AppText";
 import { useEffect, useRef, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Download } from "lucide-react";
 import { AppButton } from "@/components/app/AppButton";
-import { Seal } from "../edition/brand";
-import { renderClipping } from "./print";
+import { Seal } from "../Seal";
+import { renderClipping } from "../print";
 
 // A clipping accepts only public fields. The member roll belongs to the decision.
 type ClippingProps = Readonly<{
@@ -131,11 +132,11 @@ function ClippingPreview({
         <Download />
         <Trans>Save clipping as PNG</Trans>
       </AppButton>
-      <small role="status">
+      <AppText as="small" variant="edition" role="status">
         {png === null
           ? t`Image unavailable. You can still copy the result below.`
           : notice}
-      </small>
+      </AppText>
     </>
   );
 }

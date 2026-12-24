@@ -1,3 +1,4 @@
+import { AppText } from "@/components/app/AppText";
 import { useStickyIndex } from "../hooks/useNavigationHeight";
 import { useSectionLabels } from "../hooks/useSectionLabels";
 import { Trans, useLingui } from "@lingui/react/macro";
@@ -10,7 +11,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { AppButton } from "@/components/app/AppButton";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import { EditionLink } from "./EditionLink";
 import type { Edition } from "../hooks/useEdition";
 import { pendingBallots } from "../model/ballot";
@@ -80,7 +81,9 @@ export function EditionIndex({ edition }: { edition: IndexProps }) {
         ))}
       </div>
       <div>
-        <h2>{groups.length ? t`My groups` : t`Discover groups`}</h2>
+        <AppText as="h2" variant="edition">
+          {groups.length ? t`My groups` : t`Discover groups`}
+        </AppText>
         {featured.map(({ id, name }) => {
           const pending = due.find((s) => s.groupId === id);
           return (

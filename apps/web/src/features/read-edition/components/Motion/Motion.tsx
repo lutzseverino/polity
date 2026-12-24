@@ -3,13 +3,13 @@ import { ArrowRight, MessageCircle, Vote } from "lucide-react";
 import type { ReactNode } from "react";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
-import type { Edition } from "../hooks/useEdition";
-import type { Story } from "../model/ballot";
-import { excerpt } from "../model/excerpt";
-import { EditionLink, type LinkNavigation } from "./EditionLink";
-import { ReaderPoll } from "./ReaderPoll";
-import { SaveButton } from "./SaveButton";
-import { Tally } from "./VoteGraphic";
+import type { Edition } from "../../hooks/useEdition";
+import type { Story } from "../../model/ballot";
+import { excerpt } from "../../model/excerpt";
+import { EditionLink, type LinkNavigation } from "../EditionLink";
+import { ReaderPoll } from "../ReaderPoll";
+import { SaveButton } from "../SaveButton";
+import { Tally } from "../VoteGraphic";
 
 type MotionProps = {
   story: Story;

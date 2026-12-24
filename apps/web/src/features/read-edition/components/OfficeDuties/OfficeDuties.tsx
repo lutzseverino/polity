@@ -1,11 +1,11 @@
 import { Trans } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
 import { AppText } from "@/components/app/AppText";
-import type { Story } from "../model/ballot";
-import type { GroupCharter } from "../model/government";
-import { officeId } from "../model/institutions";
-import { EditionLink, type LinkNavigation } from "./EditionLink";
-import { Insignia } from "./Insignia";
+import type { Story } from "../../model/ballot";
+import type { GroupCharter } from "../../model/government";
+import { officeId } from "../../model/institutions";
+import { EditionLink, type LinkNavigation } from "../EditionLink";
+import { Insignia } from "../Insignia";
 
 type Props = { story: Story; charter?: GroupCharter; nav: LinkNavigation };
 

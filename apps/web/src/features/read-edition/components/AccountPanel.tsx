@@ -152,7 +152,7 @@ export function AccountPanel({
         <>
           {accountLink && <div className="account-link">{accountLink}</div>}
           <div className="demo-profiles">
-            <AppText variant="editionKicker" as="h3">
+            <AppText variant="editionKicker" className="group-kicker" as="h3">
               <Trans>Demo profiles</Trans>
             </AppText>
             {Object.keys(profiles)

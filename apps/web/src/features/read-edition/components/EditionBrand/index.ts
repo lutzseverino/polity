@@ -1,0 +1,1 @@
+export { EditionBrand } from "./EditionBrand";

@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Seal } from "../../edition/brand";
+import { Seal } from "../Seal";
 import { defaultFlag, flagColours, type FlagDesign } from "../../model/flag";
 
 const shapes = {

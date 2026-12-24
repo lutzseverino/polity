@@ -8,7 +8,7 @@ import { useMotionLabels } from "./useMotionLabels";
 import { AppButton } from "@/components/app/AppButton";
 import { AppInput } from "@/components/app/AppInput";
 import { AppText } from "@/components/app/AppText";
-import { Seal } from "../edition/brand";
+import { Seal } from "./Seal";
 import type { Edition } from "../hooks/useEdition";
 import {
   searchSuggestion,

@@ -1,3 +1,4 @@
+import { AppText } from "@/components/app/AppText";
 import { useId, useRef, useState } from "react";
 import { Trans } from "@lingui/react/macro";
 import { AppButton } from "@/components/app/AppButton";
@@ -36,12 +37,17 @@ export function Nominations({
     <div className="nominations">
       <div aria-live="polite">
         {candidates.map((entry) => (
-          <p className="nominee" key={entry.candidate}>
+          <AppText
+            as="p"
+            variant="edition"
+            className="nominee"
+            key={entry.candidate}
+          >
             <strong>
               <Trans>Candidate · {entry.candidate}</Trans>
             </strong>{" "}
             {entry.statement}
-          </p>
+          </AppText>
         ))}
       </div>
       {viewer &&
@@ -88,13 +94,13 @@ export function Nominations({
               onChange={(event) => nomination.revise(event.target.value)}
               aria-describedby={id + "-notice"}
             />
-            <p id={id + "-notice"}>
+            <AppText as="p" variant="edition" id={id + "-notice"}>
               <Trans>
                 Drafts stay private. Filing adds your name and statement to the
                 candidate list in this demo until you withdraw or reload.
               </Trans>{" "}
               {text.length} / 280
-            </p>
+            </AppText>
             <div className="filing-actions">
               <AppButton
                 type="submit"
@@ -128,7 +134,12 @@ export function Nominations({
           </form>
         ) : (
           <div className="nomination-confirm">
-            <p tabIndex={-1} ref={focusStatement}>
+            <AppText
+              as="p"
+              variant="edition"
+              tabIndex={-1}
+              ref={focusStatement}
+            >
               {mode === "withdraw" ? (
                 <Trans>
                   Remove your name from the candidate list and discard any
@@ -139,7 +150,7 @@ export function Nominations({
                   Discard your private draft? Filed statements stay public.
                 </Trans>
               )}
-            </p>
+            </AppText>
             <div className="filing-actions">
               <AppButton type="button" onClick={() => setMode("edit")}>
                 <Trans>Keep editing</Trans>

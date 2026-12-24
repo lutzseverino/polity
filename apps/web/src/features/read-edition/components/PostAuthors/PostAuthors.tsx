@@ -5,7 +5,7 @@ import { AppText } from "@/components/app/AppText";
 import type { Byline as Writer } from "../../model/posts";
 import type { Story } from "../../model/ballot";
 import type { EditionData } from "../../model/community";
-import { Seal } from "../../edition/brand";
+import { Seal } from "../Seal";
 import { officeId } from "../../model/institutions";
 import { Insignia } from "../Insignia";
 import { FollowButton } from "../FollowButton";

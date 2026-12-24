@@ -148,25 +148,25 @@ export function EditionDialog({
       return (
         <>
           <dl className="draft-comparison">
-            <dt>
+            <AppText as="dt" variant="edition">
               <Trans>Your draft</Trans>
-            </dt>
-            <dd>
+            </AppText>
+            <AppText as="dd" variant="edition">
               {draft.trim() || edition.reason.trim() || (
                 <Trans>Untitled proposal</Trans>
               )}
-            </dd>
-            <dt>
+            </AppText>
+            <AppText as="dt" variant="edition">
               <Trans>Replace with</Trans>
-            </dt>
-            <dd>
+            </AppText>
+            <AppText as="dd" variant="edition">
               {replacement.draft ||
                 (replacement.group ? (
                   <Trans>A blank rule for {replacement.group}</Trans>
                 ) : (
                   <Trans>A blank rule</Trans>
                 ))}
-            </dd>
+            </AppText>
           </dl>
           <ConfirmationActions
             keep={{

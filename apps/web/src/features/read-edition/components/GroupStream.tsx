@@ -123,7 +123,7 @@ export function GroupStream({
               {featured.map((story, i) => proceeding(story, i === 0))}
             </ul>
           ) : (
-            <AppText variant="editionCaption">
+            <AppText variant="editionCaption" className="group-note">
               <Trans>No motions are open for voting.</Trans>
             </AppText>
           )}
@@ -162,12 +162,12 @@ export function GroupStream({
             )}
           </AppText>
           {!section && !open.length && (
-            <AppText variant="editionCaption">
+            <AppText variant="editionCaption" className="group-note">
               <Trans>No motions are open for voting.</Trans>
             </AppText>
           )}
           {!dispatches.length && (
-            <AppText variant="editionCaption">
+            <AppText variant="editionCaption" className="group-note">
               <Trans>Decisions will appear here as votes close.</Trans>
             </AppText>
           )}
@@ -181,7 +181,7 @@ export function GroupStream({
             />
           ) : (
             dispatches.length > batchSize && (
-              <AppText variant="editionCaption">
+              <AppText variant="editionCaption" className="group-note">
                 <Trans>You’ve reached the beginning of the record.</Trans>
               </AppText>
             )

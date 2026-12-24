@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { AppInput } from "@/components/app/AppInput";
-import type { WritingCount } from "../model/writing";
-import { WritingLimit } from "./WritingLimit";
+import type { WritingCount } from "../../model/writing";
+import { WritingLimit } from "../WritingLimit";
 
 // Public names stay editable in full until the writer confirms them.
 export function NameField({

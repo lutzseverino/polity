@@ -1,6 +1,6 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { AppText } from "@/components/app/AppText";
-import type { Election } from "../model/institutions";
+import type { Election } from "../../model/institutions";
 
 function ElectionDate({ day }: { day: string }) {
   const { i18n } = useLingui();

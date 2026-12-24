@@ -42,7 +42,12 @@ export function MembershipRequest({ edition }: { edition: MembershipModel }) {
           </>
         )}
       </AppButton>
-      <AppText id="join-hint" variant="editionCaption" role="status">
+      <AppText
+        id="join-hint"
+        variant="editionCaption"
+        className="group-note"
+        role="status"
+      >
         {requested ? (
           <Trans>Request pending. Each new motion sets who can vote.</Trans>
         ) : (

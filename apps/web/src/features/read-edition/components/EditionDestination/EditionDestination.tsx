@@ -1,23 +1,23 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 
-import { replyTargets } from "../hooks/replyTargets";
+import { replyTargets } from "../../hooks/replyTargets";
 import { AppButton as Button } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 
-import type { Edition } from "../hooks/useEdition";
-import { isMember, isElector } from "../model/ballot";
-import type { Page } from "../model/navigation";
-import { PostEditor } from "./PostEditor";
-import { PostPage } from "./PostPage";
-import { DecisionPage } from "./DecisionPage";
-import { GroupDirectory } from "./GroupDirectory";
-import { GroupPage } from "./GroupPage";
-import { useHeadings } from "./headings";
-import { MotionEntry, MotionSheet } from "./MotionSheet";
-import { MotionComposer } from "./MotionComposer";
-import { StoryPage } from "./MotionPages";
-import { ProposalSteps } from "./ProposalSteps";
-import { YourDesk } from "./YourDesk";
+import type { Edition } from "../../hooks/useEdition";
+import { isMember, isElector } from "../../model/ballot";
+import type { Page } from "../../model/navigation";
+import { PostEditor } from "../PostEditor";
+import { PostPage } from "../PostPage";
+import { DecisionPage } from "../DecisionPage";
+import { GroupDirectory } from "../GroupDirectory";
+import { GroupPage } from "../GroupPage";
+import { useHeadings } from "../headings";
+import { MotionEntry, MotionSheet } from "../MotionSheet";
+import { MotionComposer } from "../MotionComposer";
+import { StoryPage } from "../MotionPages";
+import { ProposalSteps } from "../ProposalSteps";
+import { YourDesk } from "../YourDesk";
 
 export function EditionDestination({
   edition,
