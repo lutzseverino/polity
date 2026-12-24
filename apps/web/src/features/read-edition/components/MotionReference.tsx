@@ -29,8 +29,14 @@ export function MotionReference({
     requestAnimationFrame(() => {
       const button = trigger.current;
       if (!button) return;
-      button.focus();
       const dialog = button.closest('[role="dialog"]');
+      // Keep focus if the writer already moved to another control.
+      if (
+        document.activeElement !== document.body &&
+        document.activeElement !== dialog
+      )
+        return;
+      button.focus();
       if (dialog)
         requestAnimationFrame(() => {
           if (document.activeElement === dialog) button.focus();

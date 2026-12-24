@@ -481,8 +481,13 @@ it("keeps a public group post in its feed without requiring a motion link", asyn
   expect(
     screen.queryByRole("button", { name: /Lisbon NO FLAKING.*Motion №/ }),
   ).toBeNull();
-  await user.click(button("Back to draft"));
-  await user.type(field("Your post"), " My treat.");
+  // Return to the text before the picker's focus recovery frame runs.
+  fireEvent.click(button("Back to draft"));
+  const editor = field("Your post");
+  editor.focus();
+  await new Promise<void>((resolve) => requestAnimationFrame(() => resolve()));
+  expect(editor).toHaveFocus();
+  await user.keyboard(" My treat.");
   await user.click(button("Save changes"));
   await user.click(screen.getByRole("link", { name: "Posted in Flat 6" }));
   expect(

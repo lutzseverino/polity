@@ -32,7 +32,7 @@ msgid "{0, plural, =0 {Be the first to reply} one {# public reply} other {# publ
 msgstr "{0, plural, =0 {Be the first to reply} one {# public reply} other {# public replies}}"
 
 #. placeholder {0}: matches.length
-#: src/features/read-edition/components/MotionReference.tsx:165
+#: src/features/read-edition/components/MotionReference.tsx:171
 msgid "{0, plural, =0 {No matches. Try another title or number.} one {1 motion} other {# motions}}"
 msgstr "{0, plural, =0 {No matches. Try another title or number.} one {1 motion} other {# motions}}"
 
@@ -407,11 +407,11 @@ msgstr "Ask to join"
 msgid "Ask to join {group}"
 msgstr "Ask to join {group}"
 
-#: src/features/read-edition/components/MotionReference.tsx:119
+#: src/features/read-edition/components/MotionReference.tsx:125
 msgid "Attach a motion or result"
 msgstr "Attach a motion or result"
 
-#: src/features/read-edition/components/MotionReference.tsx:75
+#: src/features/read-edition/components/MotionReference.tsx:81
 msgid "Attach motion"
 msgstr "Attach motion"
 
@@ -450,7 +450,7 @@ msgstr "Back"
 msgid "Back to {0}"
 msgstr "Back to {0}"
 
-#: src/features/read-edition/components/MotionReference.tsx:148
+#: src/features/read-edition/components/MotionReference.tsx:154
 msgid "Back to draft"
 msgstr "Back to draft"
 
@@ -560,7 +560,7 @@ msgid "Cast your vote"
 msgstr "Cast your vote"
 
 #. placeholder {0}: selected?.title ?? ""
-#: src/features/read-edition/components/MotionReference.tsx:62
+#: src/features/read-edition/components/MotionReference.tsx:68
 msgid "Change attachment № {linked} · {0}"
 msgstr "Change attachment № {linked} · {0}"
 
@@ -1474,7 +1474,7 @@ msgstr "Motion rejected"
 msgid "Motion to adopt a rule"
 msgstr "Motion to adopt a rule"
 
-#: src/features/read-edition/components/MotionReference.tsx:71
+#: src/features/read-edition/components/MotionReference.tsx:77
 msgid "Motion unavailable"
 msgstr "Motion unavailable"
 
@@ -2044,7 +2044,7 @@ msgstr "Rejected"
 msgid "Release to refresh"
 msgstr "Release to refresh"
 
-#: src/features/read-edition/components/MotionReference.tsx:82
+#: src/features/read-edition/components/MotionReference.tsx:88
 msgid "Remove attachment"
 msgstr "Remove attachment"
 
@@ -2249,7 +2249,7 @@ msgstr "Search for “{suggestion}” instead"
 msgid "Search groups"
 msgstr "Search groups"
 
-#: src/features/read-edition/components/MotionReference.tsx:155
+#: src/features/read-edition/components/MotionReference.tsx:161
 msgid "Search motions and results"
 msgstr "Search motions and results"
 
@@ -2600,7 +2600,7 @@ msgstr "This rule would…"
 msgid "Tie"
 msgstr "Tie"
 
-#: src/features/read-edition/components/MotionReference.tsx:156
+#: src/features/read-edition/components/MotionReference.tsx:162
 msgid "Title, group or motion number"
 msgstr "Title, group or motion number"
 
