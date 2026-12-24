@@ -1,0 +1,4 @@
+{
+  "version": 1,
+  "checks": ["PR metadata", "CI / Required", "PR Policy / Validate"]
+}
