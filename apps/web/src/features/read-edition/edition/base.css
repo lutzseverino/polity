@@ -37,15 +37,6 @@ html[data-read-edition] {
     background: var(--accent);
     color: var(--paper);
   }
-  /* Leave explicit AppText roles in control of their own type. */
-  :is(.paper, .s-dialog) small:not(:where(.edition-typeset)) {
-    display: block;
-    font: 470 0.8125rem/1.45 var(--sans);
-    color: var(--sub);
-    letter-spacing: 0;
-  }
-  .paper h2:not(:where(.edition-typeset)),
-  .paper .expanded-lead h1,
   .s-dialog [data-slot="dialog-title"] {
     font: 830 2.625rem/1.01 var(--display);
     text-transform: uppercase;
@@ -67,7 +58,7 @@ html[data-read-edition] {
     .paper {
       --byline-gap: var(--space-2);
     }
-    .paper :is(h2, .expanded-lead h1):not(:where(.edition-typeset)) {
+    .paper [data-slot="dialog-title"] {
       font-size: 2.1875rem;
     }
   }

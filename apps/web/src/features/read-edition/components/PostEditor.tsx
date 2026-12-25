@@ -62,7 +62,7 @@ export function PostEditor({
           if (ready) onPublish(group);
         }}
       >
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionSection">
           <Trans>Write a post</Trans>
         </AppText>
         <AppText as="p" variant="edition" className="sr-only">
@@ -106,7 +106,7 @@ export function PostEditor({
             ))}
           </AppNativeSelect>
           {linked !== undefined && (
-            <AppText as="small" variant="edition" id={id + "-attachment"}>
+            <AppText as="small" variant="editionNote" id={id + "-attachment"}>
               {attachment
                 ? t`Remove the motion to choose another group.`
                 : t`Remove the unavailable motion to publish.`}

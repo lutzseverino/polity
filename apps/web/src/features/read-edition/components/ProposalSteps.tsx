@@ -206,7 +206,7 @@ export function ProposalSteps({
                   <Users aria-hidden="true" />
                   <span>
                     <Trans>Citizens</Trans>
-                    <AppText as="small" variant="edition">
+                    <AppText as="small" variant="editionNote">
                       <Trans>
                         {i18n.number(existingGroup.population)} citizens
                       </Trans>
@@ -224,7 +224,7 @@ export function ProposalSteps({
                   <Landmark aria-hidden="true" />
                   <span>
                     {existingGroup.petition.name}
-                    <AppText as="small" variant="edition">
+                    <AppText as="small" variant="editionNote">
                       <Trans>
                         {i18n.number(existingGroup.petition.seats)} councillors
                       </Trans>
@@ -283,13 +283,13 @@ export function ProposalSteps({
                   <Trans>That group name is taken. Pick another.</Trans>
                 </AppText>
               ) : council ? (
-                <AppText as="small" variant="edition" role="status">
+                <AppText as="small" variant="editionNote" role="status">
                   {existingGroup?.petition?.holdsSeat
                     ? t`You hold a council seat. You can vote on your own motion.`
                     : t`Any member can petition the council. Only councillors vote. You can join the discussion.`}
                 </AppText>
               ) : (
-                <AppText as="small" variant="edition">
+                <AppText as="small" variant="editionNote">
                   {existingGroup
                     ? existingGroup.citizenVote
                       ? t`This motion goes to eligible citizens of ${existingGroup.name}.`
@@ -306,7 +306,7 @@ export function ProposalSteps({
                   ) : null}
                 </AppText>
               )}
-              <AppText as="small" variant="edition">
+              <AppText as="small" variant="editionNote">
                 <Trans>
                   Voting ends after two days or when everyone votes. The motion
                   passes if there are more ayes than nays.
@@ -367,7 +367,7 @@ export function ProposalSteps({
               {count ? t`See chat result` : t`How did they vote?`}
               <ArrowRight />
             </Button>
-            <AppText as="small" variant="edition">
+            <AppText as="small" variant="editionNote">
               <Trans>
                 Paste it in your chat, then come back here to count the replies.
                 Reloading clears the poll.

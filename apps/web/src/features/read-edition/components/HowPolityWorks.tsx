@@ -5,8 +5,8 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 import type { Side } from "../model/ballot";
-import { BallotMark } from "./ReaderPoll";
-import { CitizenBallot } from "./VoteGraphic";
+import { BallotMark } from "./BallotMark";
+import { CitizenBallot } from "./CitizenBallot";
 
 type Props = {
   onWrite: () => void;

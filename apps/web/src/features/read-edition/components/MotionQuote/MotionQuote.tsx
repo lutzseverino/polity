@@ -1,4 +1,4 @@
-import { MotionFolio } from "../Letterhead";
+import { MotionFolio } from "../MotionFolio";
 import { Trans } from "@lingui/react/macro";
 import { Seal } from "../Seal";
 import type { Story } from "../../model/ballot";

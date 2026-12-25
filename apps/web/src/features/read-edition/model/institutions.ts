@@ -109,8 +109,8 @@ export function findBranch(
 
 export type Election = {
   id: string;
-  nominationsOpen: boolean;
-  nominationsCloseOn: string;
+  candidaciesOpen: boolean;
+  candidaciesCloseOn: string;
   voteOn: string;
   eligibility: string;
   nextStep: {

@@ -132,7 +132,7 @@ export function GroupCredit({
           <b>{m.group}</b>
         </EditionLink>
         {suggestion ? (
-          <AppText as="small" variant="edition">
+          <AppText as="small" variant="editionNote">
             {m.title}
           </AppText>
         ) : (

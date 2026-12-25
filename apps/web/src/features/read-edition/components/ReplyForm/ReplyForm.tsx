@@ -67,7 +67,7 @@ export function ReplyForm(props: ReplyFormProps) {
           )}
         </label>
         {!editing && (
-          <AppText as="small" variant="edition" id={id + "-audience"}>
+          <AppText as="small" variant="editionNote" id={id + "-audience"}>
             <Trans>Public in this demo.</Trans>
           </AppText>
         )}

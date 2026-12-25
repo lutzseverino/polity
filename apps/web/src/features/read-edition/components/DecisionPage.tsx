@@ -8,7 +8,7 @@ import { ArrowRight, Feather, Share2 } from "lucide-react";
 import { AppButton } from "@/components/app/AppButton";
 import { AppText } from "@/components/app/AppText";
 import type { Side, Story } from "../model/ballot";
-import { FiledMotion } from "./MotionSheet";
+import { FiledMotion } from "./FiledMotion";
 import { ReaderPoll } from "./ReaderPoll";
 import { SaveButton } from "./SaveButton";
 
@@ -55,7 +55,7 @@ export function DecisionPage({
             <summary>
               <Trans>Roll call · Members only</Trans>
             </summary>
-            <AppText as="small" variant="edition">
+            <AppText as="small" variant="editionNote">
               <Trans>Individual votes stay out of shared results.</Trans>
             </AppText>
             <ul>
@@ -89,7 +89,7 @@ export function DecisionPage({
               ) : (
                 <Trans>Reply</Trans>
               )}
-              <AppText variant="edition" as="small">
+              <AppText variant="editionNote" as="small">
                 <Plural
                   value={story.replies.length}
                   _0="Be the first to reply"

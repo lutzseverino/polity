@@ -1,1 +1,1 @@
-export { Letterhead, MotionFolio } from "./Letterhead";
+export { Letterhead } from "./Letterhead";

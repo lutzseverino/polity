@@ -59,7 +59,7 @@ function DeskEntry({
         {link.page === "group" && <Seal name={title} mono />}
         <span>
           <b>{title}</b>
-          <AppText as="small" variant="edition">
+          <AppText as="small" variant="editionNote">
             {detail}
           </AppText>
         </span>

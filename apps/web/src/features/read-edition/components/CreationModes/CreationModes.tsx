@@ -1,3 +1,4 @@
+import { AppText } from "@/components/app/AppText";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Feather, FilePenLine } from "lucide-react";
 import type { ReactNode } from "react";
@@ -46,11 +47,11 @@ export function CreationModes({
               </>
             )}
             {draft && (
-              <small>
+              <AppText as="small" variant="editionNote">
                 <span className="sr-only">
                   <Trans>Draft</Trans>
                 </span>
-              </small>
+              </AppText>
             )}
           </AppButton>
         );

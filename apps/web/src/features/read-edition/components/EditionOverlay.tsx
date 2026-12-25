@@ -1,4 +1,4 @@
-import { BallotDeadline } from "./RelativeTime";
+import { BallotDeadline } from "./BallotDeadline";
 import { memo, useEffect, useState, type ReactNode } from "react";
 import { useLingui } from "@lingui/react/macro";
 import type { Edition } from "../hooks/useEdition";

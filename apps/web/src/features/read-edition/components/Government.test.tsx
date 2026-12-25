@@ -4,14 +4,14 @@ import { render } from "@testing-library/react";
 import { userEvent } from "@testing-library/user-event";
 import { useState } from "react";
 import { expect, it, vi } from "vitest";
-import { useNominations } from "../hooks/useNominations";
+import { useOfficeElectionCandidacies } from "../hooks/useOfficeElectionCandidacies";
 import { societyInstitutions } from "../model/demoInstitutions";
 import { assemblyRoll } from "../model/government";
 import { Government, type RegisterNavigation } from "./Government";
 
 function Register() {
   const [councils, setCouncils] = useState<RegisterNavigation["councils"]>({});
-  const nominations = useNominations();
+  const officeElectionCandidacies = useOfficeElectionCandidacies();
   const [council] = societyInstitutions;
   if (council.kind !== "council" || !council.election)
     throw new Error("Missing sample council election");
@@ -23,8 +23,8 @@ function Register() {
         ...council,
         election: {
           ...council.election,
-          nominationsOpen: false,
-          nominationsCloseOn: "2028-04-04",
+          candidaciesOpen: false,
+          candidaciesCloseOn: "2028-04-04",
           voteOn: "2028-04-11",
           nextStep: {
             officer: { role: "Returning officer", holder: "Val" },
@@ -52,7 +52,7 @@ function Register() {
       }}
       councils={councils}
       rememberCouncil={(key, place) => setCouncils({ [key]: place })}
-      nominations={nominations}
+      officeElectionCandidacies={officeElectionCandidacies}
     />
   );
 }

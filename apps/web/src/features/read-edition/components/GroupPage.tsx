@@ -1,4 +1,4 @@
-import { BallotDeadline } from "./RelativeTime";
+import { BallotDeadline } from "./BallotDeadline";
 import { useLayoutEffect, useRef } from "react";
 import { useNavigationHeight } from "../hooks/useNavigationHeight";
 import { useSingleColumn, usePhoneLayout } from "../hooks/useEditionLayout";
@@ -36,7 +36,7 @@ type GroupEdition = Pick<
   | "designFlag"
   | "councils"
   | "rememberCouncil"
-  | "nominations"
+  | "officeElectionCandidacies"
   | "draft"
   | "reason"
   | "destination"
@@ -76,7 +76,7 @@ export function GroupPage({ edition }: { edition: GroupEdition }) {
     community,
     councils,
     rememberCouncil,
-    nominations,
+    officeElectionCandidacies,
     readingDepth,
     rememberDepth,
     write,
@@ -145,7 +145,7 @@ export function GroupPage({ edition }: { edition: GroupEdition }) {
         nav={nav}
         anchorId="next-ballot-subject"
       >
-        <AppText as="small" variant="edition">
+        <AppText as="small" variant="editionNote">
           {pending.length > 1 && (
             <>
               <Trans>Closes first</Trans> ·{" "}
@@ -200,14 +200,14 @@ export function GroupPage({ edition }: { edition: GroupEdition }) {
           </div>
           <AppText
             as="h2"
-            variant="edition"
+            variant="editionSection"
             id="group-heading"
             data-print="headline"
           >
             {story.group}
           </AppText>
           <div className="group-details">
-            <AppText as="small" variant="edition" className="group-status">
+            <AppText as="small" variant="editionNote" className="group-status">
               <span>
                 {member ? (
                   (charter?.standing?.[viewer] ?? t`Member`)
@@ -337,7 +337,9 @@ export function GroupPage({ edition }: { edition: GroupEdition }) {
           pendingMembership={me.requests.includes(story.groupId)}
           stories={business}
           nav={nav}
-          nominations={usesDemoProfiles ? nominations : undefined}
+          officeElectionCandidacies={
+            usesDemoProfiles ? officeElectionCandidacies : undefined
+          }
           petitionLabel={
             !hasDraft
               ? undefined

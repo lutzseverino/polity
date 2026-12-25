@@ -62,7 +62,7 @@ export function GroupDirectory({ edition }: { edition: Edition }) {
           />
         </label>
       </header>
-      <AppText as="small" variant="edition" role="status">
+      <AppText as="small" variant="editionNote" role="status">
         {term ? (
           <Plural
             value={matches.length}
@@ -104,7 +104,7 @@ export function GroupDirectory({ edition }: { edition: Edition }) {
                 <span>
                   <b>{name}</b>
                   {description}
-                  <AppText as="small" variant="edition">
+                  <AppText as="small" variant="editionNote">
                     {population !== undefined && (
                       <>
                         <Plural

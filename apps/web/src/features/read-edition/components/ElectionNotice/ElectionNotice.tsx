@@ -19,8 +19,8 @@ export function ElectionNotice({
   guest?: boolean;
 }) {
   const {
-    nominationsOpen,
-    nominationsCloseOn,
+    candidaciesOpen,
+    candidaciesCloseOn,
     eligibility,
     nextStep: { officer, duty },
     voteOn,
@@ -28,13 +28,13 @@ export function ElectionNotice({
   return (
     <AppText as="span" variant="edition" className="election-notice">
       <b>
-        {nominationsOpen ? (
+        {candidaciesOpen ? (
           <Trans>
-            Nominations open until <ElectionDate day={nominationsCloseOn} />
+            Nominations open until <ElectionDate day={candidaciesCloseOn} />
           </Trans>
         ) : (
           <Trans>
-            Nominations closed on <ElectionDate day={nominationsCloseOn} />
+            Nominations closed on <ElectionDate day={candidaciesCloseOn} />
           </Trans>
         )}
       </b>{" "}

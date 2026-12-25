@@ -4,7 +4,8 @@ import { PenLine } from "lucide-react";
 import { AppButton } from "@/components/app/AppButton";
 import type { Edition } from "../hooks/useEdition";
 import { CreationModes } from "./CreationModes";
-import { Letterhead, MotionFolio } from "./Letterhead";
+import { Letterhead } from "./Letterhead";
+import { MotionFolio } from "./MotionFolio";
 
 export type ComposerModel = Pick<
   Edition,

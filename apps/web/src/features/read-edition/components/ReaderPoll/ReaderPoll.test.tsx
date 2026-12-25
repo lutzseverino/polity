@@ -4,7 +4,8 @@ import { render } from "@testing-library/react";
 import { expect, it } from "vitest";
 
 import { demoMotions } from "../../model/motions";
-import { Tally, Chamber } from "../VoteGraphic";
+import { Chamber } from "../Chamber";
+import { Tally } from "../Tally";
 
 it("shows citizen turnout without implying a council seat for every voter", () => {
   const i18n = setupI18n({ locale: "en", messages: { en: {} } });

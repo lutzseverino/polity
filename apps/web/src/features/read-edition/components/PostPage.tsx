@@ -8,12 +8,9 @@ import { AppText } from "@/components/app/AppText";
 import type { Edition } from "../hooks/useEdition";
 import type { Byline, PersonalPost } from "../model/posts";
 import { EditablePost, type PostActions } from "./EditablePost";
-import {
-  FollowAuthor,
-  WriterDirectory,
-  WriterGroups,
-  type WriterActions,
-} from "./PostAuthors";
+import { FollowAuthor, type WriterActions } from "./FollowAuthor";
+import { WriterDirectory } from "./WriterDirectory";
+import { WriterGroups } from "./WriterGroups";
 import type { LinkNavigation } from "./EditionLink";
 import { Avatar } from "./Avatar";
 import { Discussion } from "./Discussion";
@@ -151,14 +148,14 @@ export function PostPage({
         {byline && <Avatar name={byline.author} />}
         <div className={mobile && !byline ? "backchat-mast" : undefined}>
           {byline && (
-            <AppText as="small" className="backchat-kind" variant="edition">
+            <AppText as="small" className="backchat-kind" variant="editionNote">
               <Trans>Byline</Trans>
             </AppText>
           )}
           <div className="backchat-mast">
             <AppText
               as="h2"
-              variant="edition"
+              variant="editionSection"
               id="backchat-heading"
               tabIndex={-1}
             >

@@ -3,7 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { AppText } from "@/components/app/AppText";
 import { type Story, isElector } from "../../model/ballot";
 import { EditionLink, type LinkNavigation } from "../EditionLink";
-import { BallotDeadline } from "../RelativeTime";
+import { BallotDeadline } from "../BallotDeadline";
 import { useMotionLabels } from "../useMotionLabels";
 
 export type BusinessLinksProps = {
@@ -27,7 +27,7 @@ export function BusinessLinks({ nav, stories, viewer }: BusinessLinksProps) {
         className="institution-motion"
       >
         <span>
-          <AppText as="small" variant="edition">
+          <AppText as="small" variant="editionNote">
             <Trans>Motion № {story.id}</Trans> · {status[story.status]}
             {open && (story.closesAt !== undefined || story.closes) && (
               <>

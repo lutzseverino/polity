@@ -86,7 +86,7 @@ export function SearchPanel({ edition }: { edition: SearchPanelModel }) {
         }}
         onChange={(event) => updateSearch({ query: event.target.value })}
       />
-      <AppText as="small" variant="edition" role="status">
+      <AppText as="small" variant="editionNote" role="status">
         <Plural
           value={results.length}
           _0="No matches"
@@ -164,7 +164,7 @@ function SearchResults({
                 ))}
               {result.page === "author" && <Feather aria-hidden="true" />}
               <span>
-                <AppText as="small" variant="edition">
+                <AppText as="small" variant="editionNote">
                   <ResultLabel result={result} />
                   {(result.page === "story" || result.page === "decision") &&
                     ` · № ${result.id}`}

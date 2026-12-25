@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react/macro";
-import type { Story } from "../../model/ballot";
 import { smallNib } from "../../edition/wordmark";
 
 // Used on the letter itself, both before and after publication.
@@ -26,27 +25,6 @@ export function Letterhead() {
           />
         ))}
       </svg>
-    </span>
-  );
-}
-
-export function MotionFolio({ story }: { story?: Story }) {
-  return (
-    <span className="paper-header decision-folio">
-      <span>
-        {story ? (
-          story.status === "Open" ? (
-            <Trans>Open vote</Trans>
-          ) : (
-            <Trans>On the record</Trans>
-          )
-        ) : (
-          <Trans>Private draft</Trans>
-        )}
-      </span>
-      <span>
-        {story ? <Trans>Motion № {story.id}</Trans> : <Trans>Unfiled</Trans>}
-      </span>
     </span>
   );
 }

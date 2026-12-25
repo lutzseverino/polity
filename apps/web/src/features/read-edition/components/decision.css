@@ -48,7 +48,7 @@
 .register-foot,
 .register-tally span {
   font: 600 0.8125rem/1.35 var(--typed);
-  color: #524a3c;
+  color: var(--print-sub);
   letter-spacing: 0.045em;
   text-transform: uppercase;
 }
@@ -493,7 +493,7 @@
   top: var(--space-6);
   right: var(--space-8);
   background: transparent;
-  color: #524a3c;
+  color: var(--print-sub);
   border: 0;
 }
 .paper.s-dialog.filing button.absolute:is(:hover, :focus-visible) {

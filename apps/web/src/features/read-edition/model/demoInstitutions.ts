@@ -28,8 +28,8 @@ export const societyInstitutions: readonly Institution[] = [
     office: "Council",
     election: {
       id: "spring",
-      nominationsOpen: true,
-      nominationsCloseOn: `${spring}-03-15`,
+      candidaciesOpen: true,
+      candidaciesCloseOn: `${spring}-03-15`,
       voteOn: `${spring}-03-22`,
       eligibility:
         "Any citizen can stand and vote. This demo covers nominations only.",

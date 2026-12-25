@@ -14,4 +14,6 @@
   --display: "Big Shoulders Display Variable", Impact, sans-serif;
   --serif: Newsreader, Georgia, serif;
   --sans: "Geist Variable", sans-serif;
+  --typed: "Courier New", Courier, monospace;
+  --print-sub: #524a3c;
 }

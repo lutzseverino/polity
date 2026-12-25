@@ -8,6 +8,11 @@
   letter-spacing: -0.02em;
   text-transform: uppercase;
 }
+@media (max-width: 767px) {
+  .paper .backchat-form h2 {
+    font-size: 2.1875rem;
+  }
+}
 .backchat-publish {
   display: flex;
   align-items: center;

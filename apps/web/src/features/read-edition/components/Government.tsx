@@ -9,7 +9,7 @@ import { AppText } from "@/components/app/AppText";
 import type { Story } from "../model/ballot";
 import type { assemblyRoll, GroupCharter } from "../model/government";
 import { ElectionNotice } from "./ElectionNotice";
-import { Nominations } from "./Nominations";
+import { OfficeElectionCandidacies } from "./OfficeElectionCandidacies";
 import { PowerMap } from "./PowerMap";
 import { officeId, findBranch } from "../model/institutions";
 import { EditionLink, type LinkNavigation } from "./EditionLink";
@@ -22,7 +22,7 @@ export type RegisterNavigation = Pick<
 > & {
   office?: string;
   officeVisit?: number;
-  nominations?: Edition["nominations"];
+  officeElectionCandidacies?: Edition["officeElectionCandidacies"];
 };
 type Business = {
   nav: LinkNavigation & Pick<Edition["nav"], "mapTarget">;
@@ -44,7 +44,7 @@ export function Government({
   officeVisit,
   onPetition,
   petitionLabel,
-  nominations,
+  officeElectionCandidacies,
   councils,
   rememberCouncil,
 }: RegisterNavigation &
@@ -163,18 +163,20 @@ export function Government({
                 {body.kind === "council" && body.election && (
                   <ElectionNotice election={body.election} guest={!member} />
                 )}
-                {nominations && body.kind === "council" && body.election && (
-                  <Nominations
-                    key={viewer}
-                    register={nominations}
-                    groupId={groupId}
-                    election={body.election}
-                    viewer={member ? viewer : ""}
-                    incumbent={body.offices.some(
-                      ({ holder }) => holder === viewer,
-                    )}
-                  />
-                )}
+                {officeElectionCandidacies &&
+                  body.kind === "council" &&
+                  body.election && (
+                    <OfficeElectionCandidacies
+                      key={viewer}
+                      register={officeElectionCandidacies}
+                      groupId={groupId}
+                      election={body.election}
+                      viewer={member ? viewer : ""}
+                      incumbent={body.offices.some(
+                        ({ holder }) => holder === viewer,
+                      )}
+                    />
+                  )}
                 <Council
                   institution={body}
                   target={office}

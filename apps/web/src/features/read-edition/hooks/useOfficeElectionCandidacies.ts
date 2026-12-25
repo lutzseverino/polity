@@ -9,7 +9,7 @@ type Entry = {
   statement: string;
 };
 
-export function useNominations() {
+export function useOfficeElectionCandidacies() {
   const [entries, setEntries] = useState<Entry[]>([]);
   const [drafts, setDrafts] = useState<Entry[]>([]);
 

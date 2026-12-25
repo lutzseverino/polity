@@ -1,1 +1,1 @@
-export { BallotMark, ReaderPoll } from "./ReaderPoll";
+export { ReaderPoll } from "./ReaderPoll";

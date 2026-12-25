@@ -1,4 +1,4 @@
-import { BallotDeadline } from "./RelativeTime";
+import { BallotDeadline } from "./BallotDeadline";
 import { useMotionLabels } from "./useMotionLabels";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { ArrowRight } from "lucide-react";
@@ -11,8 +11,8 @@ import type { Edition } from "../hooks/useEdition";
 import { isCastingVote, pendingBallots, type Side } from "../model/ballot";
 import { Clipping } from "./Clipping";
 import { CopyBlock } from "./CopyBlock";
-import { Tally } from "./VoteGraphic";
-import { BallotMark } from "./ReaderPoll";
+import { Tally } from "./Tally";
+import { BallotMark } from "./BallotMark";
 
 import "./ballot.css";
 
@@ -96,7 +96,7 @@ export function BallotPanel({
           <div className="ballot-folio">
             <Seal name={group} mono />
             <b>{group}</b>
-            <AppText as="small" variant="edition">
+            <AppText as="small" variant="editionNote">
               <Trans>Motion № {current.id}</Trans>
             </AppText>
           </div>

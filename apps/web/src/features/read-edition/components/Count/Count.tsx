@@ -62,7 +62,7 @@ export function Count({
         ))}
       </div>
       {message && (
-        <AppText as="small" variant="edition" role="alert" id={hint}>
+        <AppText as="small" variant="editionNote" role="alert" id={hint}>
           {message}
         </AppText>
       )}

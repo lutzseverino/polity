@@ -1,5 +1,5 @@
 import { ConfirmationActions } from "./ConfirmationActions";
-import { FiledMotion } from "./MotionSheet";
+import { FiledMotion } from "./FiledMotion";
 import { FlagEditor } from "./FlagEditor";
 import { CreateSheet } from "./CreateSheet";
 import { Trans, useLingui } from "@lingui/react/macro";

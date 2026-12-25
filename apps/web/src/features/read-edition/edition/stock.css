@@ -1,6 +1,5 @@
 /* A static print surface. Keep controls, the web page and the reading face independent. */
 [data-edition="extra"] {
-  --typed: "Courier New", Courier, monospace;
   --ruling: #4b473ccb;
   --fibres: url("./stock.svg");
   --grain:

@@ -81,7 +81,7 @@ export function EditionIndex({ edition }: { edition: IndexProps }) {
         ))}
       </div>
       <div>
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionSection">
           {groups.length ? t`My groups` : t`Discover groups`}
         </AppText>
         {featured.map(({ id, name }) => {

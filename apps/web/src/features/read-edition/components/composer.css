@@ -39,7 +39,7 @@
   font: 600 0.8125rem/1.35 var(--typed);
   text-transform: uppercase;
   letter-spacing: 0.045em;
-  color: #524a3c;
+  color: var(--print-sub);
   margin-bottom: var(--space-2);
 }
 .motion-label label {

@@ -8,12 +8,9 @@ import { AppText } from "@/components/app/AppText";
 import type { PersonalPost } from "../../model/posts";
 import type { Story } from "../../model/ballot";
 import { excerpt } from "../../model/excerpt";
-import {
-  Byline,
-  FollowAuthor,
-  PostingGroup,
-  type WriterActions,
-} from "../PostAuthors";
+import { Byline } from "../Byline";
+import { FollowAuthor, type WriterActions } from "../FollowAuthor";
+import { PostingGroup } from "../PostingGroup";
 import { EditionLink, type LinkNavigation } from "../EditionLink";
 import { Letterhead } from "../Letterhead";
 import { ReactionSticker } from "../ReactionSticker";
@@ -84,7 +81,7 @@ export function Post({
       {!detail && !title && (
         <AppText
           as={view === "group" ? "h4" : "h2"}
-          variant="edition"
+          variant={view === "group" ? "edition" : "editionSection"}
           className="sr-only"
         >
           {t`Post by ${author}`} · {excerpt(post.body, 72)}
@@ -111,7 +108,7 @@ export function Post({
             <div className="group-preview" data-preview="article">
               <AppText
                 as={view === "group" ? "h4" : "h2"}
-                variant="edition"
+                variant={view === "group" ? "edition" : "editionSection"}
                 className="backchat-title"
               >
                 <EditionLink
@@ -158,7 +155,7 @@ function PostMetadata({
           <FollowAuthor byline={post} {...writer} />
         </div>
       )}
-      <AppText as="small" variant="edition">
+      <AppText as="small" variant="editionNote">
         <RelativeTime createdAt={post.createdAt} /> ·{" "}
         {post.title.trim() ? t`Article` : t`Post`}
       </AppText>

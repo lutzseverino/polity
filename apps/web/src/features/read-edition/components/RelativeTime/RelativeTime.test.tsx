@@ -5,7 +5,8 @@ import { afterEach, expect, it, vi } from "vitest";
 import { nextPost } from "../../model/posts";
 import { demoEdition } from "../../model/demoEdition";
 import { openMotion, startProposal } from "../../model/proposal";
-import { BallotDeadline, RelativeTime } from "../RelativeTime";
+import { BallotDeadline } from "../BallotDeadline";
+import { RelativeTime } from "../RelativeTime";
 
 const i18n = setupI18n({ locale: "en", messages: { en: {} } });
 

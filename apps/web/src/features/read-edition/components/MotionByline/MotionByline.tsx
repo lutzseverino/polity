@@ -19,7 +19,7 @@ export function MotionByline({
   const number = <Trans>Motion № {story.id}</Trans>;
   const label = t`Official motion № ${story.id}`;
   return (
-    <AppText as="small" variant="edition" className="motion-byline">
+    <AppText as="small" variant="editionNote" className="motion-byline">
       <Avatar name={story.author} />
       {story.author} · <RelativeTime createdAt={story.createdAt} /> ·{" "}
       {story.status === "Open" ? (

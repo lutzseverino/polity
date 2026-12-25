@@ -181,7 +181,7 @@ function FeedContents({
         )}
         {!entries.length && (
           <div className="empty">
-            <AppText as="h2" variant="edition">
+            <AppText as="h2" variant="editionSection">
               <EmptyMessage section={section} />
             </AppText>
             {section === "Following" && stories.length > 0 && (

@@ -1,1 +1,1 @@
-export { BallotDeadline, RelativeTime } from "./RelativeTime";
+export { RelativeTime } from "./RelativeTime";

@@ -1,3 +1,15 @@
+import type { Motion } from "./motions";
+
+export type SeatCounts = Pick<Motion, "seats" | "yes" | "no">;
+
+export function seatVote(m: SeatCounts, index: number) {
+  return index < m.yes ? "aye" : index >= m.seats - m.no ? "nay" : "uncast";
+}
+
+// Small direct votes show ballot papers. For larger electorates show the
+// exact proportion of every group in one strip, including pending ballots.
+export const paperLimit = 12;
+
 // Allocate seats in proportion to arc length. Ballots and the public
 // register share the geometry, never a link between a vote and a person.
 export function chamberLayout(total: number) {

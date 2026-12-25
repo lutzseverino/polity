@@ -9,7 +9,8 @@ import { AppTextarea } from "@/components/app/AppTextarea";
 import { measureProposal, type ProposalField } from "../model/proposal";
 import { useMotionViewport } from "../hooks/useWritingViewport";
 import { WritingLimit } from "./WritingLimit";
-import { MotionEntry, MotionSheet } from "./MotionSheet";
+import { MotionEntry } from "./MotionEntry";
+import { MotionSheet } from "./MotionSheet";
 
 type MotionComposerProps = Readonly<{
   draft: string;
@@ -63,7 +64,7 @@ export function MotionComposer({
   return (
     <div ref={desk} className="motion-desk">
       <div className="motion-intro">
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionSection">
           {choosing ? (
             <Trans>Review your motion</Trans>
           ) : (

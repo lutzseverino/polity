@@ -5,7 +5,7 @@ import { memo, useLayoutEffect, useMemo, useRef } from "react";
 import type { Edition } from "../hooks/useEdition";
 import type { homeFeed } from "../model/homeFeed";
 import { Post } from "./Post";
-import type { WriterActions } from "./PostAuthors";
+import type { WriterActions } from "./FollowAuthor";
 import { FeedMotion, type FeedMotionModel } from "./FeedMotion";
 
 type FeedModel = FeedMotionModel & {

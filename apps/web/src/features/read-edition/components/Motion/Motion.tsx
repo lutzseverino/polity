@@ -9,7 +9,7 @@ import { excerpt } from "../../model/excerpt";
 import { EditionLink, type LinkNavigation } from "../EditionLink";
 import { ReaderPoll } from "../ReaderPoll";
 import { SaveButton } from "../SaveButton";
-import { Tally } from "../VoteGraphic";
+import { Tally } from "../Tally";
 
 type MotionProps = {
   story: Story;
@@ -64,7 +64,7 @@ export function Motion(props: MotionProps) {
       >
         <AppText
           as={group ? "h4" : detail ? "h1" : "h2"}
-          variant="edition"
+          variant={group ? "edition" : "editionSection"}
           id={group ? undefined : props.headingId}
           data-print={detail ? "headline" : undefined}
         >
@@ -89,7 +89,7 @@ export function Motion(props: MotionProps) {
           )}
         </AppText>
         {!group && story.source && (
-          <AppText as="small" variant="edition" className="credit">
+          <AppText as="small" variant="editionNote" className="credit">
             <Trans>Borrowed from {story.source}</Trans>
           </AppText>
         )}

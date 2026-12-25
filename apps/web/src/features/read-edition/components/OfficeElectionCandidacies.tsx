@@ -3,18 +3,18 @@ import { useId, useRef, useState } from "react";
 import { Trans } from "@lingui/react/macro";
 import { AppButton } from "@/components/app/AppButton";
 import { AppTextarea } from "@/components/app/AppTextarea";
-import type { useNominations } from "../hooks/useNominations";
+import type { useOfficeElectionCandidacies } from "../hooks/useOfficeElectionCandidacies";
 import type { Election } from "../model/institutions";
-import "./nominations.css";
+import "./office-election-candidacies.css";
 
 type Props = {
   groupId: string;
   election: Election;
   viewer: string;
   incumbent: boolean;
-  register: ReturnType<typeof useNominations>;
+  register: ReturnType<typeof useOfficeElectionCandidacies>;
 };
-export function Nominations({
+export function OfficeElectionCandidacies({
   groupId,
   election,
   viewer,
@@ -26,21 +26,21 @@ export function Nominations({
   );
   const id = useId();
   const opener = useRef<HTMLButtonElement>(null);
-  const nomination = register.forElection(groupId, election.id, viewer);
-  const { candidates, filed, draft } = nomination;
+  const candidacy = register.forElection(groupId, election.id, viewer);
+  const { candidates, filed, draft } = candidacy;
   const text = draft ?? filed?.statement ?? "";
   function close() {
     setMode("closed");
     requestAnimationFrame(() => opener.current?.focus({ preventScroll: true }));
   }
   return (
-    <div className="nominations">
+    <div className="candidacies">
       <div aria-live="polite">
         {candidates.map((entry) => (
           <AppText
             as="p"
             variant="edition"
-            className="nominee"
+            className="candidacy-entry"
             key={entry.candidate}
           >
             <strong>
@@ -51,7 +51,7 @@ export function Nominations({
         ))}
       </div>
       {viewer &&
-        election.nominationsOpen &&
+        election.candidaciesOpen &&
         (mode === "closed" ? (
           <AppButton
             ref={opener}
@@ -74,7 +74,7 @@ export function Nominations({
             onSubmit={(event) => {
               event.preventDefault();
               if (text.trim() && draft !== undefined) {
-                nomination.file();
+                candidacy.file();
                 close();
               }
             }}
@@ -91,7 +91,7 @@ export function Nominations({
               maxLength={280}
               required
               value={text}
-              onChange={(event) => nomination.revise(event.target.value)}
+              onChange={(event) => candidacy.revise(event.target.value)}
               aria-describedby={id + "-notice"}
             />
             <AppText as="p" variant="edition" id={id + "-notice"}>
@@ -133,7 +133,7 @@ export function Nominations({
             </div>
           </form>
         ) : (
-          <div className="nomination-confirm">
+          <div className="candidacy-confirm">
             <AppText
               as="p"
               variant="edition"
@@ -158,8 +158,8 @@ export function Nominations({
               <AppButton
                 type="button"
                 onClick={() => {
-                  if (mode === "withdraw") nomination.withdraw();
-                  else nomination.discard();
+                  if (mode === "withdraw") candidacy.withdraw();
+                  else candidacy.discard();
                   close();
                 }}
               >

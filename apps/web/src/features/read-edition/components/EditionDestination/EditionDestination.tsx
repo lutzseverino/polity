@@ -13,7 +13,8 @@ import { DecisionPage } from "../DecisionPage";
 import { GroupDirectory } from "../GroupDirectory";
 import { GroupPage } from "../GroupPage";
 import { useHeadings } from "../headings";
-import { MotionEntry, MotionSheet } from "../MotionSheet";
+import { MotionEntry } from "../MotionEntry";
+import { MotionSheet } from "../MotionSheet";
 import { MotionComposer } from "../MotionComposer";
 import { StoryPage } from "../MotionPages";
 import { ProposalSteps } from "../ProposalSteps";
@@ -72,7 +73,7 @@ export function EditionDestination({
     const writing = view === "post" || view === "author";
     return (
       <div className="empty">
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionSection">
           <Trans>This item isn’t in this edition.</Trans>
         </AppText>
         {view === "group" ? (
@@ -204,7 +205,7 @@ export function EditionDestination({
   return (
     <section className="desk">
       <header>
-        <AppText as="h2" variant="edition">
+        <AppText as="h2" variant="editionSection">
           {titles[view][0]}
         </AppText>
         <AppText as="p" variant="edition">

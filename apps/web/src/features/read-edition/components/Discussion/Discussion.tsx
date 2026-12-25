@@ -46,7 +46,7 @@ export function Discussion({
           as="h2"
           tabIndex={-1}
           id="discussion-heading"
-          variant="edition"
+          variant="editionSection"
         >
           {kind === "motion" ? (
             <Trans>Discussion</Trans>
@@ -54,7 +54,7 @@ export function Discussion({
             <Trans>Replies</Trans>
           )}
         </AppText>
-        <AppText as="small" variant="edition">
+        <AppText as="small" variant="editionNote">
           <Plural
             value={replies.length}
             one="# public reply"

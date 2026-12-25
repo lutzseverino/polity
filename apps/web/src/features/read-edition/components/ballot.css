@@ -6,14 +6,14 @@
   padding: var(--space-4);
   color: #171923;
   --ink: #171923;
-  --sub: #524a3c;
+  --sub: var(--print-sub);
   border: 0;
 }
 .s-dialog .ballot-folio {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  border-bottom: 3px double #524a3c;
+  border-bottom: 3px double var(--print-sub);
   padding-bottom: var(--space-2);
 }
 .s-dialog .ballot-folio .polity-seal {

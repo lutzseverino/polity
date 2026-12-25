@@ -122,7 +122,7 @@ export function AccountPanel({
               <Trans>That name is taken. Try a different pen name.</Trans>
             </AppText>
           )}
-          <AppText as="small" variant="edition">
+          <AppText as="small" variant="editionNote">
             <Trans>
               Use a made-up name. Reloading clears this demo profile.
             </Trans>
@@ -165,7 +165,7 @@ export function AccountPanel({
                     <div>
                       <strong>{profile}</strong>
                       <AppText
-                        variant="edition"
+                        variant="editionNote"
                         as="small"
                         id={`role-${profiles[profile].id}`}
                       >
@@ -184,7 +184,7 @@ export function AccountPanel({
                 );
               })}
           </div>
-          <AppText variant="edition" as="small">
+          <AppText variant="editionNote" as="small">
             <Trans>
               Anyone can try these profiles. Reloading clears demo activity.
             </Trans>

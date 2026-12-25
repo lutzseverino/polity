@@ -132,7 +132,7 @@ function ClippingPreview({
         <Download />
         <Trans>Save clipping as PNG</Trans>
       </AppButton>
-      <AppText as="small" variant="edition" role="status">
+      <AppText as="small" variant="editionNote" role="status">
         {png === null
           ? t`Image unavailable. You can still copy the result below.`
           : notice}

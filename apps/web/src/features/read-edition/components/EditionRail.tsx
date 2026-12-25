@@ -22,7 +22,7 @@ export function EditionRail({ edition }: { edition: EditionRailModel }) {
     <aside aria-label={t`From across Polity`}>
       <div className="rail">
         <section>
-          <AppText as="h2" variant="edition">
+          <AppText as="h2" variant="editionSection">
             <Trans>In reply</Trans>
           </AppText>
           {stories
@@ -39,14 +39,14 @@ export function EditionRail({ edition }: { edition: EditionRailModel }) {
                 replyId={m.replies[0].id}
               >
                 <span>“{m.replies[0].text}”</span>
-                <AppText as="small" variant="edition">
+                <AppText as="small" variant="editionNote">
                   <b>{m.replies[0].author}</b> · {m.group}{" "}
                 </AppText>
               </EditionLink>
             ))}
         </section>
         <section>
-          <AppText as="h2" variant="edition">
+          <AppText as="h2" variant="editionSection">
             <Trans>On the record</Trans>
           </AppText>
           {results.slice(0, 3).map((m) => (
@@ -60,7 +60,7 @@ export function EditionRail({ edition }: { edition: EditionRailModel }) {
             >
               <Seal name={m.group} mono />
               <span>
-                <AppText as="small" variant="edition">
+                <AppText as="small" variant="editionNote">
                   {m.electorate && <>{electorate(m).title} · </>}
                   {status[m.status]} {i18n.number(m.yes)}–{i18n.number(m.no)} ·{" "}
                   {m.group}
@@ -71,7 +71,7 @@ export function EditionRail({ edition }: { edition: EditionRailModel }) {
           ))}
         </section>
         <section>
-          <AppText as="h2" variant="edition">
+          <AppText as="h2" variant="editionSection">
             <Trans>Your desk</Trans>
           </AppText>
           <Button

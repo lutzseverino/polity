@@ -3,7 +3,7 @@ import { useLingui } from "@lingui/react/macro";
 import type { EditionNavigation } from "../model/navigation";
 import type { Story } from "../model/ballot";
 import type { useEditionNavigation } from "./useEditionNavigation";
-import { useNominations } from "./useNominations";
+import { useOfficeElectionCandidacies } from "./useOfficeElectionCandidacies";
 import type { FlagDesign } from "../model/flag";
 import type { CouncilPlace } from "../model/institutions";
 
@@ -17,12 +17,12 @@ export function useGroupRegister(
   readerId: string,
 ) {
   const { t } = useLingui();
-  const nominations = useNominations();
+  const officeElectionCandidacies = useOfficeElectionCandidacies();
   const [previews, setPreviews] = useState<Record<string, FlagPreviews>>({});
   const [councils, setCouncils] = useState<Record<string, CouncilPlace>>({});
   return {
     flags: previews[readerId] ?? noPreviews,
-    nominations,
+    officeElectionCandidacies,
     applyFlag: (design: FlagDesign) => {
       if (!current) return;
       setPreviews((previous) => ({

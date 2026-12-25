@@ -196,7 +196,7 @@ export function LoadedEdition({
             <div className="imprint">
               <EditionBrand />
               {!service && (
-                <AppText variant="edition" as="small">
+                <AppText variant="editionNote" as="small">
                   <Trans>Demo edition · Changes reset on reload</Trans>
                 </AppText>
               )}

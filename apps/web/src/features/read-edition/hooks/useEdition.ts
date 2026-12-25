@@ -98,7 +98,7 @@ export function useEdition(
     proposal.draft ||
     community.pendingEdit ||
     community.hasUnsentReply ||
-    register.nominations.hasDraft(community.name),
+    register.officeElectionCandidacies.hasDraft(community.name),
   );
   useDraftWarning(hasUnpublishedWork, navigation.guardExit);
   const profile = useEditionAccount(
@@ -107,7 +107,7 @@ export function useEdition(
     current?.groupId,
     ready,
     () => {
-      register.nominations.clearDrafts(community.name);
+      register.officeElectionCandidacies.clearDrafts(community.name);
       revise({ type: "reset" });
     },
   );

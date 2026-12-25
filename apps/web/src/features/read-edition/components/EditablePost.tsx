@@ -11,7 +11,7 @@ import type { EditDraft } from "../hooks/useEditDrafts";
 import { postDraft, type PersonalPost, type PostDraft } from "../model/posts";
 import type { Story } from "../model/ballot";
 import { usePostFormat } from "../hooks/usePostFormat";
-import type { WriterActions } from "./PostAuthors";
+import type { WriterActions } from "./FollowAuthor";
 
 import { type LinkNavigation } from "./EditionLink";
 import { PostFields } from "./PostFields";
@@ -69,7 +69,7 @@ function PostEdit({
         if (ready) onSave(trimmed);
       }}
     >
-      <AppText as="h2" variant="edition" className="sr-only">
+      <AppText as="h2" variant="editionSection" className="sr-only">
         <Trans>Edit your post</Trans>
       </AppText>
       <PostFields

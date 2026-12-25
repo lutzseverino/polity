@@ -68,7 +68,7 @@ export function CopyBlock({
           <Trans>Share poll</Trans>
         </Button>
       )}
-      <AppText as="small" variant="edition" role="status">
+      <AppText as="small" variant="editionNote" role="status">
         {status}
       </AppText>
     </div>
