@@ -1,0 +1,171 @@
+/* A newspaper index stays beside the story when the viewport can afford
+   a full reading measure. Narrow screens retain the existing toolbar or tabs. */
+.edition-index {
+  display: none;
+}
+@media (min-width: 72rem) {
+  .paper[data-edition="extra"]:not(.s-dialog) {
+    padding: 0 3vw;
+  }
+  .sheet.indexed {
+    --gutter: clamp(var(--space-5), 1.9vw, var(--space-7));
+    --column-gap: calc(2 * var(--gutter));
+    --index-width: clamp(168px, 14vw, 200px);
+    --story-width: calc((100% - var(--column-gap)) * 0.7);
+    max-width: 1360px;
+    display: grid;
+    grid-template-columns: var(--index-width) minmax(0, 1fr);
+    gap: 0 var(--column-gap);
+    align-items: start;
+  }
+  /* Centre each column rule in a two-sided gutter. Keep them attached to
+     the spread, so the first rule outlives the sticky navigation contents. */
+  .sheet.indexed::before {
+    content: "";
+    grid-column: 1;
+    grid-row: 2;
+    align-self: stretch;
+    margin: var(--space-6) calc(-1 * var(--gutter)) 0 0;
+    border-right: 1px solid var(--line);
+    pointer-events: none;
+  }
+  .indexed .mast {
+    grid-template-columns: var(--index-width) minmax(0, 7fr) minmax(0, 3fr);
+    column-gap: var(--column-gap);
+  }
+  .indexed .edition-details {
+    font-size: clamp(0.77rem, 1.065cqi, 0.92rem);
+  }
+  .indexed .edition-details time {
+    font-size: clamp(0.69rem, 0.96cqi, 0.825rem);
+    letter-spacing: 0.045em;
+  }
+  html[data-reading-layout] {
+    --pinned-masthead: var(--polity-header-height, 0px);
+  }
+  html[data-reading-layout="feed"] {
+    scroll-padding-top: calc(var(--pinned-masthead) + 12px);
+  }
+  .paper .sheet.indexed .edition-header {
+    grid-column: 1/-1;
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background: var(--paper);
+  }
+
+  .paper .indexed .edition-index {
+    display: grid;
+    min-width: 0;
+    gap: var(--space-4);
+    grid-column: 1;
+    grid-row: 2;
+    align-content: start;
+    align-self: start;
+    padding: 0 0 var(--space-4);
+    margin-top: var(--space-6);
+    top: calc(var(--polity-header-height) + var(--space-6));
+  }
+  .paper .indexed .edition-index[data-sticky] {
+    position: sticky;
+  }
+  @media (max-height: 50rem) and (pointer: fine) {
+    .paper .indexed .edition-index {
+      gap: var(--space-2);
+    }
+    .paper .indexed .edition-index :is(button, .edition-link):not(.solid) {
+      min-height: var(--control-height);
+    }
+  }
+  .indexed > footer {
+    grid-column: 1/-1;
+    margin-top: var(--space-6);
+  }
+  .indexed > .destination {
+    width: 100%;
+  }
+  .indexed :is(.columns, .destination, .sync-error) {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .paper .edition-index :is(button, .edition-link) {
+    gap: var(--space-3);
+    outline-offset: -2px;
+    min-height: var(--touch-height);
+    width: 100%;
+  }
+  .paper .edition-index :is(button, .edition-link):not(.solid) {
+    justify-content: flex-start;
+    padding: var(--space-2) 0;
+    color: var(--sub);
+    text-align: left;
+    font-size: 0.9375rem;
+  }
+  .paper
+    .edition-index
+    :is(button, .edition-link):not(.solid):is(:hover, :focus-visible) {
+    color: var(--accent);
+  }
+  .paper .edition-index :is(button, .edition-link)[aria-current] {
+    color: var(--accent);
+    font-weight: 740;
+  }
+  .paper .edition-index :is(button, .edition-link)[aria-current] svg {
+    stroke-width: 2.3;
+  }
+  .paper .edition-index :is(button, .edition-link) svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    stroke-width: 1.75;
+  }
+  .paper .edition-index :is(button svg.polity-seal) {
+    width: 28px;
+    height: 28px;
+    color: inherit;
+    stroke-width: initial;
+  }
+  .paper .edition-index .edition-link svg {
+    width: 28px;
+  }
+  .paper .edition-index > div {
+    padding-bottom: var(--space-2);
+  }
+  .paper .edition-index h2 {
+    font-size: 1.375rem;
+    margin: var(--space-1) 0 var(--space-2);
+    color: var(--ink);
+  }
+  .paper .edition-index > div :is(button, .edition-link):not(.solid) {
+    font-size: 0.875rem;
+    gap: var(--space-2);
+  }
+  .paper .edition-index > div button.index-ballot:not(.solid) {
+    color: var(--accent);
+    padding-block: 0;
+    font-size: 0.8125rem;
+  }
+  .paper .indexed .proceeding[data-final="false"] .group-entry-title,
+  .paper .indexed .motion-article:first-of-type :is(h1, h2) {
+    font-size: clamp(3.75rem, 4.9vw, 4.625rem);
+  }
+  .paper .indexed .columns > aside {
+    margin-left: calc(-1 * var(--gutter) - 1px);
+    padding-left: var(--gutter);
+  }
+  .paper .indexed .columns > aside h2::after {
+    display: none;
+  }
+  .paper .indexed .columns > aside h2 {
+    color: var(--ink);
+    font-size: 1.75rem;
+    min-height: var(--touch-height);
+  }
+  .paper .indexed .columns > aside section:first-child .write-post {
+    display: none;
+  }
+
+  .paper .indexed .rail section:first-child h2 {
+    margin-bottom: var(--space-1);
+  }
+}

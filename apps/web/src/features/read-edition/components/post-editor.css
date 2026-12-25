@@ -1,0 +1,353 @@
+.paper .backchat-desk {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.paper .backchat-form h2 {
+  color: var(--ink);
+  font: 840 clamp(2.875rem, 5vw, 4.25rem)/1 var(--display);
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+.backchat-publish {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.paper .backchat-form :is(textarea, input, select) {
+  scroll-margin-block: 82px;
+}
+.paper .backchat-form textarea {
+  min-height: 126px;
+  max-height: min(44dvh, 410px);
+  padding: var(--space-3);
+  field-sizing: content;
+  resize: vertical;
+}
+.paper .post-destination {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  color: var(--sub);
+  font: 550 0.875rem/1.35 var(--sans);
+}
+.paper .post-destination .edition-choice {
+  max-width: calc(100% - 5rem);
+}
+.paper .post-destination small {
+  font: 460 0.8125rem/1.35 var(--sans);
+}
+/* Keep the same field mounted while the author reveals or hides a title. */
+.backchat-body {
+  min-width: 0;
+}
+.paper .backchat-body textarea {
+  display: block;
+}
+.paper .backchat-body[data-note] {
+  --writing-ink: #174e78;
+  color-scheme: light;
+}
+.paper .backchat-body[data-note]:has([aria-invalid="true"]) {
+  --writing-ink: #942e1e;
+}
+.paper .backchat-body[data-note] textarea {
+  color: var(--stock-ink);
+  caret-color: var(--writing-ink);
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  padding: var(--space-4);
+}
+.paper .backchat-body[data-note] textarea::placeholder {
+  color: #5d594e;
+  opacity: 1;
+}
+/* Leave complete lines in
+   view, even on shorter laptops with the publish controls below. */
+.paper:not([data-compact-viewport]) .backchat-body[data-note] {
+  padding: var(--space-4) var(--space-2);
+}
+.paper .backchat-edit .backchat-body[data-note] {
+  margin-block: var(--space-3);
+}
+.paper:not([data-compact-viewport]) .backchat-body[data-note] textarea {
+  padding: 0 var(--space-2);
+  min-height: 4lh;
+  max-height: round(down, min(40dvh, 390px), 1lh);
+}
+@media (min-width: 768px) {
+  .paper.creation:not([data-compact-viewport])
+    .backchat-body[data-note]
+    textarea {
+    padding-inline: var(--space-3);
+    max-height: round(down, min(100dvh - 542px, 390px), 1lh);
+  }
+}
+.backchat-publish {
+  margin-top: var(--space-4);
+  gap: var(--space-3);
+}
+.backchat-publish p {
+  flex: 1 1 190px;
+  color: var(--sub);
+  font: 490 0.875rem/1.45 var(--sans);
+  text-wrap: pretty;
+}
+.backchat-publish strong {
+  color: var(--ink);
+}
+.paper .backchat-publish button.solid {
+  min-height: var(--control-height);
+  padding: var(--space-1) var(--space-3);
+}
+/* When the keyboard opens, keep the audience and publish action in view.
+   Long posts scroll inside their field, leaving the sheet controls still. */
+.paper.s-dialog.creation[data-slot][data-compact-viewport] {
+  padding: var(--space-2) var(--space-3);
+  max-height: calc(var(--panel-height) - var(--space-2));
+  gap: 0;
+}
+.paper.creation[data-compact-viewport][data-slot="dialog-content"] {
+  top: calc(var(--panel-top) + var(--panel-height) / 2);
+}
+.paper.creation[data-compact-viewport][data-slot="drawer-popup"] {
+  bottom: calc(100dvh - var(--panel-top) - var(--panel-height));
+}
+.paper .article-draft {
+  display: grid;
+  gap: var(--space-2);
+}
+.paper .backchat-form .backchat-title-field textarea {
+  min-height: var(--touch-height);
+  max-height: 5lh;
+  resize: none;
+  padding-block: var(--space-2);
+  font-weight: 680;
+}
+.paper .post-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-5);
+  padding-block: var(--space-1);
+  border-bottom: 1px solid var(--line);
+}
+.paper .post-tools button {
+  color: var(--sub);
+  min-height: var(--touch-height);
+  font-size: 0.875rem;
+  gap: var(--space-2);
+}
+.paper .post-tools button:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: none;
+}
+.paper .post-tools button svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+}
+.paper .post-tools > div:has(.writing-limit) {
+  margin-left: auto;
+}
+.motion-reference {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.motion-reference[data-attached] {
+  flex-basis: 100%;
+  justify-content: space-between;
+}
+.paper .motion-reference[data-attached] button:first-child {
+  text-align: left;
+  white-space: normal;
+  min-width: 0;
+  flex: 1;
+  &:not(.motion-slip) {
+    color: var(--ink);
+    padding-block: var(--space-2);
+  }
+}
+.paper .motion-reference[data-attached] button:last-child {
+  width: var(--touch-height);
+  flex: none;
+}
+.paper
+  .backchat-form:has(.motion-search)
+  > :is(.note-draft, .article-draft, .backchat-publish),
+.paper .post-tools:has(.motion-search) > :not(.motion-search) {
+  display: none;
+}
+.paper .post-tools:has(.motion-search) {
+  padding: 0;
+  border: 0;
+}
+.motion-search {
+  width: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: start;
+  gap: var(--space-2);
+}
+.reference-query {
+  width: 100%;
+  position: relative;
+}
+.reference-query svg {
+  position: absolute;
+  top: 50%;
+  left: var(--space-3);
+  translate: 0 -50%;
+  width: 18px;
+  color: var(--sub);
+}
+.paper .reference-query input {
+  margin: 0;
+  padding-left: var(--space-10);
+  height: var(--touch-height);
+}
+.motion-search ul {
+  width: 100%;
+  max-height: min(350px, max(6rem, var(--panel-height, 100dvh) - 235px));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.motion-search li + li {
+  border-top: 1px solid var(--line);
+}
+.paper .motion-search li button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  padding: var(--space-3);
+  white-space: normal;
+  color: var(--ink);
+  font: 650 1.125rem/1.28 var(--serif);
+  outline-offset: -3px;
+}
+.paper
+  .motion-search
+  li
+  button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  background: var(--wash);
+  color: var(--accent);
+}
+.creation[data-compact-viewport] {
+  .creation-modes {
+    margin-bottom: var(--space-2);
+  }
+  .backchat-publish p span {
+    display: none;
+  }
+  .backchat-publish {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+  .backchat-publish p {
+    flex-basis: 110px;
+    font-size: 0.8rem;
+    line-height: 1.3;
+  }
+  .backchat-form {
+    gap: var(--space-2);
+  }
+  .backchat-form:has(.motion-reference[data-attached]) .backchat-body textarea {
+    height: clamp(3lh, calc(var(--panel-height) - 450px), 210px);
+  }
+  .backchat-form .backchat-body textarea {
+    resize: none;
+    field-sizing: fixed;
+    min-height: 3lh;
+    height: clamp(3lh, calc(var(--panel-height) - 370px), 210px);
+    overflow-y: auto;
+  }
+  .article-draft .backchat-title-field textarea {
+    max-height: 2lh;
+  }
+  .post-tools {
+    padding-block: 0;
+  }
+}
+.creation[data-short-viewport][data-compact-viewport]
+  .article-draft
+  .backchat-body
+  textarea {
+  min-height: 2lh;
+  height: 2lh;
+}
+.creation[data-short-viewport] .backchat-body[data-note] textarea {
+  padding-block: var(--space-2);
+}
+@media (width<480px) {
+  .paper .post-tools {
+    gap: 0 var(--space-3);
+  }
+  .paper .post-tools button {
+    font-size: 0.8125rem;
+    gap: var(--space-1);
+  }
+  .backchat-publish p {
+    font-size: 0.8125rem;
+  }
+  .paper .backchat-publish {
+    margin-top: var(--space-3);
+    gap: var(--space-2);
+  }
+}
+
+.paper .motion-reference[data-attached] .motion-slip {
+  height: auto;
+  margin: var(--space-2) 0;
+  --file-margin: 1.125rem;
+  --rule-size: 1.25rem;
+  padding: 1.125rem var(--file-margin) var(--space-3);
+}
+.paper .note-draft + .post-tools .motion-reference[data-attached] .motion-slip {
+  margin: -2.25rem 0 var(--space-2) var(--space-2);
+}
+.paper .backchat-form:has(.motion-slip) .backchat-body[data-note] {
+  padding-bottom: calc(var(--space-3) + 1.25rem);
+}
+.paper .motion-reference[data-attached] .motion-slip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Above the keyboard keep the folio number on the same line as the
+   removal action. The button's accessible name retains the full title. */
+.paper.creation[data-short-viewport] .backchat-form:has(.motion-slip) {
+  .post-destination small {
+    display: none;
+  }
+  .backchat-body[data-note] {
+    --slant: 0deg;
+    padding-bottom: 0;
+  }
+  .motion-reference[data-attached] {
+    flex: 1 1 8rem;
+  }
+  .motion-reference[data-attached] .motion-slip {
+    --slant: -0.5deg;
+    margin: 0 var(--space-1);
+    padding: var(--space-1);
+    min-height: var(--touch-height);
+    &::before,
+    .motion-quote::before,
+    .quote-credit,
+    .quote-headline,
+    .decision-folio > :first-child {
+      display: none;
+    }
+    .decision-folio {
+      justify-content: center;
+      padding: 0;
+      margin: 0;
+      border: none;
+    }
+  }
+}

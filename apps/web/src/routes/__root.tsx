@@ -2,6 +2,7 @@ import {
   createRootRouteWithContext,
   type ErrorComponentProps,
   Outlet,
+  useMatches,
   redirect,
 } from "@tanstack/react-router";
 
@@ -42,12 +43,18 @@ type AppSearch = Readonly<{
 
 function isPublicPath(pathname: string) {
   return (
+    pathname === "/extra" ||
     pathname === "/sign-in" ||
     /^\/polities\/invitations\/[^/]+\/?$/.test(pathname)
   );
 }
 
 function PublicRouteFrame() {
+  const layout = useMatches({
+    select: (matches) => matches.at(-1)?.staticData.publicLayout,
+  });
+  // Extra supplies its own masthead, reading column and page navigation.
+  if (layout === "edition") return <Outlet />;
   return (
     <div className="min-h-svh bg-muted/30">
       <main className="mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 md:px-8 md:py-8">

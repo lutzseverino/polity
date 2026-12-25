@@ -1,0 +1,35 @@
+/* Stack the columns when the sheet narrows to 720px at 950px.
+   The 767px mobile layout matches AppDialog's drawer breakpoint. */
+/* Shared type and controls must precede the component styles. */
+@import "../edition/spacing.css";
+@import "../edition/base.css";
+@import "../edition/fields.css";
+@import "../edition/masthead.css";
+@import "./mobile-navigation.css";
+@import "./practice.css";
+@import "../edition/feed.css";
+@import "../edition/reader-poll.css";
+@import "../edition/dialog.css";
+@import "../edition/workflow.css";
+@import "../edition/brand.css";
+@import "./pages.css";
+@import "./page-navigation.css";
+@import "./group.css";
+@import "./group-directory.css";
+@import "./proceedings.css";
+@import "./group-stream.css";
+@import "./government.css";
+@import "./desk.css";
+@import "./composer.css";
+@import "./decision.css";
+@import "./writing-limit.css";
+@import "./post-editor.css";
+@import "./post-pages.css";
+@import "./search.css";
+/* Paper texture and controls apply across the different editorial layouts. */
+@import "../edition/stock.css";
+@import "../edition/interaction.css";
+@import "./edition-index.css";
+@import "./creation.css";
+@import "./icon-motion.css";
+@import "../edition/print.css" print;

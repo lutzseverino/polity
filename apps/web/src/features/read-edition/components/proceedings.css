@@ -1,0 +1,197 @@
+.paper .motion-byline {
+  color: var(--sub);
+  font: 520 0.875rem/1.35 var(--sans);
+}
+.paper .motion-byline .motion-number {
+  pointer-events: auto;
+  min-height: var(--space-6);
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  vertical-align: baseline;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.paper .motion-byline .motion-number:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+/* Align the label with the polity name while the touch area ends at
+   the next row, clear of the separate motion link. */
+.paper .source .motion-byline:has(.motion-number) + .follow {
+  margin-block-end: calc(-1 * var(--space-1));
+  padding-block-start: max(
+    0px,
+    var(--touch-height) - var(--group-name-height) - 2 * var(--space-1)
+  );
+}
+@container story-source (width < 18rem) {
+  .paper .source .group-credit {
+    grid-template-columns: var(--seal) minmax(0, 1fr);
+  }
+  .paper .source .group-credit small + button.follow {
+    grid-area: 3 / 2;
+    margin-block: 0;
+    padding-block: 0;
+  }
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .paper .motion-byline .motion-number {
+    min-height: var(--touch-height);
+    padding-block-end: var(--space-4);
+    margin-block-end: calc(-1 * var(--space-2));
+  }
+}
+.paper .proceeding > .motion-byline {
+  display: block;
+  margin-bottom: var(--space-2);
+}
+/* The headline is the link name. Its hit area includes the copy below it,
+   which remains a separate paragraph for assistive technology. */
+.paper .group-preview {
+  position: relative;
+}
+.paper .group-preview :is(.group-entry, .article-teaser) {
+  position: static;
+  text-align: left;
+}
+.paper .group-preview :is(.group-entry, .article-teaser)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.paper .group-preview :is(.group-entry, .article-teaser):focus-visible {
+  outline: none;
+}
+:where(body:not([data-edition-pointer]))
+  .paper
+  .group-preview:has(:is(.group-entry, .article-teaser):focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.paper .group-entry {
+  display: block;
+  width: 100%;
+  min-height: var(--touch-height);
+  color: var(--ink);
+}
+.paper .group-entry-title {
+  display: block;
+  color: inherit;
+  font: 810 clamp(2rem, 4.2cqi, 3.625rem)/1.02 var(--display);
+  text-transform: uppercase;
+  text-wrap: pretty;
+}
+.paper .group-entry:hover {
+  color: var(--accent);
+  text-decoration: none;
+}
+.paper .casting-note {
+  margin-top: var(--space-2);
+  color: var(--ink);
+}
+.paper .floor-actions {
+  display: flex;
+  align-items: start;
+  gap: 0 var(--space-4);
+  flex-wrap: wrap;
+  margin-top: var(--space-1);
+}
+.paper .public-gallery summary,
+.paper .debate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: 630 0.875rem/1.25 var(--sans);
+  min-height: var(--touch-height);
+  cursor: pointer;
+  width: fit-content;
+}
+.paper .public-gallery summary::-webkit-details-marker {
+  display: none;
+}
+.paper .public-gallery summary:hover {
+  color: var(--ink);
+}
+.paper .public-gallery summary svg {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+}
+
+.paper .public-gallery[open] summary svg {
+  transform: rotate(180deg);
+}
+.paper .public-gallery div {
+  display: grid;
+  gap: var(--space-1);
+  padding: 0 0 var(--space-3);
+  font-size: 0.9375rem;
+}
+.paper .public-gallery div span:last-child {
+  color: var(--sub);
+  font-size: 0.875rem;
+}
+@container government (width < 420px) {
+  .paper .floor-actions {
+    column-gap: var(--space-2);
+  }
+  .paper .public-gallery summary,
+  .paper .debate {
+    font-size: 0.8125rem;
+    gap: var(--space-1);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper .public-gallery summary svg {
+    transition: transform 180ms ease-out;
+  }
+}
+.paper .casting-note h4 {
+  display: inline;
+  margin-right: var(--space-2);
+  color: var(--accent);
+  font-weight: 730;
+}
+.paper .motion-argument {
+  color: var(--ink);
+  font: 480 1.1875rem/1.3 var(--serif);
+  margin: var(--space-2) 0 0;
+  text-wrap: pretty;
+}
+.paper .opinion-bar {
+  display: block;
+  height: var(--space-2);
+  background: var(--nay);
+  margin: var(--space-1) 0 var(--space-2);
+}
+.paper .opinion-bar span {
+  display: block;
+  height: 100%;
+  background: var(--aye);
+}
+.paper .public-gallery {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.paper .public-gallery summary {
+  margin-left: auto;
+  color: var(--accent);
+}
+@container government (width < 32rem) {
+  .paper .public-gallery {
+    flex-basis: 100%;
+  }
+  .paper .public-gallery summary {
+    margin-left: 0;
+  }
+}
+.paper .public-gallery[open] div {
+  margin: var(--space-1) 0;
+  border-left: 2px solid var(--sub);
+  padding-left: var(--space-3);
+}
+
+.paper .edition-group .group-body .proceeding .group-entry {
+  scroll-margin-block-start: calc(var(--pinned-tabs) + 3.5rem);
+}

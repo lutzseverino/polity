@@ -1,0 +1,1 @@
+export { PostingGroup } from "./PostingGroup";

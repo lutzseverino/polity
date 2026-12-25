@@ -1,0 +1,494 @@
+@scope (body[data-read-edition]) {
+  .columns {
+    display: grid;
+    align-items: start;
+    grid-template-columns: var(--story-width) minmax(0, 1fr);
+    gap: var(--column-gap);
+    margin-top: var(--space-6);
+  }
+  .paper .columns > aside section > p,
+  .context {
+    font-size: 0.875rem;
+    line-height: 1.4;
+    margin-top: var(--space-2);
+    color: var(--sub);
+  }
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-5);
+  }
+  .suggested-groups {
+    display: grid;
+    gap: var(--space-6);
+    width: 100%;
+  }
+  .paper .columns article {
+    padding: var(--space-6) 0 var(--space-5);
+    scroll-margin-top: 20px;
+  }
+  .paper
+    .columns
+    article:first-of-type:not(.outline + article, .context + article) {
+    padding-top: 0;
+  }
+  .source {
+    container: story-source / inline-size;
+  }
+  .paper .group-credit {
+    --seal: 44px;
+    --group-name-height: 1.15rem;
+    display: grid;
+    grid-template-columns: var(--seal) minmax(0, max-content) minmax(
+        5.35rem,
+        1fr
+      );
+    justify-content: start;
+    grid-template-rows: auto auto;
+    min-height: var(--touch-height);
+    gap: var(--space-1) var(--byline-gap);
+    min-width: 0;
+  }
+  /* The link spans the seal and both lines. Its name stays short and the
+     author and filing time are still separate in the reading order. */
+  .paper .source .by {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: subgrid;
+    grid-column: 1/3;
+    grid-row: 1/3;
+    gap: inherit;
+    align-items: center;
+    min-height: var(--touch-height);
+    padding: 0;
+    text-align: left;
+  }
+  .paper .source .group-credit small {
+    grid-column: 2/-1;
+    grid-row: 2;
+    min-width: 0;
+    justify-self: start;
+    position: relative;
+    pointer-events: none;
+  }
+  @media (pointer: coarse), (max-width: 767px) {
+    .paper .motion-article .headline {
+      min-height: var(--touch-height);
+    }
+  }
+  .paper .by .polity-seal {
+    grid-row: 1 / span 2;
+    width: var(--seal);
+    height: var(--seal);
+  }
+  .paper .source .by b {
+    align-self: end;
+  }
+  .by b {
+    font-size: 1rem;
+    line-height: var(--group-name-height);
+    color: var(--ink);
+    letter-spacing: -0.024em;
+  }
+  .paper .source .group-credit small {
+    align-self: start;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .paper .motion-article :is(h1, h2) {
+    color: var(--ink);
+    margin: var(--space-4) 0 var(--space-4);
+  }
+  .paper .proceeding[data-final="false"] .group-entry-title,
+  .paper .motion-article:first-of-type :is(h1, h2) {
+    text-wrap: balance;
+    font-size: clamp(3.75rem, 5.25vw, 4.875rem);
+    letter-spacing: -0.021em;
+    line-height: 0.995;
+  }
+  .paper .proceeding[data-headline="medium"] .group-entry-title,
+  .paper .motion-article[data-headline="medium"] :is(h1, h2) {
+    font-size: clamp(2rem, 4vw, 3.375rem);
+  }
+  .paper .proceeding[data-headline="long"] .group-entry-title,
+  .paper .motion-article[data-headline="long"] :is(h1, h2) {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.04;
+  }
+  .paper .motion-article p {
+    text-wrap: pretty;
+    font: 435 1.3125rem/1.4 var(--serif);
+    letter-spacing: -0.006em;
+    white-space: pre-line;
+  }
+  .paper .headline {
+    font: inherit;
+    text-transform: inherit;
+    color: var(--ink);
+    letter-spacing: inherit;
+    text-align: left;
+    width: fit-content;
+    display: block;
+    position: static;
+    text-wrap: inherit;
+    min-height: auto;
+    transition: color 0.18s ease;
+  }
+  .paper .headline:is(:hover, :focus-visible) {
+    color: var(--accent);
+    text-decoration: none;
+  }
+  .paper .headline:focus-visible {
+    outline-offset: 5px;
+  }
+  .paper .credit {
+    margin-bottom: var(--space-3);
+    font-style: italic;
+  }
+  .paper .member-result {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    border-block: 1px solid var(--line);
+    padding: var(--space-2) 0;
+    gap: var(--space-2);
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 var(--space-6);
+    margin-top: var(--space-1);
+  }
+  .actions button {
+    font-size: 0.875rem;
+    color: var(--sub);
+    font-weight: 540;
+  }
+  .actions button:last-child {
+    margin-left: auto;
+  }
+
+  .paper .columns > aside {
+    min-height: 100%;
+    padding-left: clamp(var(--space-6), 3vw, var(--space-12));
+    border-left: 1px solid var(--line);
+  }
+  .paper .columns > aside h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: 2rem;
+    padding-bottom: 0;
+    letter-spacing: 0;
+  }
+  .paper .columns > aside h2:after {
+    content: "";
+    height: 1px;
+    background: var(--line);
+    flex: 1;
+  }
+  .paper .columns > aside section + section {
+    margin-top: var(--space-6);
+  }
+  .paper .columns > aside :is(button, .edition-link) {
+    display: flex;
+    width: 100%;
+    align-items: start;
+    justify-content: start;
+    padding: var(--space-3) 0;
+    text-align: left;
+    gap: var(--space-2);
+    color: var(--ink);
+    border-radius: 0;
+  }
+  /* Keep a quote close to its credit. The heavier article face
+     needs one extra step of space above the cap line. */
+  .paper .columns > aside .letter {
+    gap: var(--space-1);
+  }
+  .paper .columns > aside button.write-post {
+    align-items: center;
+    color: var(--accent);
+    font-size: 0.875rem;
+    padding-block: var(--space-2);
+    min-height: var(--touch-height);
+    width: max-content;
+  }
+  .paper .record > span,
+  .paper .letter > span,
+  .paper .letter small {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .letter {
+    flex-direction: column;
+  }
+  .paper .letter span {
+    font: italic 500 1.4375rem/1.18 var(--serif);
+    letter-spacing: -0.025em;
+    display: block;
+    overflow-wrap: anywhere;
+  }
+  .paper .letter small {
+    overflow-wrap: anywhere;
+  }
+  .letter b {
+    color: inherit;
+  }
+  .paper .record svg {
+    width: 44px;
+    height: 40px;
+    color: var(--ink);
+  }
+  .paper .record span {
+    font: 620 1.1875rem/1.2 var(--serif);
+    letter-spacing: -0.03em;
+  }
+  .paper .record small {
+    margin-bottom: var(--space-1);
+    color: var(--sub);
+  }
+  .paper .rail {
+    align-self: start;
+  }
+  .paper .mobile-letter {
+    display: none;
+    color: var(--ink);
+  }
+
+  /* A long news column must scroll at the same pace as the feed. */
+  @media (max-width: 950px) {
+    .columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .paper .columns > aside {
+      border: 0;
+      padding: 0;
+    }
+    .rail {
+      border: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-6);
+    }
+    .paper .columns > aside section + section {
+      margin: 0;
+    }
+    .paper .mobile-letter {
+      display: flex;
+      text-align: left;
+      align-items: start;
+      flex-direction: column;
+      margin: var(--space-4) 0;
+      padding-block: var(--space-5);
+      border-block: 1px solid var(--accent);
+      border-radius: 0;
+      width: 100%;
+    }
+    .mobile-letter span {
+      font: italic 510 1.375rem/1.2 var(--serif);
+      max-width: 100%;
+      display: block;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .paper .columns {
+      margin-top: var(--space-2);
+    }
+    .paper .columns article {
+      padding: var(--space-6) 0 var(--space-3);
+    }
+    .paper .proceeding[data-final="false"] .group-entry-title,
+    .paper .motion-article:first-of-type :is(h1, h2) {
+      font-size: clamp(2.5rem, 11.4vw, 3.4375rem);
+    }
+    .paper .motion-article :is(h1, h2) {
+      margin-top: var(--space-2);
+    }
+    .paper .motion-article p {
+      font-size: 1.125rem;
+    }
+    .by b {
+      font-size: 0.875rem;
+    }
+    .paper .group-credit {
+      --seal: 36px;
+      --group-name-height: 1rem;
+    }
+    .group-credit small {
+      font-size: 0.75rem;
+    }
+    .paper .actions {
+      column-gap: var(--space-2);
+    }
+    .actions button {
+      font-size: 0.8125rem;
+    }
+
+    .rail {
+      display: block;
+    }
+    .paper .columns > aside section + section {
+      margin-top: var(--space-6);
+    }
+  }
+
+  @media (max-width: 380px) {
+    .actions button {
+      gap: var(--space-1);
+    }
+  }
+}
+
+/* One printer's rule marks a change of story. */
+.paper
+  :is(
+    .columns article ~ article,
+    .columns article + .dispatch,
+    .columns .dispatch + article,
+    .backchat-post + .backchat-post
+  ) {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.paper
+  :is(
+    .columns article ~ article,
+    .columns article + .dispatch,
+    .columns .dispatch + article,
+    .backchat-post + .backchat-post
+  )::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: calc(50% - 13px);
+  width: 26px;
+  height: 9px;
+  /* A single vector avoids antialiasing seams at the diamond's edges. */
+  background: var(--paper)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='%23c7c4ba' d='M5 0 10 5 5 10 0 5Z'/%3E%3C/svg%3E")
+    center/9px 9px no-repeat;
+}
+.paper .story-lead {
+  position: relative;
+  cursor: pointer;
+}
+.paper .headline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.paper .source .follow {
+  grid-area: 1/3;
+  align-self: end;
+  justify-self: start;
+  /* Only the label takes space in the first row. Keep the whole button tappable. */
+  margin-block: min(0px, (1lh - var(--touch-height)) / 2);
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .paper
+    :is(
+      .actions button,
+      .backchat-actions button,
+      .backchat-actions .edition-link
+    ) {
+    min-height: var(--touch-height);
+  }
+}
+@media (max-width: 400px) {
+  .paper .source .group-credit small {
+    font-size: 0.75rem;
+  }
+}
+
+.paper .by b {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+.paper .continue-reading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+  font: 620 0.8125rem/1.4 var(--sans);
+  color: var(--accent);
+}
+.paper .continue-reading svg {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+.paper .filing-confirmation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-inline: var(--space-3);
+  color: var(--ink);
+  background: var(--wash);
+  border-left: 3px solid var(--accent);
+  font: 650 0.875rem/1.35 var(--sans);
+}
+.filing-confirmation span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-2);
+}
+.filing-confirmation span svg {
+  color: var(--accent);
+  width: 16px;
+  height: 16px;
+}
+.paper .filing-confirmation button {
+  min-height: var(--touch-height);
+  font: inherit;
+}
+
+@container story-source (width < 21rem) {
+  .paper .source .group-credit {
+    grid-template-columns: var(--seal) minmax(0, max-content) minmax(5rem, 1fr);
+  }
+}
+.paper .columns > aside :is(.record, .letter):hover > span,
+.paper .columns > aside .letter.paper-note:hover > span,
+.paper .by:is(:hover, :focus-visible) b {
+  color: var(--accent);
+}
+.paper .columns .dispatch {
+  padding-block: var(--space-6) var(--space-5);
+  container-type: inline-size;
+}
+.paper .feed-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+@media (min-width: 768px) {
+  .paper .feed-filter::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+}
+@media (max-width: 767px) {
+  .paper .feed-filter {
+    margin-bottom: var(--space-2);
+  }
+}
+.paper .feed-filter[data-filtered] select {
+  color: var(--accent);
+}
+
+.paper .columns .feed-filter + .dispatch {
+  padding-top: 0;
+}

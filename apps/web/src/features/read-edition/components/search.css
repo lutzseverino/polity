@@ -1,0 +1,61 @@
+/* Hold the search field still as the list narrows. Only the matches scroll. */
+.s-dialog[data-panel="search"] {
+  height: min(42rem, calc(100dvh - 32px));
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.s-dialog[data-panel="search"][data-slot="drawer-popup"] {
+  height: calc(var(--panel-height, 100dvh) - 16px);
+  bottom: calc(100dvh - var(--panel-top, 0px) - var(--panel-height, 100dvh));
+  overflow: clip;
+}
+.s-dialog[data-panel="search"] [data-slot="drawer-content"] {
+  flex: 1;
+  min-height: 0;
+}
+.s-dialog[data-panel="search"] .inside {
+  flex: 1 1 0;
+  min-height: 0;
+  grid-template-rows: auto auto minmax(0, 1fr);
+  gap: var(--space-3);
+}
+.s-dialog .search-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-1);
+  margin: calc(-1 * var(--space-1));
+  scroll-padding: var(--space-2);
+}
+.s-dialog[data-panel="search"][data-short-viewport] {
+  &,
+  & [data-slot="drawer-content"] {
+    gap: var(--space-2);
+  }
+  & [data-slot="dialog-description"] {
+    display: none;
+  }
+}
+.s-dialog .search-results .match {
+  display: flex;
+  justify-content: start;
+  gap: var(--space-3);
+  width: 100%;
+  padding-block: var(--space-3);
+  border-radius: 0;
+  color: var(--ink);
+  scroll-margin-block: 8px;
+}
+.s-dialog .search-results .match > svg {
+  color: var(--accent);
+  flex: none;
+}
+.s-dialog .search-results .match > svg:first-child {
+  width: 36px;
+  height: 36px;
+}
+.s-dialog .search-results .match > svg:last-child {
+  margin-inline-start: auto;
+}
+.s-dialog .search-results .match:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: none;
+}

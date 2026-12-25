@@ -1,0 +1,632 @@
+.paper .backchat-page {
+  margin-block: var(--space-4) var(--space-8);
+  overflow-wrap: anywhere;
+}
+.paper .destination > .backchat-page[data-directory="false"] {
+  max-width: 760px;
+  margin-inline: auto;
+}
+.paper .backchat-columns {
+  display: grid;
+  align-items: start;
+  gap: clamp(var(--space-6), 5vw, 72px);
+  grid-template-columns: minmax(0, 1fr);
+}
+.paper .backchat-page[data-directory="true"] .backchat-columns {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 30vw, 360px);
+}
+.paper .backchat-banner,
+.paper .backchat-dateline,
+.paper .backchat-directory > div,
+.paper .backchat-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.paper .backchat-banner {
+  gap: var(--space-2) var(--space-4);
+  flex-wrap: wrap;
+  padding-bottom: var(--space-5);
+  border-bottom: 1px solid var(--line);
+}
+.paper .backchat-banner > div {
+  min-width: 0;
+  margin-right: auto;
+}
+.paper .backchat-mast {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+.paper .backchat-mast button {
+  font-size: 0.8125rem;
+}
+.paper .backchat-banner h2 {
+  color: var(--ink);
+  font: 870 clamp(3.25rem, 6.6vw, 5.5rem)/1 var(--display);
+  letter-spacing: -0.02em;
+  margin-block: var(--space-1) var(--space-2);
+}
+.paper .backchat-banner h2 span {
+  color: var(--accent);
+  font: 0.5em/1 var(--sans);
+  vertical-align: top;
+  display: inline-block;
+  margin-left: 0.14em;
+}
+.paper .backchat-banner p {
+  color: var(--sub);
+  font: 490 clamp(1.125rem, 0.625rem + 1.1vw, 1.375rem)/1.3 var(--serif);
+}
+.paper .backchat-post {
+  min-width: 0;
+  padding-block: var(--space-6) var(--space-5);
+}
+.paper .backchat-detail .backchat-post {
+  padding-block: 0;
+}
+.paper .backchat-dateline {
+  container: post-byline / inline-size;
+  --author-size: 1.75rem;
+  margin-bottom: var(--space-3);
+  flex-wrap: wrap;
+  gap: 0 var(--byline-gap);
+}
+.paper .post-writer {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  gap: var(--byline-gap);
+}
+.paper .writer-groups {
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+.paper .writer-groups > li {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+.paper .backchat-dateline .user-avatar {
+  width: var(--author-size);
+  height: var(--author-size);
+  font-size: 1.125rem;
+}
+.paper .backchat-tools {
+  display: flex;
+  margin-left: auto;
+  gap: var(--space-4);
+}
+.paper .backchat-tools button {
+  min-width: var(--touch-height);
+  font-size: 0.875rem;
+  gap: var(--space-1);
+}
+.paper .backchat-tools button:last-child {
+  color: var(--red);
+}
+.paper .backchat-tools button svg {
+  width: 15px;
+  height: 15px;
+}
+.paper .backchat-edit {
+  padding-left: clamp(var(--space-3), 2vw, var(--space-6));
+  margin-bottom: var(--space-3);
+}
+.paper .backchat-edit .backchat-publish {
+  justify-content: end;
+  gap: var(--space-4);
+}
+.paper .backchat-byline {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: left;
+  min-height: var(--touch-height);
+  min-width: 0;
+  flex-shrink: 1;
+  font: 680 1rem/1.26 var(--sans);
+  color: var(--ink);
+}
+.paper .user-avatar,
+.s-dialog .user-avatar {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font: italic 650 1.375rem/1 var(--serif);
+}
+.paper .user-avatar [data-slot="avatar-image"],
+.s-dialog .user-avatar [data-slot="avatar-image"] {
+  outline: 1px solid #ffffff30;
+  outline-offset: -1px;
+}
+.paper .backchat-banner > .user-avatar {
+  width: clamp(3rem, 8vw, 5rem);
+  height: auto;
+  aspect-ratio: 1;
+}
+.paper .auth .user-avatar {
+  display: inline-grid;
+  vertical-align: middle;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-end: var(--space-1);
+  font-size: 0.875rem;
+}
+.paper .user-avatar [data-slot="avatar-fallback"],
+.s-dialog .user-avatar [data-slot="avatar-fallback"] {
+  border: 1px solid;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  text-transform: uppercase;
+  padding: var(--space-1) 1px 0 0;
+}
+/* Centre small portraits on the capital letters in the filing line. */
+.paper .motion-byline .user-avatar {
+  --portrait: 1.125rem;
+  display: inline-grid;
+  width: var(--portrait);
+  height: var(--portrait);
+  margin-inline-end: var(--space-1);
+  padding: 0;
+  font: inherit;
+  vertical-align: calc((1cap - var(--portrait)) / 2);
+}
+.paper .backchat-directory > div:has(> .follow),
+.paper .backchat-banner .backchat-mast:has(> .follow) {
+  column-gap: var(--byline-gap);
+}
+.paper .backchat-kind {
+  font: 780 0.75rem/1.4 var(--sans);
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.075em;
+}
+.paper .backchat-text,
+.paper .backchat-empty {
+  font: 460 clamp(1.3125rem, 0.75rem + 1.15vw, 1.6875rem)/1.36 var(--serif);
+  white-space: pre-wrap;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+.paper .backchat-empty {
+  margin-top: var(--space-6);
+}
+.paper .backchat-page .backchat-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.paper .backchat-post .backchat-title {
+  color: var(--ink);
+  font: 740 clamp(2.125rem, 3.8vw, 3.25rem)/1.06 var(--serif);
+  text-transform: none;
+  letter-spacing: -0.022em;
+  word-spacing: 0.045em;
+  text-wrap: balance;
+  margin-bottom: var(--space-3);
+}
+.paper .backchat-post .backchat-title :is(button, .edition-link) {
+  width: fit-content;
+  display: block;
+  min-height: auto;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  word-spacing: inherit;
+  text-wrap: inherit;
+  text-align: left;
+}
+.paper .article-teaser > span {
+  display: block;
+  width: fit-content;
+}
+.paper .backchat-post .backchat-title :is(button, .edition-link):hover {
+  text-decoration: none;
+  color: var(--accent);
+}
+.paper .backchat-title ~ .backchat-text {
+  font-size: clamp(1.25rem, 0.75rem + 0.85vw, 1.4375rem);
+  line-height: 1.45;
+}
+.paper .backchat-detail .backchat-title ~ .backchat-text {
+  display: flow-root;
+  min-height: 2lh;
+}
+.paper .backchat-text p + p {
+  margin-block-start: var(--space-5);
+}
+.paper .backchat-text p[data-dropcap="true"]::first-letter {
+  float: left;
+  font: 680 3.1em/0.85 var(--serif);
+  color: var(--accent);
+  margin: 0.04em 0.085em 0 0;
+}
+@supports (initial-letter: 2) {
+  .paper .backchat-text p[data-dropcap="true"]::first-letter {
+    float: none;
+    initial-letter: 2;
+    margin: 0 0.12em 0 0;
+  }
+}
+.paper .posting-group {
+  color: var(--sub);
+  font: 580 0.875rem/1.3 var(--sans);
+  gap: var(--space-1);
+  text-align: left;
+  min-height: var(--touch-height);
+}
+/* Let the destination sit under the author's name in narrow columns.
+   Put extra tap space on the outside of the two rows. */
+@container post-byline (width < 32rem) {
+  .paper .post-writer:has(~ .posting-group) :is(.backchat-byline, .follow),
+  .paper .post-writer + small:has(+ .posting-group) {
+    padding-top: var(--space-2);
+  }
+  .paper .post-writer ~ .posting-group {
+    --indent: calc(var(--author-size) + var(--byline-gap));
+    margin-inline-start: var(--indent);
+    max-width: calc(100% - var(--indent));
+    padding-bottom: var(--space-3);
+    font-size: 0.8125rem;
+  }
+}
+@container post-byline (width < 18rem) {
+  .paper .post-writer {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+  .paper .post-writer ~ .posting-group {
+    --indent: 0px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding-block: var(--space-2);
+  }
+}
+.paper .posting-group strong {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--space-1);
+  color: var(--ink);
+  font-weight: 650;
+}
+.paper .posting-group .polity-seal {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.paper .posting-group:is(:hover, :focus-visible) strong,
+.paper .backchat-byline:is(:hover, :focus-visible) {
+  color: var(--accent);
+}
+.paper .backchat-actions {
+  gap: 0 var(--space-4);
+  margin-top: var(--space-2);
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+.paper .backchat-actions :is(button, .edition-link) {
+  min-width: var(--touch-height);
+  color: var(--sub);
+  justify-content: start;
+}
+.paper .backchat-actions .backchat-like[aria-pressed="true"] {
+  color: var(--red);
+}
+.paper .backchat-directory {
+  color: var(--paper);
+  background: var(--ink);
+  border-bottom: 5px solid var(--accent);
+  padding: var(--space-5) var(--space-6) var(--space-3);
+  margin-top: var(--space-6);
+  min-width: 0;
+}
+.paper .backchat-directory h3 {
+  font: 840 2.375rem/1 var(--display);
+  text-transform: uppercase;
+}
+.paper .backchat-directory p {
+  font: italic 500 1.125rem/1.33 var(--serif);
+  margin: var(--space-2) 0 var(--space-3);
+}
+.paper .backchat-directory > div {
+  flex-wrap: wrap;
+  row-gap: 0;
+  padding-block: var(--space-2);
+  border-top: 1px solid rgb(21 24 32 / 26%);
+}
+.paper .backchat-directory > div:first-of-type {
+  border-top: 4px double;
+}
+.paper .backchat-directory :is(button, .edition-link),
+.paper .backchat-directory :is(button, .edition-link)[aria-pressed="true"],
+.paper .backchat-directory :is(button, .edition-link):hover {
+  color: var(--paper);
+}
+.paper .backchat-directory :is(button, .edition-link):focus-visible {
+  outline-color: #833d16;
+}
+/* Only one Follow per writer when the directory sits alongside the posts. */
+@media (min-width: 951px) {
+  .paper .backchat-page[data-directory="true"] .backchat-dateline .follow {
+    display: none;
+  }
+}
+@media (max-width: 950px) {
+  .paper .backchat-page[data-directory="true"] .backchat-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+}
+@media (max-width: 500px) {
+  .paper .backchat-actions {
+    font-size: 0.8125rem;
+    gap: 0 var(--space-3);
+  }
+  .paper .backchat-actions :is(button, .edition-link) {
+    gap: var(--space-1);
+  }
+  .paper .backchat-banner {
+    gap: var(--space-3);
+    padding-bottom: var(--space-4);
+  }
+  .paper .backchat-mast {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+  .paper .backchat-mast button {
+    font-size: 0.8125rem;
+  }
+  .paper .backchat-banner h2 {
+    font-size: 2.25rem;
+    margin: 0;
+  }
+}
+@media (max-width: 420px) {
+  .paper .backchat-page .backchat-actions {
+    gap: 0 var(--space-2);
+  }
+  .paper .backchat-tools button svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .paper .backchat-like[aria-pressed="true"] svg {
+    animation: backchat-heart 0.24s ease-out;
+  }
+  @keyframes backchat-heart {
+    45% {
+      transform: scale(1.24) rotate(-8deg);
+    }
+  }
+}
+.paper .backchat-post .post-excerpt {
+  width: 100%;
+  display: block;
+  text-align: left;
+  min-height: 0;
+  white-space: normal;
+  user-select: text;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .paper .backchat-post .post-excerpt,
+  .paper .backchat-title .headline {
+    min-height: var(--touch-height);
+  }
+}
+.paper .post-excerpt:hover {
+  text-decoration: none;
+}
+.paper .backchat-directory {
+  background-image: var(--crease), var(--grain);
+  background-size:
+    100% 100%,
+    256px 256px,
+    100% 100%;
+  box-shadow: var(--lift);
+}
+.paper .backchat-post .backchat-dateline {
+  margin-bottom: var(--space-1);
+}
+.paper .backchat-post .letter-body {
+  display: flow-root;
+  color: var(--stock-ink);
+  text-align: left;
+}
+.paper .backchat-post .letter-body:focus-visible {
+  outline-color: var(--letter-ink);
+}
+.paper .backchat-post .motion-citation {
+  display: block;
+  text-align: left;
+  white-space: normal;
+  clear: both;
+}
+.paper .motion-quote {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+  width: 100%;
+  font: 650 0.8125rem/1.35 var(--sans);
+  text-align: left;
+}
+.paper .quote-credit {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  flex-wrap: wrap;
+  color: var(--quote-ink, var(--accent));
+}
+.paper .motion-quote .polity-seal {
+  width: 26px;
+  height: 26px;
+}
+.paper .quote-group,
+.paper .quote-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.paper .quote-meta {
+  flex: auto;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.paper .quote-id {
+  font-weight: 550;
+  color: var(--quote-ink, var(--sub));
+}
+.paper .quote-status {
+  white-space: nowrap;
+  margin-left: auto;
+  font: 740 var(--edition-caption)/1.35 var(--sans);
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+}
+.paper .quote-status[data-status="Passed"] {
+  color: var(--quote-pass, var(--aye));
+}
+.paper .quote-status[data-status="Rejected"] {
+  color: var(--quote-fail, var(--nay));
+}
+.paper .quote-headline {
+  font: 800 clamp(1.375rem, 4.2cqi, 1.875rem)/1.07 var(--display);
+  text-transform: uppercase;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+.paper .backchat-post .motion-citation:is(:hover, :focus-visible) {
+  color: var(--quote-ink, var(--accent));
+  border-color: currentColor;
+  outline-color: currentColor;
+  text-decoration: none;
+}
+.paper .motion-reference .quote-headline,
+.paper .motion-search .quote-headline {
+  font-size: 1.35rem;
+}
+.paper .motion-reference .quote-credit,
+.paper .motion-search .quote-credit {
+  font-size: 0.75rem;
+}
+@media (width<480px) {
+  .paper .quote-credit {
+    font-size: 0.75rem;
+    gap: var(--space-1);
+  }
+  .paper .motion-quote .polity-seal {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+/* A filed extract is cut from the same stock as the full motion.
+   The staple sits above the type, through both sheets. */
+.paper :is(.backchat-post, .motion-reference) .motion-slip {
+  --quote-ink: #282627;
+  --quote-pass: #24593d;
+  --quote-fail: #852e28;
+  --rule-size: clamp(1.25rem, 3.8cqi, 1.625rem);
+  --file-margin: clamp(1.25rem, 4cqi, 2rem);
+  --slant: -1.12deg;
+  --cross-fold: linear-gradient(
+    92deg,
+    transparent calc(36% - 18px),
+    #fff6 calc(36% - 1px),
+    #65452a25 36%,
+    #8152220d calc(36% + 6px),
+    transparent calc(36% + 26px)
+  );
+  width: auto;
+  margin: var(--space-5) 0 var(--space-4);
+  padding: 1.125rem var(--file-margin) var(--space-3);
+  border: 0;
+  border-radius: 0;
+  color: var(--stock-ink);
+  background: var(--stock-paper);
+  box-shadow:
+    0 -4px 5px -2px #281a0b59,
+    0 2px 3px #20150a6b,
+    -6px 9px 10px -5px #0009,
+    4px 12px 12px -9px #000b;
+}
+.paper .backchat-post .correspondence .motion-slip {
+  margin: -1.25rem 1.5% var(--space-2) 3%;
+}
+.paper :is(.backchat-post, .motion-reference) .motion-slip .motion-quote {
+  position: relative;
+  gap: var(--space-1);
+}
+.paper .motion-slip .motion-quote::before {
+  content: "";
+  position: absolute;
+  inset: -1.125rem auto -0.875rem calc(0.55rem - var(--file-margin));
+  border-inline: 1px solid #9a332f45;
+  width: 3px;
+  pointer-events: none;
+}
+.paper .motion-slip .decision-folio {
+  font-size: 0.75rem;
+  padding-bottom: var(--space-1);
+  margin-bottom: var(--space-1);
+  gap: var(--space-1);
+}
+.paper .motion-slip .quote-group {
+  font: 640 1rem/1.1 var(--serif);
+  letter-spacing: -0.02em;
+}
+.paper .motion-slip .quote-credit {
+  color: var(--stock-ink);
+}
+.paper .motion-slip .quote-headline {
+  letter-spacing: -0.022em;
+}
+.paper .motion-slip .quote-meta {
+  flex: 1 0 max-content;
+}
+.paper .motion-slip .quote-status {
+  font-family: var(--typed);
+}
+.paper .motion-slip .quote-group .polity-seal {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+.paper .motion-slip::before {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: var(--file-margin);
+  width: 1.55rem;
+  height: 3px;
+  border-radius: 2px;
+  rotate: -6deg;
+  background:
+    linear-gradient(90deg, #403828, transparent 9% 92%, #403828),
+    linear-gradient(#fff 4%, #acaea7 35%, #676866 66%, #373732);
+  box-shadow:
+    0 1px 1.5px #2e231ab5,
+    -1px 0 1px #282216,
+    1px 0 1px #282216;
+}
+.paper
+  :is(.backchat-post, .motion-reference)
+  .motion-slip:is(:hover, :focus-visible)
+  .quote-headline {
+  color: #843021;
+}
+@media (forced-colors: active) {
+  .paper .backchat-post .motion-citation {
+    outline: 1px solid LinkText;
+  }
+}

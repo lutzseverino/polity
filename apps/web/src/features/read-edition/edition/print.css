@@ -1,0 +1,75 @@
+/* The printed edition uses real paper. Keep the text, figures, vote
+   counts and disposition, and leave the interactive controls on screen. */
+html[data-read-edition],
+body[data-read-edition],
+.paper[data-edition="extra"] {
+  color-scheme: light;
+  --extra-canvas: white;
+  --ink: #171717;
+  --aye: #13564c;
+  --nay: #893527;
+  --accent: #171717;
+  --sub: #444;
+  --wash: #eee;
+  --line: #999;
+  background: white;
+  padding: 0;
+  min-height: 0;
+}
+
+.paper *,
+.paper *::before,
+.paper *::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+.paper .sheet.indexed,
+.paper .columns {
+  display: block;
+}
+
+.paper
+  :is(
+    .edition-header,
+    .edition-index,
+    .phone-nav,
+    .endpaper,
+    .rail,
+    .go-back,
+    .story-nav,
+    .feed-filter,
+    .feed-composer,
+    .story-letter,
+    .reply-signup,
+    .decision-controls,
+    .decision-discussion,
+    .opinion,
+    .record-tab,
+    .follow,
+    .dispatch-actions,
+    .actions,
+    .floor-actions,
+    .story-reply-actions,
+    .more-entries
+  ),
+.paper .sheet.indexed::before {
+  display: none !important;
+}
+
+.paper[data-edition="extra"]
+  :is(.decision-sheet, .motion-slip, .correspondence, .letter-body) {
+  --paper: #171717;
+  background: white !important;
+  box-shadow: none !important;
+  text-shadow: none;
+  transform: none;
+  &::after,
+  &::before {
+    display: none;
+  }
+}
+
+.paper :is(.register-tally, .register-finding, .story-reply, .motion-quote) {
+  break-inside: avoid;
+}

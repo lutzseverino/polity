@@ -1,0 +1,171 @@
+.s-dialog .member-ballot {
+  display: grid;
+  container: ballot / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding: var(--space-4);
+  color: #171923;
+  --ink: #171923;
+  --sub: var(--print-sub);
+  border: 0;
+}
+.s-dialog .ballot-folio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  border-bottom: 3px double var(--print-sub);
+  padding-bottom: var(--space-2);
+}
+.s-dialog .ballot-folio .polity-seal {
+  width: 30px;
+}
+.s-dialog .ballot-folio small {
+  margin-left: auto;
+  font: 600 0.75rem/1.4 monospace;
+  text-transform: uppercase;
+  flex: none;
+}
+.s-dialog .member-ballot h3 {
+  font: 610 1.625rem/1.12 var(--serif);
+  text-wrap: pretty;
+}
+.s-dialog .ballot-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: var(--space-3);
+  scroll-margin-block: 12px;
+}
+.s-dialog .ballot-choices .outline {
+  color: var(--vote);
+  border-color: var(--vote);
+}
+.s-dialog .ballot-choices button[aria-pressed="false"]:hover {
+  background: color-mix(in srgb, var(--vote) 12%, transparent);
+  color: var(--vote);
+}
+.s-dialog .cast-vote {
+  width: 100%;
+  min-height: var(--touch-height);
+}
+.s-dialog .ballot-choices button[aria-pressed="true"] {
+  background: var(--vote);
+  border-color: var(--vote);
+  min-height: var(--control-height);
+}
+@media (max-width: 450px), (max-height: 700px) {
+  .s-dialog:has(.member-ballot) [data-slot="dialog-title"] {
+    font-size: 1.85rem;
+  }
+  .s-dialog .member-ballot {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+  .s-dialog .member-ballot h3 {
+    font-size: 1.25rem;
+  }
+  .s-dialog .member-ballot .ballot-folio {
+    flex-wrap: wrap;
+  }
+}
+@media (max-height: 640px) {
+  .s-dialog:has(.member-ballot) :is(.inside, [data-slot="drawer-content"]) {
+    gap: var(--space-2);
+    scroll-padding-block: 12px;
+  }
+  .s-dialog .member-ballot h3 {
+    font-size: 1.125rem;
+  }
+  .s-dialog .member-ballot {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+}
+
+@container ballot (width < 15rem) {
+  .member-ballot .tally {
+    flex-direction: column;
+    align-items: start;
+  }
+}
+@container ballot (width < 17rem) {
+  .s-dialog .member-ballot .ballot-folio {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 var(--space-2);
+  }
+  .s-dialog .ballot-folio .polity-seal {
+    grid-row: 1/3;
+  }
+  .s-dialog .member-ballot .ballot-folio small {
+    margin: 0;
+  }
+}
+
+/* Only the motion scrolls. A choice and its confirmation always travel together. */
+.s-dialog .ballot-actions {
+  display: grid;
+  gap: var(--space-2);
+}
+.s-dialog .ballot-reading {
+  min-height: 80px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  margin-inline: calc(-1 * var(--space-1));
+  padding: var(--space-2) var(--space-1) var(--space-4);
+}
+.s-dialog .ballot-reading > .member-ballot + p {
+  margin-top: var(--space-4);
+}
+.s-dialog .ballot-reading [data-slot="dialog-description"] {
+  margin: 0 0 var(--space-3);
+}
+.s-dialog .ballot-reading:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.s-dialog:has(.ballot-reading) {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.s-dialog [data-slot="drawer-content"] > .inside:has(.ballot-reading) {
+  flex-shrink: 1;
+}
+.s-dialog .inside:has(.ballot-reading) {
+  grid-template-rows: minmax(80px, 1fr);
+  grid-auto-rows: auto;
+  min-height: 0;
+}
+@media (max-height: 480px) {
+  .s-dialog:has(.ballot-reading) {
+    padding-block: var(--space-2)
+      max(var(--space-3), env(safe-area-inset-bottom));
+    gap: var(--space-2);
+  }
+  .s-dialog:has(.ballot-reading) [data-slot="dialog-description"] {
+    font-size: 0.875rem;
+  }
+}
+
+.s-dialog .ballot-receipt {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+.s-dialog .ballot-receipt button {
+  flex: 1 1 auto;
+}
+/* Only the drawer content and the long ballot can scroll. The drawer's
+   decorative bleed otherwise becomes a second scroll range on touch. */
+.s-dialog[data-slot="drawer-popup"]:has(.ballot-reading) {
+  overflow: visible;
+}
+
+.s-dialog .ballot-deadline {
+  display: inline-block;
+  vertical-align: middle;
+  margin-inline-start: var(--space-2);
+  color: var(--accent);
+  font: 670 0.875rem/1.3 var(--sans);
+  text-transform: none;
+  letter-spacing: normal;
+  font-variant-numeric: tabular-nums;
+}

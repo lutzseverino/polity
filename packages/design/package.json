@@ -8,6 +8,7 @@
   },
   "exports": {
     ".": "./src/index.ts",
+    "./extra.css": "./src/themes/extra.css",
     "./brand.css": "./src/themes/brand.css",
     "./product.css": "./src/themes/product.css",
     "./tokens": "./src/tokens.ts",

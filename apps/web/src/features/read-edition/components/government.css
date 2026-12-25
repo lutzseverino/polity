@@ -1,0 +1,502 @@
+.paper .public-register {
+  margin-block: var(--space-6);
+}
+.paper .public-register .group-heading {
+  margin-bottom: var(--space-2);
+}
+.paper #government-detail {
+  margin-top: var(--space-3);
+}
+.paper
+  #government-detail
+  > :is(.assembly-page, .group-charter, .branch:has(.duty-roster)) {
+  max-width: 46rem;
+}
+.paper #government-detail > .group-charter {
+  margin-inline: auto;
+  padding: clamp(var(--space-5), 5cqi, 3.5rem);
+}
+.paper #government-detail .provision p {
+  font-size: 1.1875rem;
+  line-height: 1.45;
+}
+.paper #government-detail .group-heading {
+  margin-bottom: var(--space-4);
+}
+.paper .back-to-map {
+  min-height: var(--touch-height);
+  margin-bottom: var(--space-4);
+  font-size: 0.9375rem;
+  color: var(--sub);
+}
+.paper .back-to-map:hover {
+  color: var(--accent);
+}
+.paper .election-notice {
+  display: block;
+  max-width: 62ch;
+  font: 500 1rem/1.35 var(--sans);
+  color: var(--sub);
+  text-wrap: pretty;
+}
+.paper .election-notice b {
+  display: block;
+  color: var(--accent);
+  font-weight: 720;
+  margin-bottom: var(--space-1);
+  text-wrap: balance;
+}
+.paper .institution-remit {
+  margin-bottom: var(--space-3);
+}
+.paper .officer-writing {
+  display: flex;
+  justify-content: flex-start;
+  width: fit-content;
+  font: 650 0.9375rem/1.3 var(--sans);
+}
+.paper .office-roll > div {
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+}
+.paper .office-roll dt {
+  font: 680 1rem/1.35 var(--sans);
+  margin-bottom: var(--space-1);
+}
+.paper .office-roll dt span {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.paper .office-roll dd {
+  font: 510 1.125rem/1.3 var(--serif);
+  color: var(--sub);
+}
+.paper .office-roll.duty-roster {
+  border-inline-start: 3px solid var(--accent);
+  padding-inline-start: var(--space-4);
+}
+.paper .duty-roster dt {
+  padding: var(--space-1) var(--space-2);
+  margin-inline-start: calc(-1 * var(--space-2));
+  font: 740 1.55rem/1.1 var(--serif);
+}
+.paper .petition {
+  margin-bottom: var(--space-4);
+}
+.paper .institution-motion {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-4);
+  text-align: left;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: 0;
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-3);
+  font: 680 1.18rem/1.26 var(--serif);
+  color: var(--ink);
+}
+.paper .institution-motion:is(:hover, :focus-visible),
+.paper .institution-motion > svg {
+  color: var(--accent);
+}
+.paper .institution-motion small {
+  color: var(--accent);
+  font: 640 0.8125rem/1.4 var(--sans);
+  margin-bottom: var(--space-1);
+}
+.paper .council-floor {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: var(--column-gap);
+  scroll-margin-top: var(--pinned-tabs);
+  margin-block: var(--space-4);
+  align-items: start;
+}
+.paper .office-index {
+  display: grid;
+  border-top: 1px solid var(--line);
+}
+.paper .office-index .council-seat {
+  display: grid;
+  grid-template-columns: auto minmax(4rem, 0.9fr) minmax(0, 1.6fr) auto;
+  gap: var(--space-3);
+  border-radius: 0;
+  padding: var(--space-1) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  min-height: var(--touch-height);
+}
+.paper .council-seat span:first-child {
+  font-size: 0.75rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.paper .council-seat strong {
+  font: 720 1.25rem/1.1 var(--serif);
+}
+.paper .council-seat .role-label {
+  color: var(--sub);
+  font: 530 0.9375rem/1.2 var(--sans);
+}
+.paper .office-index .council-seat > svg {
+  color: var(--accent);
+  width: 1rem;
+}
+.paper .council-seat:hover {
+  text-decoration: none;
+  background: var(--wash);
+}
+.paper .duty-roster dt[aria-current],
+.paper .council-seat[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--paper);
+}
+.paper .office-index .council-seat[aria-pressed="true"] :is(span, svg) {
+  color: inherit;
+}
+.paper .council-seat:focus-visible {
+  z-index: 1;
+  outline-offset: 2px;
+}
+.paper .seat-file {
+  border-block: 4px double var(--accent);
+  padding-bottom: var(--space-3);
+  position: sticky;
+  scroll-margin-block: calc(var(--pinned-tabs) + var(--space-4)) var(--space-3);
+  top: calc(var(--below-navigation) + var(--pinned-tabs) + var(--space-4));
+}
+.paper .seat-browse {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.paper .seat-browse small {
+  margin-right: auto;
+}
+.paper .seat-browse button {
+  width: var(--touch-height);
+  min-height: var(--touch-height);
+  flex: none;
+}
+.paper .seat-browse button:hover {
+  background: var(--wash);
+}
+.paper .seat-bio {
+  padding-top: var(--space-3);
+  /* Reserve the remit, motion and optional byline when stepping through
+     the register. Longer text can still expand the file. */
+  --crest: clamp(76px, 10.5cqi, 130px);
+  --file-copy: 13rem;
+  min-height: calc(var(--file-copy) + var(--crest) + var(--byline, 0px));
+}
+.paper .council-floor:not([data-short-roll]) .seat-bio {
+  --byline: 2.5rem;
+}
+.paper .seat-bio header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-2) var(--space-4);
+}
+.paper .seat-bio h4 {
+  font: 770 clamp(2.5rem, 5.75cqi, 4.75rem)/1 var(--serif);
+  margin: 0;
+  letter-spacing: -0.03em;
+  scroll-margin-top: var(--space-7);
+}
+.paper .seat-bio h4 span {
+  display: block;
+  font: 700 clamp(1.05rem, 2cqi, 1.3rem)/1.15 var(--sans);
+  color: var(--accent);
+  margin-top: var(--space-1);
+  letter-spacing: 0;
+}
+.paper .seat-bio .insignia {
+  width: var(--crest);
+  height: auto;
+  flex: none;
+  color: var(--accent);
+}
+.paper .insignia svg {
+  width: 52px;
+  height: 52px;
+}
+.paper .seat-bio p {
+  font: 510 clamp(1.25rem, 2.4cqi, 1.65rem)/1.22 var(--serif);
+  margin-block: var(--space-3) var(--space-5);
+  text-wrap: pretty;
+}
+.paper .office-business {
+  display: flex;
+  gap: var(--space-4);
+  width: 100%;
+  padding-block: var(--space-3);
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  font: 500 1rem/1.4 var(--sans);
+  text-align: left;
+  justify-content: space-between;
+  color: var(--ink);
+}
+.paper .office-business svg {
+  color: var(--accent);
+  flex: none;
+}
+.paper .office-business small {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.paper .institution-brief {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  grid-column: 1 / -1;
+}
+.paper .institution-brief .institution-remit {
+  margin: 0;
+}
+.paper .institution-brief svg {
+  color: var(--accent);
+  width: 3.5rem;
+  flex: none;
+}
+@container government (width >= 44rem) {
+  /* Keep the map link below the sticky tabs when an office is opened. */
+  .paper #government-detail .group-heading {
+    scroll-margin-top: calc(
+      var(--pinned-tabs) + var(--touch-height) + var(--space-4)
+    );
+  }
+  .paper .seat-bio {
+    --file-copy: 11.5rem;
+  }
+  .paper .council-floor {
+    grid-template-rows: auto 1fr;
+    row-gap: 0;
+  }
+  .paper .council-floor .institution-brief {
+    grid-column: 2;
+    grid-row: 1;
+    align-items: flex-start;
+    border-top: 1px solid var(--line);
+    padding-block: var(--space-4);
+  }
+  .paper .council-floor .office-index {
+    grid-column: 1;
+    grid-row: 1 / -1;
+  }
+}
+@container government (width < 44rem) {
+  .paper .institution-brief {
+    margin-bottom: var(--space-2);
+  }
+  .paper .institution-brief svg {
+    display: none;
+  }
+}
+@container government (width < 18rem) {
+  .paper [data-short-roll] .council-seat {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-content: center;
+    row-gap: var(--space-1);
+  }
+  .paper [data-short-roll] .council-seat :is(span:first-child, svg) {
+    grid-row: span 2;
+  }
+  .paper [data-short-roll] .council-seat strong {
+    font-size: 1.75rem;
+  }
+  .paper [data-short-roll] .role-label {
+    grid-area: 2 / 2;
+    font-size: 1.0625rem;
+  }
+}
+
+@container government (width < 44rem) {
+  .paper .council-floor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+  .paper .seat-file {
+    position: static;
+  }
+  .paper .council-floor:not([data-short-roll]) {
+    grid-template-columns: repeat(var(--columns, 1), minmax(0, 1fr));
+    gap: var(--space-1);
+
+    .office-index {
+      display: contents;
+    }
+    .seat-file {
+      grid-column: 1 / -1;
+      /* The first seat on an odd roll occupies a full row. */
+      grid-row: calc(
+        3 + var(--lead) +
+          round(down, (var(--seat-index) - var(--lead)) / var(--columns, 1), 1)
+      );
+      margin-block: var(--space-2);
+      scroll-margin-block: calc(
+          var(--pinned-tabs) + max(var(--touch-height), 2.75rem) +
+            var(--space-3)
+        )
+        var(--space-3);
+    }
+    .council-seat {
+      align-self: stretch;
+      height: auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 2px var(--space-1);
+      align-content: start;
+      padding: var(--space-1) var(--space-2);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+    }
+    .council-seat strong {
+      font-size: 1.0625rem;
+      grid-area: 1 / 1;
+    }
+    .council-seat span:first-child {
+      font-size: var(--edition-caption);
+      grid-area: 1 / -2;
+    }
+    .council-seat svg {
+      display: none;
+    }
+    .council-seat .role-label {
+      grid-column: 1 / -1;
+      font-size: 0.8125rem;
+    }
+    /* Lead with the first office on odd rolls so the remaining pairs of
+       seats can share their rows. */
+    .council-seat:first-child:nth-last-child(odd) {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, max-content) minmax(0, 1fr) auto;
+      align-content: center;
+      gap: var(--space-2);
+
+      .role-label {
+        grid-area: 1 / 2;
+      }
+    }
+  }
+}
+/* Allow at least 6.25rem per button, plus the gap between columns. */
+@container government (width >= 13rem) {
+  .paper .council-floor {
+    --columns: 2;
+  }
+}
+@container government (width >= 19.5rem) {
+  .paper .council-floor {
+    --columns: 3;
+  }
+}
+@container government (width >= 26rem) {
+  .paper .council-floor {
+    --columns: 4;
+  }
+}
+@media (height < 44rem) {
+  @container government (width < 44rem) {
+    .paper .seat-bio {
+      --crest: 56px;
+      min-height: 0;
+      padding-top: var(--space-2);
+    }
+    .paper .seat-bio header {
+      margin-block: 0 var(--space-2);
+    }
+    .paper .seat-bio h4 {
+      font-size: 2rem;
+    }
+    .paper .seat-bio p {
+      margin-block: var(--space-2) var(--space-3);
+    }
+    .paper .office-business {
+      padding-block: var(--space-2);
+    }
+  }
+}
+@container government (29rem <= width < 44rem) {
+  .paper .seat-bio {
+    --file-copy: 11rem;
+  }
+}
+@container government (width < 18rem) {
+  .paper .seat-bio {
+    --file-copy: 15rem;
+  }
+}
+@container government (width < 14rem) {
+  .paper .seat-bio header {
+    flex-wrap: wrap;
+  }
+  .paper .seat-bio h4 {
+    font-size: 2rem;
+  }
+  .paper [data-short-roll] .council-seat {
+    padding-inline: var(--space-1);
+    column-gap: var(--space-1);
+  }
+}
+.paper .decision-response .office-duties {
+  margin-top: var(--space-7);
+}
+.paper .office-duties :is(.edition-link, button) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  width: 100%;
+  gap: var(--space-3);
+  padding-block: var(--space-2);
+  color: var(--ink);
+  text-align: left;
+  font: 500 1.125rem/1.26 var(--serif);
+}
+.paper .office-duties .insignia {
+  width: 42px;
+  height: auto;
+}
+.paper .office-duties strong {
+  display: block;
+  font: 650 0.875rem/1.4 var(--sans);
+  margin-bottom: var(--space-1);
+}
+.paper .office-duties :is(strong, svg) {
+  color: var(--accent);
+}
+.paper .council-work {
+  grid-column: 1 / -1;
+}
+@container government (width >= 44rem) {
+  .paper .council-floor:not(:has(.seat-file)) .council-work {
+    grid-area: 2 / 2;
+  }
+  .paper .council-floor:has(.seat-file) .office-index {
+    grid-row: 1 / 3;
+  }
+}
+.paper .assembly-count {
+  display: block;
+  margin-top: var(--space-2);
+  color: var(--sub);
+  font: 530 0.9375rem/1.3 var(--sans);
+}
+.paper .duty-roster > div {
+  padding-inline-start: calc(3rem + var(--space-3));
+  position: relative;
+}
+.paper .duty-roster dt .user-avatar {
+  position: absolute;
+  inset-inline-start: 0;
+  top: var(--space-3);
+  width: 3rem;
+  height: 3rem;
+  color: var(--accent);
+}
+.paper .public-register .council-business {
+  margin-block: var(--space-5) var(--space-3);
+}

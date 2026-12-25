@@ -30,7 +30,9 @@ export function createAppRouter(
     defaultPreloadStaleTime: 0,
     history,
     routeTree,
-    scrollRestoration: true,
+    // The edition also positions deep links on first load. A second reset
+    // here would move the viewport away from the focused office or reply.
+    scrollRestoration: ({ location }) => location.pathname !== "/extra",
     Wrap: ({ children }) => (
       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
     ),

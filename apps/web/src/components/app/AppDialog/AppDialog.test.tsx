@@ -1,6 +1,6 @@
 import { setupI18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
@@ -58,11 +58,10 @@ function createResponsiveViewport(initiallyMobile: boolean) {
       value: matches ? 500 : 1024,
       writable: true,
     });
-    act(() =>
-      listeners.forEach((listener) => {
-        listener();
-      }),
-    );
+    // Separate MediaQueryLists can notify React in separate commits.
+    for (const listener of Array.from(listeners)) {
+      act(() => listener());
+    }
   };
 
   Object.defineProperty(window, "matchMedia", {
@@ -143,6 +142,20 @@ describe("AppDialog", () => {
     expect(drawer).toHaveAttribute("data-starting-style");
   });
 
+  it("opens a mounted mobile drawer without waiting another animation frame", () => {
+    setMobileViewport(true);
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation(() => 1);
+    const dialog = (open: boolean) => (
+      <AppDialog open={open}>
+        <AppDialogContent showCloseButton={false}>
+          <AppDialogTitle>Write</AppDialogTitle>
+        </AppDialogContent>
+      </AppDialog>
+    );
+    const { rerender } = render(dialog(false));
+    rerender(dialog(true));
+    expect(screen.getByRole("dialog")).toHaveAttribute("data-starting-style");
+  });
   it("preserves dialog composition on desktop", async () => {
     const user = userEvent.setup();
     setMobileViewport(false);
@@ -184,6 +197,43 @@ describe("AppDialog", () => {
     await user.click(screen.getByRole("button", { name: "Close" }));
 
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("keeps a controlled dialog open and traps focus across breakpoint changes", async () => {
+    const user = userEvent.setup();
+    const viewport = createResponsiveViewport(false);
+    const onOpenChange = vi.fn();
+    render(
+      <AppDialog open onOpenChange={onOpenChange}>
+        <AppDialogTrigger>Open settings</AppDialogTrigger>
+        <AppDialogContent showCloseButton={false}>
+          <AppDialogTitle>Settings</AppDialogTitle>
+          <AppDialogClose>Close</AppDialogClose>
+        </AppDialogContent>
+      </AppDialog>,
+    );
+
+    expect(screen.getByRole("dialog")).toHaveAttribute(
+      "data-slot",
+      "dialog-content",
+    );
+
+    for (const [mobile, slot] of [
+      [true, "drawer-popup"],
+      [false, "dialog-content"],
+    ] as const) {
+      viewport.setMobile(mobile);
+      const dialog = await screen.findByRole("dialog", { name: "Settings" });
+      expect(dialog).toHaveAttribute("data-slot", slot);
+
+      const expectFocusInside = () =>
+        expect(dialog.contains(document.activeElement)).toBe(true);
+      await waitFor(expectFocusInside);
+      await user.tab();
+      await waitFor(expectFocusInside);
+    }
+
+    expect(onOpenChange).not.toHaveBeenCalled();
   });
 
   it("preserves uncontrolled open state across responsive primitive changes", async () => {
