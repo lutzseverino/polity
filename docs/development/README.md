@@ -7,7 +7,7 @@ Build, test and maintain the Polity workspace.
 Use Node.js 24 or 26, pnpm 11.28.9 (the root `packageManager` pin), Java 21
 and the checked-in Maven wrapper. Run commands from the repository root.
 Install the JavaScript workspace with `pnpm install --frozen-lockfile` from the
-root `pnpm-lock.yaml`. Maven resolves the published Cardo 0.1.0-rc.5 baseline
+root `pnpm-lock.yaml`. Maven resolves the published Cardo 0.1.0 release
 from Maven Central.
 
 Run `pnpm dev:web`, `pnpm dev:landing`, or `pnpm dev:mobile` for the selected

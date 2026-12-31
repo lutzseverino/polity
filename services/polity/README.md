@@ -6,7 +6,7 @@ The service owns Polity's domain behavior, API contract, persistence, permission
 decisions. Shared authorization, identity, billing, and API mechanics come from
 [Cardo](https://github.com/lutzseverino/cardo).
 
-The service imports the published Cardo BOM at `0.1.0-rc.5`.
+The service imports the published Cardo BOM at `0.1.0`.
 
 ## Development
 

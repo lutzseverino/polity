@@ -78,7 +78,7 @@ convergence.
 - The browser observes Polity's durable convergence state without inferring grants, restaging failed work,
   or storing bearer tokens.
 - Browser-session timing is verified against Cardo's merged contract through mock scenarios. Live
-  same-origin verification waits for a published Cardo release that contains it; `0.1.0-rc.5` does not.
+  same-origin verification needs a deployment of Cardo `0.1.0`, the first release that contains it.
 
 ## Alternatives Considered
 
