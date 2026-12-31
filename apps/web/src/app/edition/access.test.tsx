@@ -186,7 +186,7 @@ describe("edition access", () => {
       });
       await waitFor(() => expect(field).toHaveFocus());
       expect(field).toHaveAccessibleDescription(
-        expect.stringContaining("Replying to " + author),
+        expect.stringContaining("Replying to " + author) as string,
       );
       expect(field).toHaveValue("");
     },

@@ -2,7 +2,6 @@ package com.odonta.polity.controller;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.odonta.polity.result.PageResult;
 import java.io.IOException;
 import java.io.InputStream;
@@ -12,6 +11,7 @@ import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
 import org.yaml.snakeyaml.Yaml;
+import tools.jackson.databind.ObjectMapper;
 
 class PaginationContractTest {
   private static final String PAGE_PARAMETER = "#/components/parameters/Page";

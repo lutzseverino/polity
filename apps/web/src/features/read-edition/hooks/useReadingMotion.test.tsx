@@ -337,9 +337,9 @@ describe("reading entrances", () => {
       const forward = takeColumns(visit!);
       expect(forward).toHaveTextContent("Field Notes");
       expect(forward?.querySelector(".story-nav")).toBeNull();
-      expect(forward?.querySelector(".destination")).toHaveStyle({
-        clipPath: "inset(88px 0 0)",
-      });
+      expect(
+        forward?.querySelector<HTMLElement>(".destination")?.style.clipPath,
+      ).toBe("inset(88px 0px 0px)");
       expect(forward?.querySelector("[data-lift]")).toHaveTextContent(
         "A morning edition",
       );
@@ -404,6 +404,6 @@ describe("reading entrances", () => {
     expect(layer).toHaveTextContent("Open story");
     expect(layer).not.toHaveTextContent("Next story");
     expect(layer).not.toHaveTextContent("Offscreen rail");
-    expect(layer?.querySelector("aside")).toHaveStyle({ height: "800px" });
+    expect(layer?.querySelector("aside")?.style.height).toBe("800px");
   });
 });

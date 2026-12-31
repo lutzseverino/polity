@@ -7,10 +7,9 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
-      "@/assets/*": ["assets/*"]
+      "@/*": ["./src/*"],
+      "@/assets/*": ["./assets/*"]
     },
     "module": "ESNext",
     "moduleResolution": "Bundler",

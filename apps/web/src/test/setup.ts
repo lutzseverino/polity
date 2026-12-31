@@ -35,7 +35,7 @@ Object.defineProperty(window, "matchMedia", {
 });
 
 beforeAll(() => {
-  apiMockServer.listen({ onUnhandledRequest: "error" });
+  apiMockServer.listen({ onUnhandledFrame: "error" });
 });
 
 afterEach(() => {

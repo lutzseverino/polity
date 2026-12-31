@@ -26,6 +26,6 @@
     "validate": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm check:architecture && pnpm check:theme"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
   }
 }

@@ -37,9 +37,9 @@ The service's integration tests and runtime smoke tests need Docker.
 - Landing's TypeScript check, architecture check and build, and mobile's
   TypeScript and architecture checks.
 
-Landing keeps its own TypeScript 5.9 compiler, and mobile keeps Expo's
-TypeScript 6. Dependency Cruiser reads TypeScript through the root
-TypeScript 5.9, because TypeScript 7 publishes no compiler API.
+Landing and mobile use TypeScript 6, which openapi-typescript and Expo need.
+Dependency Cruiser reads TypeScript through the root TypeScript 6, because
+TypeScript 7 publishes no compiler API it can use.
 
 oxlint's correctness rules replace Biome's recommended lint rules, and the
 typed, hooks, react-refresh and restricted-import rules carry over from

@@ -17,5 +17,12 @@ const worker = setupWorker(
 
 export function startBrowserApiMocking() {
   materializeBrowserSessionScenarioCsrf();
-  return worker.start({ onUnhandledRequest: handleUnhandledBrowserRequest });
+  return worker.start({
+    onUnhandledFrame: ({ frame, defaults }) => {
+      if (frame.protocol === "http") {
+        const { request } = frame.data as { request: Request };
+        handleUnhandledBrowserRequest(request, defaults);
+      }
+    },
+  });
 }

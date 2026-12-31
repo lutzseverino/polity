@@ -7,9 +7,8 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "strict": true,
-    "baseUrl": ".",
     "paths": {
-      "@/*": ["src/*"],
+      "@/*": ["./src/*"],
       "@polity/design": ["../../packages/design/src/index.ts"],
       "@polity/design/*": ["../../packages/design/src/*"]
     },
