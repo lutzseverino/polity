@@ -51,13 +51,20 @@ it has the shared touch target and localized accessible label; callers can disab
 primitive's existing `showCloseButton` prop and compose `AppDialogClose` themselves.
 
 ```tsx
+// Root and content must switch primitives in the same commit.
+const MobileDialogContext = createContext(false);
+
 function AppDialog({ onOpenChange, ...props }: AppDialogProps) {
   const isMobile = useIsMobile();
 
-  return isMobile ? (
-    <Drawer showSwipeHandle {...props} onOpenChange={onOpenChange} />
-  ) : (
-    <Dialog {...props} onOpenChange={onOpenChange} />
+  return (
+    <MobileDialogContext value={isMobile}>
+      {isMobile ? (
+        <Drawer showSwipeHandle {...props} onOpenChange={onOpenChange} />
+      ) : (
+        <Dialog {...props} onOpenChange={onOpenChange} />
+      )}
+    </MobileDialogContext>
   );
 }
 
@@ -66,7 +73,7 @@ function AppDialogContent({
   showCloseButton = true,
   ...props
 }: AppDialogContentProps) {
-  const isMobile = useIsMobile();
+  const isMobile = useContext(MobileDialogContext);
   const content = (
     <>
       {children}

@@ -74,8 +74,8 @@ function createResponsiveViewport(initiallyMobile: boolean) {
   return { setMobile };
 }
 
-function renderAppDialog() {
-  return render(
+function createAppDialog() {
+  return (
     <AppDialog>
       <AppDialogTrigger>Review invitation</AppDialogTrigger>
       <AppDialogContent showCloseButton={false}>
@@ -83,8 +83,16 @@ function renderAppDialog() {
         <AppDialogDescription>Invitation details</AppDialogDescription>
         <AppDialogClose>Close</AppDialogClose>
       </AppDialogContent>
-    </AppDialog>,
+    </AppDialog>
   );
+}
+
+function renderAppDialog() {
+  return render(createAppDialog());
+}
+
+function activeElement() {
+  return document.activeElement as HTMLElement;
 }
 
 function renderAppDialogWithDefaultClose() {
@@ -235,6 +243,36 @@ describe("AppDialog", () => {
 
     expect(onOpenChange).not.toHaveBeenCalled();
   });
+
+  it.each([
+    ["desktop", false],
+    ["mobile", true],
+  ] as const)(
+    "keeps focus inside on %s when Tab repeats faster than a frame",
+    async (_viewport, isMobile) => {
+      const user = userEvent.setup();
+      setMobileViewport(isMobile);
+      render(
+        <>
+          {createAppDialog()}
+          <button type="button">Outside</button>
+        </>,
+      );
+      await user.click(
+        screen.getByRole("button", { name: "Review invitation" }),
+      );
+      const dialog = screen.getByRole("dialog");
+      await waitFor(() => expect(dialog).toContainElement(activeElement()));
+
+      vi.spyOn(window, "requestAnimationFrame").mockImplementation(() => 1);
+      for (const shift of [false, true]) {
+        for (let press = 0; press < 4; press += 1) {
+          await user.tab({ shift });
+          expect(dialog).toContainElement(activeElement());
+        }
+      }
+    },
+  );
 
   it("preserves uncontrolled open state across responsive primitive changes", async () => {
     const user = userEvent.setup();
