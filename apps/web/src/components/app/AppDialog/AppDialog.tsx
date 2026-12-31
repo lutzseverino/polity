@@ -18,7 +18,11 @@ type DialogOpenChangeDetails = Parameters<
 type DrawerOpenChangeDetails = Parameters<
   NonNullable<ComponentProps<typeof Drawer>["onOpenChange"]>
 >[1];
-type AppDialogProps = Omit<ComponentProps<typeof Dialog>, "onOpenChange"> & {
+// Dialog and Drawer handles are not interchangeable.
+type AppDialogProps = Omit<
+  ComponentProps<typeof Dialog>,
+  "handle" | "onOpenChange"
+> & {
   onOpenChange?: (
     open: boolean,
     eventDetails: DialogOpenChangeDetails | DrawerOpenChangeDetails,
