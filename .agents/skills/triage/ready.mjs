@@ -2,8 +2,19 @@
 
 import { setTimeout as wait } from "node:timers/promises";
 import { isDeepStrictEqual } from "node:util";
-import { factorySkipLabel } from "../../../operations/lib/factory-labels.mjs";
 import {
+  connectionFor,
+  executedAsScript,
+  pinnedFiles,
+  requestTimeoutMs,
+} from "../babysit/platform.mjs";
+import { runtimeModule } from "../babysit/runtime-module.mjs";
+
+const { factorySkipLabel } =
+  /** @type {typeof import("../../../operations/lib/factory-labels.mjs")} */ (
+    await import(runtimeModule("operations/lib/factory-labels.mjs"))
+  );
+const {
   issueContractAccountFiles,
   pinnedIssueContractAccounts,
   contractFootprint,
@@ -21,13 +32,9 @@ import {
   stopLabels,
   supersessionRefusal,
   verdictFormat,
-} from "../../../vendor/repo-canon/validate-issue-contract.mjs";
-import {
-  connectionFor,
-  executedAsScript,
-  pinnedFiles,
-  requestTimeoutMs,
-} from "../babysit/platform.mjs";
+} = /** @type {typeof import("../../../vendor/repo-canon/validate-issue-contract.mjs")} */ (
+  await import(runtimeModule("vendor/repo-canon/validate-issue-contract.mjs"))
+);
 
 // The validator binds one ready label; a companion carries no other state.
 const [readyLabel] = readyLabels;
@@ -35,17 +42,17 @@ const triageLabel = "state:triage";
 
 // Seam (deferred): Scriptorium configuration reads; consumers: 6; extraction proposed in https://github.com/lutzseverino/repo-canon/issues/967.
 // A single destination default-branch pin governs both result trust and the
-// factory's model label prefix. The prefix applies only where the installed
-// factory rules and configuration name this ready label.
+// factory's model label prefix. The prefix applies only where the repository
+// adopted the factory profile and its configuration names this ready label.
 async function readinessPolicy(connection) {
   try {
     const pinned = await pinnedFiles(connection, {
       ...issueContractAccountFiles,
-      rules: ".repo-standards/rules/factory-workflow.md",
       configuration: ".scriptorium/config.json",
     });
     const { files, evidence } = pinned;
-    if (files.rules === null) return { pinned, prefix: null };
+    if (!/^profile:\s*["']?factory["']?\s*$/m.test(files.selection ?? ""))
+      return { pinned, prefix: null };
     const { labels, modelLabelPrefix } =
       JSON.parse(files.configuration ?? "null") ?? {};
     if (typeof labels?.ready !== "string" || !modelLabelPrefix?.trim?.())

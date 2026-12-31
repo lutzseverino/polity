@@ -175,7 +175,10 @@ export async function resolveSeamsBoundary(connection, tag = seamsReleaseTag) {
 // `type:` label carries.
 const categories = new Set(["bug", "enhancement"]);
 const categoryLabel = (category) => `type:${category}`;
-const wayfinderChildLabels = new Set([
+// Read-only compatibility for existing planning issues. Keep their original
+// kinds, label precedence and validation outside the readiness workflow.
+const legacyMapLabel = "wayfinder:map";
+const legacyChildLabels = new Set([
   "wayfinder:research",
   "wayfinder:prototype",
   "wayfinder:grilling",
@@ -210,7 +213,7 @@ const contractSectionNames = new Set([
 ]);
 
 // Whether an issue's contract is a directly authored specification: it carries
-// no Wayfinder label, and its body's recognized contract
+// no legacy planning label, and its body's recognized contract
 // headings identify a specification. Labels are names or GitHub label objects.
 export function isSpecification({ labels, body }) {
   const names = (labels ?? []).map((label) =>
@@ -218,7 +221,7 @@ export function isSpecification({ labels, body }) {
   );
   return (
     !names.some(
-      (name) => name === "wayfinder:map" || wayfinderChildLabels.has(name),
+      (name) => name === legacyMapLabel || legacyChildLabels.has(name),
     ) && identifyContractContent(body) === "specification"
   );
 }
@@ -391,18 +394,19 @@ function supersededIds(value, repository) {
 }
 
 function isFilePath(item) {
-  return item
-    .split(/\s+/)
-    .map((word) =>
-      word.replace(/^[`"'([<]+/, "").replace(/[`"')\]>,;:.!?]+$/, ""),
-    )
-    .some(
-      (word) =>
-        /^(?:\.{1,2}|~)?\/[\w.@-]+\//.test(word) ||
-        (/^[\w.@-]+(?:\/[\w.@-]+)*\/?$/.test(word) &&
-          ((word.includes("/") && word.endsWith("/")) ||
-            fileExtensions.test(word))),
+  return item.split(/\s+/).some((word) => {
+    const unwrapped = word.replace(/^[`"'([<]+/, "");
+    let end = unwrapped.length;
+    // Walk backward to inspect each trailing punctuation character once.
+    while (end > 0 && /[`"')\]>,;:.!?]/.test(unwrapped[end - 1])) end--;
+    const path = unwrapped.slice(0, end);
+    return (
+      /^(?:\.{1,2}|~)?\/[\w.@-]+\//.test(path) ||
+      (/^[\w.@-]+(?:\/[\w.@-]+)*\/?$/.test(path) &&
+        ((path.includes("/") && path.endsWith("/")) ||
+          fileExtensions.test(path)))
     );
+  });
 }
 
 // The footprint a direct contract body states. `known` is false while any of
@@ -766,7 +770,7 @@ export function supersessionRefusal(supersession, repository) {
     return `${problem} Check Issues: read access to all required repositories using the credential for source reads. Set or replace ${sourceReadCredentialName} if needed, then apply readiness again.`;
   }
   return unfated.length
-    ? `Readiness waits for a fate on each open issue this specification supersedes; post one on ${unfated.map((reference) => referenceText(reference, repository)).join(", ")}.`
+    ? `Readiness waits for a fate on each open issue this specification supersedes; post one on ${unfated.map((reference) => referenceText(reference, repository)).join(", ")}. Each comment links this specification and has a line \`Fate: closed as superseded\`, \`Fate: rescoped\` or \`Fate: kept, <reason>\`.`
     : null;
 }
 
@@ -830,14 +834,14 @@ const contractFields = new Map([
     new Set(["parent", "what to build", "acceptance criteria", "blocked by"]),
   ],
 ]);
-const wayfinderMapFields = new Set([
+const legacyMapFields = new Set([
   "destination",
   "notes",
   "decisions so far",
   "not yet specified",
   "out of scope",
 ]);
-const wayfinderChildFields = new Set(["parent", "question"]);
+const legacyChildFields = new Set(["parent", "question"]);
 
 // The decision reads one snapshot, which the adapter below fetches in full
 // before deciding:
@@ -1317,19 +1321,19 @@ function validate({
   let sections = parseSections(body);
   const errors = [];
 
-  if (labels.has("wayfinder:map")) {
-    sections = parseSections(body, wayfinderMapFields);
-    validateWayfinderMap(sections, labels, errors);
+  if (labels.has(legacyMapLabel)) {
+    sections = parseSections(body, legacyMapFields);
+    validateLegacyMap(sections, labels, errors);
     return outcome("Wayfinder map", errors, labels, false);
   }
 
-  const wayfinderChildren = [...labels].filter((label) =>
-    wayfinderChildLabels.has(label),
+  const legacyChildren = [...labels].filter((label) =>
+    legacyChildLabels.has(label),
   );
-  if (wayfinderChildren.length > 0) {
-    sections = parseSections(body, wayfinderChildFields);
+  if (legacyChildren.length > 0) {
+    sections = parseSections(body, legacyChildFields);
     errors.push(...relationshipErrors);
-    validateWayfinderChild(sections, labels, wayfinderChildren, parent, errors);
+    validateLegacyChild(sections, labels, legacyChildren, parent, errors);
     return outcome("Wayfinder child", errors, labels, false);
   }
 
@@ -1417,12 +1421,12 @@ function validate({
   }
 
   errors.push(
-    "Use one supported issue contract: a public form, native specification or ticket, triaged Agent Brief, Wayfinder map, or labeled Wayfinder child.",
+    "Use one supported issue contract: a public form, native specification or ticket, or triaged Agent Brief.",
   );
   return outcome("issue contract", errors, labels, true);
 }
 
-// Wayfinder issues do not participate in readiness grants.
+// Legacy planning issues do not participate in readiness grants.
 function outcome(kind, errors, labels, usesWorkflowState, contract = null) {
   return {
     valid: errors.length === 0,
@@ -1510,10 +1514,10 @@ function isPlaceholder(value) {
   );
 }
 
-function validateWayfinderMap(sections, labels, errors) {
+function validateLegacyMap(sections, labels, errors) {
   rejectPlanningReadiness(labels, errors);
-  if ([...labels].some((label) => wayfinderChildLabels.has(label))) {
-    errors.push("Keep `wayfinder:map` separate from Wayfinder child labels.");
+  if ([...labels].some((label) => legacyChildLabels.has(label))) {
+    errors.push("A legacy map cannot also be a child.");
   }
   requireSections(
     sections,
@@ -1523,38 +1527,24 @@ function validateWayfinderMap(sections, labels, errors) {
   requireSection(sections, "Decisions so far", errors, { allowEmpty: true });
 }
 
-function validateWayfinderChild(
-  sections,
-  labels,
-  childLabelList,
-  parent,
-  errors,
-) {
+function validateLegacyChild(sections, labels, childLabelList, parent, errors) {
   rejectPlanningReadiness(labels, errors);
-  if (childLabelList.length !== 1 || labels.has("wayfinder:map")) {
-    errors.push(
-      "Apply exactly one Wayfinder child label and do not combine it with `wayfinder:map`.",
-    );
+  if (childLabelList.length !== 1) {
+    errors.push("A legacy child must have exactly one planning label.");
   }
   requireSection(sections, "Question", errors);
   if (!parent) {
-    errors.push(
-      "Link the Wayfinder child to its parent map using the native parent relationship.",
-    );
+    errors.push("The legacy child lacks a native parent relationship.");
   } else if (
-    !(parent.labels ?? []).some((label) => labelName(label) === "wayfinder:map")
+    !(parent.labels ?? []).some((label) => labelName(label) === legacyMapLabel)
   ) {
-    errors.push(
-      "Link the Wayfinder child to an issue labeled `wayfinder:map`.",
-    );
+    errors.push("The parent of a legacy child must be a map.");
   }
 }
 
 function rejectPlanningReadiness(labels, errors) {
   if ([...labels].some((label) => readyLabels.has(label))) {
-    errors.push(
-      "Remove readiness labels from Wayfinder planning issues; their eligibility uses open state, assignment, and blockers.",
-    );
+    errors.push("Legacy planning issues cannot carry readiness labels.");
   }
 }
 
@@ -1596,7 +1586,7 @@ function validateAgentBrief(body, errors, seamsRequired) {
     );
   } else if (preamble === "missing") {
     errors.push(
-      "Start the Agent Brief with its lead line, the triage disclaimer `> *This was generated by AI during triage.*`, or that disclaimer then the lead line, as `.repo-standards/rules/github-repository-configuration.md#agent-brief` says.",
+      "Start the Agent Brief with one lead line such as `✅ **Ready for implementation** · code-bound`, a blank line, then `## Agent Brief`.",
     );
   }
   const fields = parseBriefFields(markdownSection(body, heading));
@@ -1667,7 +1657,7 @@ function agentBriefPreamble(markdown) {
   return blocks.length === 1 ? "lead-line" : "notes-before-brief";
 }
 
-// The status markers of the comment rules' Status markers table, its one
+// The status markers the `comment` skill lists, its one
 // home; a conformance test keeps this copy equal to it. Each is compared
 // without its emoji variation selector.
 export const statusMarkers = [
@@ -2960,8 +2950,8 @@ function resultLine(published, status) {
   return `${feedbackMarker}\n${feedbackStatePrefix}${json} -->`;
 }
 
-// The comment rules' Limits: a lead line holds at most 100 characters.
-// Seam (deferred): the comment rules' lead-line limit; consumers: 1; wrap at 2.
+// The `comment` skill's limit: a lead line holds at most 100 characters.
+// Seam (deferred): the lead-line limit; consumers: 1; wrap at 2.
 const leadLineLimit = 100;
 
 // A notice after the result line: its lead line, the status marker and the
@@ -3774,13 +3764,18 @@ export async function readIssueContractVerdictObservation(
   comments,
   events,
   validatorLogin = actionsValidatorLogin,
+  now = Date.now,
 ) {
-  const sourceEdits = await sourceEditIdentities(connection, [
-    issue.nodeId,
-    ...observationComments(comments, validatorLogin).map(
-      (comment) => comment.nodeId,
-    ),
-  ]);
+  const sourceEdits = await sourceEditIdentities(
+    connection,
+    [
+      issue.nodeId,
+      ...observationComments(comments, validatorLogin).map(
+        (comment) => comment.nodeId,
+      ),
+    ],
+    now,
+  );
   return verdictObservation({
     issue,
     comments,

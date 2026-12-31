@@ -159,7 +159,7 @@ test("enforces type-aware rules in TypeScript source", () => {
 });
 
 const lock = JSON.parse(
-  readFileSync(path.join(repositoryRoot, ".repo-standards/lock.json"), "utf8"),
+  readFileSync(path.join(repositoryRoot, ".repo-standards.json"), "utf8"),
 );
 const excludedFiles = [
   ...Object.keys(lock.files),

@@ -51,8 +51,8 @@ ESLint. Some coverage has no replacement:
 - `react/set-state-in-effect` and `typescript/no-redundant-type-constituents`
   are off: ESLint never enforced them and existing code violates them.
 
-Repo Canon's installed checks run with
-`.repo-standards/runtime/node_modules/.bin/repo-standards check`.
+Check the documentation's links and indexes with
+`node operations/repo-canon.mjs check`.
 
 ## Index
 
