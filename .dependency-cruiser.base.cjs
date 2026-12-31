@@ -31,7 +31,7 @@ const options = {
   combinedDependencies: true,
   enhancedResolveOptions: {
     exportsFields: ["exports"],
-    conditionNames: ["import", "require", "node", "default"],
+    conditionNames: ["import", "require", "default"],
     mainFields: ["module", "main", "types", "typings"],
   },
 };

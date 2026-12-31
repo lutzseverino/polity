@@ -9,3 +9,6 @@ packageExtensions:
   dependency-cruiser:
     peerDependencies:
       typescript: "*"
+peerDependencyRules:
+  allowedVersions:
+    "openapi-typescript>typescript": "6"

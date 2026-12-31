@@ -8,7 +8,7 @@ import {
 } from "@/api/http-client";
 import { apiMockServer } from "@/test/mocks/server";
 
-const serviceBaseUrl = "https://api.polity.test/api/v1";
+const serviceBaseUrl = new URL("/api/v1", window.location.href).href;
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -41,12 +41,11 @@ describe("HTTP client", () => {
   });
 
   it("materializes browser cache intent through the Fetch adapter", async () => {
-    let browserCache: RequestCache | undefined;
+    const fetch = vi.spyOn(globalThis, "fetch");
     apiMockServer.use(
-      http.get(`${serviceBaseUrl}/invitation-token`, ({ request }) => {
-        browserCache = request.cache;
-        return HttpResponse.json({ token: "invitation-token" });
-      }),
+      http.get(`${serviceBaseUrl}/invitation-token`, () =>
+        HttpResponse.json({ token: "invitation-token" }),
+      ),
     );
     const client = createHttpClient({ baseUrl: serviceBaseUrl });
 
@@ -57,7 +56,7 @@ describe("HTTP client", () => {
       url: "/invitation-token",
     });
 
-    expect(browserCache).toBe("no-store");
+    expect(new Request(...fetch.mock.lastCall!).cache).toBe("no-store");
   });
 
   it("lets an individual request override ordinary instance headers", async () => {

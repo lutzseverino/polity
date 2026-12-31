@@ -9,28 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SignInRouteImport } from './routes/sign-in'
-import { Route as ExtraRouteImport } from './routes/extra'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PolitiesIndexRouteImport } from './routes/polities/index'
-import { Route as MeIndexRouteImport } from './routes/me/index'
-import { Route as InboxIndexRouteImport } from './routes/inbox/index'
-import { Route as HomeIndexRouteImport } from './routes/home/index'
-import { Route as ExploreIndexRouteImport } from './routes/explore/index'
-import { Route as PolitiesNewRouteImport } from './routes/polities/new'
+import { Route as ExtraRouteImport } from './routes/extra'
+import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as ActionsNewRouteImport } from './routes/actions/new'
+import { Route as ExploreIndexRouteImport } from './routes/explore/index'
+import { Route as HomeIndexRouteImport } from './routes/home/index'
+import { Route as InboxIndexRouteImport } from './routes/inbox/index'
+import { Route as MeIndexRouteImport } from './routes/me/index'
+import { Route as PolitiesIndexRouteImport } from './routes/polities/index'
 import { Route as PolitiesPolitySlugRouteRouteImport } from './routes/polities/$politySlug/route'
+import { Route as PolitiesNewRouteImport } from './routes/polities/new'
 import { Route as PolitiesPolitySlugIndexRouteImport } from './routes/polities/$politySlug/index'
-import { Route as PolitiesMembershipInvitationsInvitationIdRouteImport } from './routes/polities/membership-invitations/$invitationId'
-import { Route as PolitiesInvitationsTokenRouteImport } from './routes/polities/invitations/$token'
-import { Route as PolitiesPolitySlugRecordRouteImport } from './routes/polities/$politySlug/record'
 import { Route as PolitiesPolitySlugGovernmentRouteImport } from './routes/polities/$politySlug/government'
+import { Route as PolitiesPolitySlugRecordRouteImport } from './routes/polities/$politySlug/record'
+import { Route as PolitiesInvitationsTokenRouteImport } from './routes/polities/invitations/$token'
+import { Route as PolitiesMembershipInvitationsInvitationIdRouteImport } from './routes/polities/membership-invitations/$invitationId'
 import { Route as PolitiesPolitySlugMotionsIndexRouteImport } from './routes/polities/$politySlug/motions/index'
 import { Route as PolitiesPolitySlugMotionsMotionIdRouteImport } from './routes/polities/$politySlug/motions/$motionId'
 
-const SignInRoute = SignInRouteImport.update({
-  id: '/sign-in',
-  path: '/sign-in',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ExtraRoute = ExtraRouteImport.update({
@@ -38,39 +38,9 @@ const ExtraRoute = ExtraRouteImport.update({
   path: '/extra',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PolitiesIndexRoute = PolitiesIndexRouteImport.update({
-  id: '/polities/',
-  path: '/polities/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MeIndexRoute = MeIndexRouteImport.update({
-  id: '/me/',
-  path: '/me/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const InboxIndexRoute = InboxIndexRouteImport.update({
-  id: '/inbox/',
-  path: '/inbox/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomeIndexRoute = HomeIndexRouteImport.update({
-  id: '/home/',
-  path: '/home/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ExploreIndexRoute = ExploreIndexRouteImport.update({
-  id: '/explore/',
-  path: '/explore/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PolitiesNewRoute = PolitiesNewRouteImport.update({
-  id: '/polities/new',
-  path: '/polities/new',
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ActionsNewRoute = ActionsNewRouteImport.update({
@@ -78,9 +48,39 @@ const ActionsNewRoute = ActionsNewRouteImport.update({
   path: '/actions/new',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ExploreIndexRoute = ExploreIndexRouteImport.update({
+  id: '/explore/',
+  path: '/explore/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeIndexRoute = HomeIndexRouteImport.update({
+  id: '/home/',
+  path: '/home/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InboxIndexRoute = InboxIndexRouteImport.update({
+  id: '/inbox/',
+  path: '/inbox/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MeIndexRoute = MeIndexRouteImport.update({
+  id: '/me/',
+  path: '/me/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitiesIndexRoute = PolitiesIndexRouteImport.update({
+  id: '/polities/',
+  path: '/polities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PolitiesPolitySlugRouteRoute = PolitiesPolitySlugRouteRouteImport.update({
   id: '/polities/$politySlug',
   path: '/polities/$politySlug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PolitiesNewRoute = PolitiesNewRouteImport.update({
+  id: '/polities/new',
+  path: '/polities/new',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PolitiesPolitySlugIndexRoute = PolitiesPolitySlugIndexRouteImport.update({
@@ -88,17 +88,11 @@ const PolitiesPolitySlugIndexRoute = PolitiesPolitySlugIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PolitiesPolitySlugRouteRoute,
 } as any)
-const PolitiesMembershipInvitationsInvitationIdRoute =
-  PolitiesMembershipInvitationsInvitationIdRouteImport.update({
-    id: '/polities/membership-invitations/$invitationId',
-    path: '/polities/membership-invitations/$invitationId',
-    getParentRoute: () => rootRouteImport,
-  } as any)
-const PolitiesInvitationsTokenRoute =
-  PolitiesInvitationsTokenRouteImport.update({
-    id: '/polities/invitations/$token',
-    path: '/polities/invitations/$token',
-    getParentRoute: () => rootRouteImport,
+const PolitiesPolitySlugGovernmentRoute =
+  PolitiesPolitySlugGovernmentRouteImport.update({
+    id: '/government',
+    path: '/government',
+    getParentRoute: () => PolitiesPolitySlugRouteRoute,
   } as any)
 const PolitiesPolitySlugRecordRoute =
   PolitiesPolitySlugRecordRouteImport.update({
@@ -106,11 +100,17 @@ const PolitiesPolitySlugRecordRoute =
     path: '/record',
     getParentRoute: () => PolitiesPolitySlugRouteRoute,
   } as any)
-const PolitiesPolitySlugGovernmentRoute =
-  PolitiesPolitySlugGovernmentRouteImport.update({
-    id: '/government',
-    path: '/government',
-    getParentRoute: () => PolitiesPolitySlugRouteRoute,
+const PolitiesInvitationsTokenRoute =
+  PolitiesInvitationsTokenRouteImport.update({
+    id: '/polities/invitations/$token',
+    path: '/polities/invitations/$token',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const PolitiesMembershipInvitationsInvitationIdRoute =
+  PolitiesMembershipInvitationsInvitationIdRouteImport.update({
+    id: '/polities/membership-invitations/$invitationId',
+    path: '/polities/membership-invitations/$invitationId',
+    getParentRoute: () => rootRouteImport,
   } as any)
 const PolitiesPolitySlugMotionsIndexRoute =
   PolitiesPolitySlugMotionsIndexRouteImport.update({
@@ -265,11 +265,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sign-in': {
-      id: '/sign-in'
-      path: '/sign-in'
-      fullPath: '/sign-in'
-      preLoaderRoute: typeof SignInRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/extra': {
@@ -279,53 +279,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExtraRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/polities/': {
-      id: '/polities/'
-      path: '/polities'
-      fullPath: '/polities/'
-      preLoaderRoute: typeof PolitiesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/me/': {
-      id: '/me/'
-      path: '/me'
-      fullPath: '/me/'
-      preLoaderRoute: typeof MeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/inbox/': {
-      id: '/inbox/'
-      path: '/inbox'
-      fullPath: '/inbox/'
-      preLoaderRoute: typeof InboxIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/home/': {
-      id: '/home/'
-      path: '/home'
-      fullPath: '/home/'
-      preLoaderRoute: typeof HomeIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explore/': {
-      id: '/explore/'
-      path: '/explore'
-      fullPath: '/explore/'
-      preLoaderRoute: typeof ExploreIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/polities/new': {
-      id: '/polities/new'
-      path: '/polities/new'
-      fullPath: '/polities/new'
-      preLoaderRoute: typeof PolitiesNewRouteImport
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/actions/new': {
@@ -335,11 +293,53 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActionsNewRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/explore/': {
+      id: '/explore/'
+      path: '/explore'
+      fullPath: '/explore/'
+      preLoaderRoute: typeof ExploreIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home/': {
+      id: '/home/'
+      path: '/home'
+      fullPath: '/home/'
+      preLoaderRoute: typeof HomeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inbox/': {
+      id: '/inbox/'
+      path: '/inbox'
+      fullPath: '/inbox/'
+      preLoaderRoute: typeof InboxIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/me/': {
+      id: '/me/'
+      path: '/me'
+      fullPath: '/me/'
+      preLoaderRoute: typeof MeIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polities/': {
+      id: '/polities/'
+      path: '/polities'
+      fullPath: '/polities/'
+      preLoaderRoute: typeof PolitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/polities/$politySlug': {
       id: '/polities/$politySlug'
       path: '/polities/$politySlug'
       fullPath: '/polities/$politySlug'
       preLoaderRoute: typeof PolitiesPolitySlugRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polities/new': {
+      id: '/polities/new'
+      path: '/polities/new'
+      fullPath: '/polities/new'
+      preLoaderRoute: typeof PolitiesNewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/polities/$politySlug/': {
@@ -349,19 +349,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolitiesPolitySlugIndexRouteImport
       parentRoute: typeof PolitiesPolitySlugRouteRoute
     }
-    '/polities/membership-invitations/$invitationId': {
-      id: '/polities/membership-invitations/$invitationId'
-      path: '/polities/membership-invitations/$invitationId'
-      fullPath: '/polities/membership-invitations/$invitationId'
-      preLoaderRoute: typeof PolitiesMembershipInvitationsInvitationIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/polities/invitations/$token': {
-      id: '/polities/invitations/$token'
-      path: '/polities/invitations/$token'
-      fullPath: '/polities/invitations/$token'
-      preLoaderRoute: typeof PolitiesInvitationsTokenRouteImport
-      parentRoute: typeof rootRouteImport
+    '/polities/$politySlug/government': {
+      id: '/polities/$politySlug/government'
+      path: '/government'
+      fullPath: '/polities/$politySlug/government'
+      preLoaderRoute: typeof PolitiesPolitySlugGovernmentRouteImport
+      parentRoute: typeof PolitiesPolitySlugRouteRoute
     }
     '/polities/$politySlug/record': {
       id: '/polities/$politySlug/record'
@@ -370,12 +363,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PolitiesPolitySlugRecordRouteImport
       parentRoute: typeof PolitiesPolitySlugRouteRoute
     }
-    '/polities/$politySlug/government': {
-      id: '/polities/$politySlug/government'
-      path: '/government'
-      fullPath: '/polities/$politySlug/government'
-      preLoaderRoute: typeof PolitiesPolitySlugGovernmentRouteImport
-      parentRoute: typeof PolitiesPolitySlugRouteRoute
+    '/polities/invitations/$token': {
+      id: '/polities/invitations/$token'
+      path: '/polities/invitations/$token'
+      fullPath: '/polities/invitations/$token'
+      preLoaderRoute: typeof PolitiesInvitationsTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/polities/membership-invitations/$invitationId': {
+      id: '/polities/membership-invitations/$invitationId'
+      path: '/polities/membership-invitations/$invitationId'
+      fullPath: '/polities/membership-invitations/$invitationId'
+      preLoaderRoute: typeof PolitiesMembershipInvitationsInvitationIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/polities/$politySlug/motions/': {
       id: '/polities/$politySlug/motions/'

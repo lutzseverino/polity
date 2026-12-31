@@ -284,6 +284,7 @@ describe("reading history", () => {
     source.dataset.preview = "motion";
     article.append(source);
     source.append(origin);
+    document.body.append(article);
     origin.dataset.previewPart = "headline";
     origin.className = "headline";
     origin.style.fontSize = "24px";
@@ -303,6 +304,7 @@ describe("reading history", () => {
     act(() => restore(story));
     expect(result.current.page).toBe("story");
     expect(result.current.entrance).toBeUndefined();
+    article.remove();
   });
 });
 

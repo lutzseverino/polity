@@ -4,7 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.odonta.polity.api.model.GrantConvergenceResponse;
 import com.odonta.polity.api.model.GrantConvergenceStatus;
 import com.odonta.polity.api.model.PolityAccountResponse;
@@ -24,6 +23,7 @@ import io.github.lutzseverino.cardo.authorization.spring.AuthenticatedUserReader
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.HttpStatus;
+import tools.jackson.databind.ObjectMapper;
 
 class PolityAccountControllerTest {
   private final PolityAccountService accounts = mock(PolityAccountService.class);

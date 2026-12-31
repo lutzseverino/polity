@@ -1,5 +1,5 @@
 import { HttpResponse, http } from "msw";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { setTerminalUnauthorizedHandler } from "@/api/http-client";
 import {
@@ -14,6 +14,7 @@ import { apiMockServer } from "@/test/mocks/server";
 
 afterEach(() => {
   setTestCookie("cardo.csrf=; Max-Age=0; Path=/");
+  vi.restoreAllMocks();
 });
 
 describe("membership invitation requests", () => {
@@ -217,11 +218,10 @@ describe("membership invitation requests", () => {
 
   it("maps token transport dates to localized product copy", async () => {
     let acceptedLanguage: string | null = null;
-    let browserCache: RequestCache | undefined;
+    const fetch = vi.spyOn(globalThis, "fetch");
     apiMockServer.use(
       http.get("/api/v1/invitation-tokens/:token", ({ request }) => {
         acceptedLanguage = request.headers.get("Accept-Language");
-        browserCache = request.cache;
         return HttpResponse.json({
           expiresAt: "2026-07-20T10:00:00Z",
           invitedEmail: "friend@example.com",
@@ -237,7 +237,7 @@ describe("membership invitation requests", () => {
     );
 
     expect(acceptedLanguage).toBe("en");
-    expect(browserCache).toBe("no-store");
+    expect(new Request(...fetch.mock.lastCall!).cache).toBe("no-store");
     expect(invitation).toEqual({
       expiresAtLabel: "July 20, 2026",
       invitedEmail: "friend@example.com",

@@ -16,7 +16,8 @@
     "apps/web/src/app/i18n/i18n.ts": ["exports"],
     "apps/web/src/app/i18n/supported-locales.ts": ["exports"],
     "apps/web/src/components/app/**": ["exports", "types"],
-    "apps/web/src/domains/**": ["types"]
+    "apps/web/src/domains/**": ["types"],
+    "packages/ui/package.json": ["subpaths"]
   },
   "workspaces": {
     ".": {
