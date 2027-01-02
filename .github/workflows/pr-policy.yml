@@ -26,9 +26,4 @@ jobs:
           node-version: 24
           package-manager-cache: false
       - name: Validate pull-request contract
-        env:
-          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
-          PR_BODY: ${{ github.event.pull_request.body }}
-          PR_BRANCH: ${{ github.head_ref }}
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: python3 .github/scripts/check-pr-policy.py
+        run: node .github/scripts/validate.mjs pr-metadata

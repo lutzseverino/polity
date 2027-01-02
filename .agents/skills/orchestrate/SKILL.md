@@ -1,6 +1,6 @@
 ---
 name: orchestrate
-description: Carry a larger request, or several at once, through workers to one checked reply. Use when the `front-door` skill calls for it or the owner names orchestrating. Workers with an assigned skill or brief, including factory runs, never take this role.
+description: Carry a request that changes several files, or several requests at once, through workers to one checked reply. Use when the `front-door` skill calls for it or the owner names orchestrating. Workers with an assigned skill or brief, including factory runs, never take this role.
 disable-model-invocation: false
 ---
 
@@ -12,11 +12,10 @@ commands in the background so you can answer workers and the owner.
 
 Without `scriptorium`, workers are the harness's own background agents. Write
 only the types and interfaces the parts share, then give each independent part
-to its own agent with its own files or worktree, the result wanted, the
-decisions that affect it and how to check it. Run as many at once as the parts
-and the machine allow. Give work that can't be split to one agent. Join the
-parts and check the whole, then get its one review. Do the work yourself only
-when the harness has no agents.
+to its own agent with its own files or worktree, and a brief as under Assign
+work. Run as many at once as the parts and the machine allow. If splitting it
+needs the code, use one agent. Join the parts and check the whole, then get its
+one review. Do the work yourself only when the harness has no agents.
 
 With `scriptorium`, follow each command's next step or see `scriptorium --help`.
 Leave workers' copies alone. The rest of this skill is for it.
@@ -44,20 +43,22 @@ One task can be its own root. For multiple steps, outside work or an initial
 decision, submit an `outcome` root with steps, limits and acceptance.
 Give each contribution its `root` and any `dependsOn`.
 
-Use the [assignment format](references/assignments.md) to choose delivery
-and submit. Workers see only their brief. Give the goal, why it's wanted,
-decisions, acceptance, checks and limits. The worker's record repeats the reason
-and is as public as the repository. Omit private Workbench content and host
-paths. Name the installed skill and leave the method to it. Invite challenges.
-For pull request fixes, run `babysit`'s continuation gate first, set `base`
-to the head and brief its findings.
+Use the [assignment format](references/assignments.md) to choose delivery and
+submit. Workers see only their brief. Quote the request or issue, then give why
+it's wanted, the owner's decisions and limits, facts you observed such as exact
+errors, and how the result will be used and checked. Leave the cause and the
+solution to the worker. Define only what separate parts share. The worker's
+record repeats the reason and is as public as the repository. Omit private
+Workbench content and host paths. Name the installed skill and leave the method
+to it. Invite challenges. For pull request fixes, run `babysit`'s continuation
+gate first, set `base` to the head and brief its findings.
 
-Submit a `run` to investigate. Before larger changes, have a fresh `run` propose
-a design without seeing yours. For a few edits, commit on a branch in your
-own worktree with that record as its message, never only a title, and submit a
-`review` with its `check`. Otherwise submit `implement_and_review`. Only
-repository policy or the owner can waive review or add a reviewer. Pending or
-missing reviews never count.
+Submit prototypes as `implement`, so they stay on a branch. Workers are
+offline, so give `research` to one of the harness's background agents. For a
+change you make, commit on a branch in your own worktree with that record as
+its message, never only a title, and submit a `review` with its `check`.
+Otherwise submit `implement_and_review`. Only repository policy or the owner
+can waive review or add a reviewer. Pending or missing reviews never count.
 
 ## While work runs
 
@@ -72,8 +73,8 @@ updates and questions and record delivery with `scriptorium reply`.
 
 `push_waiting`, `checks_waiting` and `usage_limit` resume automatically.
 Act on `push_refused` and `pull_request_closed`.
-Change approach if a fix keeps growing or fails twice. Fix outside failures
-without counting them as attempts.
+Change approach when a fix fails twice. Fix outside failures without counting
+them as attempts.
 
 - If `scriptorium status` starts with `Watched`, a timer resumes work after
   host restarts and wakes the conversation when needed. In that conversation,
@@ -85,6 +86,6 @@ without counting them as attempts.
 
 ## Close
 
-Close the gaps you can yourself. Then report the result's location, checks,
-remaining gaps and pending notes. Record it with
+Close every gap that `front-door` doesn't keep for the owner. Then report the
+result's location, checks, remaining gaps and pending notes. Record it with
 `scriptorium reply <root> --closing` and send exactly that message last.

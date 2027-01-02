@@ -44,6 +44,4 @@
 /apps/mobile/assets/
 /apps/mobile/.expo/
 skills-lock.json
-/.repository-standards.json
-/.repository-standards/
 pnpm-lock.yaml

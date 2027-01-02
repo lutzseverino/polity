@@ -1,11 +1,9 @@
 ---
 name: grilling
-description: Interview the owner about a choice that's hard to undo, after any prototypes, or when they ask for a grill. Records decisions and terms, and publishes the plan on request.
+description: Interview the owner when they ask for a grill. Records decisions and terms, and publishes the plan on request.
 ---
 
-The owner answers everything when they asked for the interview. Otherwise
-they answer only what `front-door` says to ask them, and the orchestrator
-answers the rest.
+Start only when the owner asks. Only they answer. Never play their part.
 
 Map the choice as a **design tree**. Each decision can open new branches.
 Check the reasons in relevant ADRs and dated answers against the goal,
@@ -38,7 +36,9 @@ Recompute the frontier after each round.
 
 ## Final round
 
-When the branches are settled, call `review` once on the proposed design.
+When the branches are settled, show the owner one real example through the
+whole design, failure included. Say how you'd prove it works and what could be
+removed. Then call `review` once on the proposed design.
 Bring its findings to the last round. Record what changed and which advice
 was declined and why.
 
